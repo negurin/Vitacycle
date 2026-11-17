@@ -1,0 +1,27 @@
+************** Текст исключения **************
+System.ArgumentOutOfRangeException: Значение StartIndex не может быть меньше нуля.
+Имя параметра: startIndex
+   в System.String.Substring(Int32 startIndex, Int32 length)
+   в ModbusRtu.MainForm.TrimLogLines(RichTextBox richTextBox, Int32 maxLinesBeforeTrim) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3785
+   в ModbusRtu.MainForm.LogMessage(String message) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3822
+
+************** Текст исключения **************
+System.ArgumentOutOfRangeException: Значение StartIndex не может быть меньше нуля.
+Имя параметра: startIndex
+   в System.String.Substring(Int32 startIndex, Int32 length)
+   в ModbusRtu.MainForm.TrimLogLines(RichTextBox richTextBox, Int32 maxLinesBeforeTrim) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3785
+   в ModbusRtu.MainForm.LogMessage(String message) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3822
+   в ModbusRtu.MainForm.NativeLogCallback(SByte* message, Void* context) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3872
+   в Logger.Log(SByte* message) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\Logger.cpp:строка 22
+   в ModbusRTU.ClosePort(ModbusRTU* )
+   в ModbusManager.StopPolling() в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\ModbusManager.cpp:строка 121
+   в ModbusRtu.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) в C:\Users\Админ\source\repos\vtc_demo\ModbusRtu\MainForm.h:строка 3897
+   в System.Windows.Forms.Form.OnFormClosing(FormClosingEventArgs e)
+   в System.Windows.Forms.Form.RaiseFormClosingOnAppExit()
+   в System.Windows.Forms.Application.ExitInternal()
+   в System.Windows.Forms.Application.ThreadContext.OnThreadException(Exception t)
+   в System.Windows.Forms.Control.InvokeMarshaledCallbacks()
+   в System.Windows.Forms.Control.WndProc(Message& m)
+   в System.Windows.Forms.Form.WndProc(Message& m)
+   в System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)
+
