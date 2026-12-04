@@ -1,8 +1,8 @@
 #include "VtcData.h"
 
-///
-///
-///
+/////////////////////////
+/// Device implementation
+/////////////////////////
 void Device::SetAddress(int address)
 {
     Address = address;
@@ -23,11 +23,9 @@ int const Device::GetState()
     return State;
 }
 
-/// <summary>
-/// 
-/// </summary>
-/// <param name="valveNumber"></param>
-/// <param name="valveAddress"></param>
+///////////////////////////
+/// Actuator implementation
+///////////////////////////
 void Actuator::SetValveAddress(int valveNumber, int valveAddress)
 {
     Utils::ValidateNumber(valveNumber, valves.size());
@@ -76,6 +74,9 @@ int Actuator::GetPumpState(int pumpNumber)
     return pumps[pumpNumber].GetState();
 }
 
+//////////////
+/// Light Data
+//////////////
 int LightData::sWhiteEnabled = 0;
 int LightData::sRedEnabled = 0;
 int LightData::sFanEnabled = 0;
@@ -84,6 +85,9 @@ int LightData::sWhiteEditFlag = 0;
 int LightData::sRedEditFlag = 0;
 int LightData::sFanEditFlag = 0;
 
+/////////////
+/// ROOT Data
+/////////////
 void RootsData::SetPressure(int num, float press)
 {
     switch (num)
@@ -128,6 +132,10 @@ float RootsData::GetRootAngleA(int number) const
     {
     case (1): return Root1AngleA; break;
     case (2): return Root2AngleA; break;
+    case (3): return Root3AngleA; break;
+    case (4): return Root4AngleA; break;
+    case (5): return Root5AngleA; break;
+    case (6): return Root6AngleA; break;
     default: return 0.0f; break;
     }
 }
@@ -138,6 +146,10 @@ float RootsData::GetRootAngleB(int number) const
     {
     case (1): return Root1AngleB; break;
     case (2): return Root2AngleB; break;
+    case (3): return Root3AngleB; break;
+    case (4): return Root4AngleB; break;
+    case (5): return Root5AngleB; break;
+    case (6): return Root6AngleB; break;
     default: return 0.0f; break;
     }
 }
@@ -226,6 +238,9 @@ bool RootsData::GetRootEnable(int number)
     }
 }
 
+////////////
+/// BUA Data
+////////////
 void BuaData::SetPressure(int num, float press)
 {
     switch (num)
@@ -304,6 +319,9 @@ bool LightData::IsRedEnabledFlag(int index) // FIXIT: Пока не работает как надо!
     return redEnabled[index];
 }
 
+//////////////////
+/// AirFilter Data
+//////////////////
 void AirFilterData::SetData(int num, float value)
 {
     switch (num)

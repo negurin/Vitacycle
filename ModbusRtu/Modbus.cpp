@@ -1,4 +1,4 @@
-#include <chrono>
+﻿#include <chrono>
 #include <thread>
 
 #include "Modbus.h"
@@ -114,92 +114,91 @@ bool ModbusRTU::IsOpen() const
 	return isOpen_;
 }
 
+static std::string ToHexString(const uint8_t* data, size_t len)
+{
+	static const char hex[] = "0123456789abcdef";
+	std::string result;
+	result.reserve(len * 2);
+
+	for (size_t i = 0; i < len; ++i)
+	{
+		result += hex[data[i] >> 4];
+		result += hex[data[i] & 0x0F];
+	}
+
+	return result;
+}
+
 bool ModbusRTU::SendRequest(const uint8_t* request, size_t len)
 {
-	if (isOpen_ == false)
+	if (!isOpen_)
 		return false;
 
-	DWORD bytesWritten;
+	PurgeComm(hCom_, PURGE_RXCLEAR);
 
-	this_thread::sleep_for(chrono::milliseconds(5)); // FIXIT: Magical number
+	DWORD bytesWritten = 0;
 
-	PurgeComm(hCom_, PURGE_RXCLEAR | PURGE_TXCLEAR);
-
-	if (!WriteFile(hCom_, request, (DWORD)len, &bytesWritten, NULL) || bytesWritten != len)
+	if (!WriteFile(hCom_, request, (DWORD)len, &bytesWritten, NULL) || bytesWritten != (DWORD)len)
 	{
-		Logger::Log("...Error write to COM port");
+		Logger::Log("Modbus: WriteFile failed, GetLastError = " + std::to_string(GetLastError()));
 		return false;
 	}
+
+	if (!FlushFileBuffers(hCom_))
+	{
+		Logger::Log("Modbus: FlushFileBuffers failed, GetLastError = " + std::to_string(GetLastError()));
+		return false;
+	}
+
+	lastSentRequest_.assign(request, request + len);
 
 	if (Logger::debugFlags == Logger::dfDetails)
-	{
-		std::string hexRequest;
-		hexRequest.reserve(len);
-		
-		for (uint8_t i = 0; i < len; i++)
-		{
-			char buf[3];
-			snprintf(buf, sizeof(buf), "%02x", request[i]);
-			hexRequest += buf;
-		}
-
-		Logger::Log("COM >> " + hexRequest);
-	}
+		Logger::Log("COM >> " + ToHexString(request, len));
 
 	return true;
 }
 
 bool ModbusRTU::ReceiveResponse(uint8_t* buffer, size_t expectedLen)
 {
-	if (!isOpen_)
+	if (!isOpen_ || buffer == nullptr || expectedLen == 0)
 		return false;
 
-	DWORD bytesRead = 0;
+	const auto StartTime = chrono::steady_clock::now();
+	const auto Timeout = chrono::milliseconds(1000); // FIXIT: Magical number 1000? Сделать настраиваемым
 
-	vector<uint8_t> response;
+	size_t total = 0;
 
-	auto startTime = chrono::steady_clock::now();
-	const auto Timeout = chrono::milliseconds(1000); // FIXIT: Magical number 1000?
-
-	while (response.size() < expectedLen)
+	while (total < expectedLen)
 	{
-		if (ReadFile(hCom_, buffer, (DWORD)expectedLen, &bytesRead, NULL))
-		{
-			if (bytesRead > 0)
-			{
-				response.insert(response.end(), buffer, buffer + bytesRead);
-			}
-		}
+		DWORD bytesRead = 0;
 
-		if (chrono::steady_clock::now() > startTime + Timeout)
+		if (!ReadFile(hCom_, buffer + total, (DWORD)(expectedLen - total), &bytesRead, NULL))
 		{
-			Logger::Log("Modbus: timeout detected!");
+			const DWORD err = GetLastError();
+			Logger::Log("Modbus: ReadFile failed, GetLastError = " + std::to_string(err));
 			PurgeComm(hCom_, PURGE_RXCLEAR);
-			response.clear();
 			return false;
 		}
 
-		this_thread::sleep_for(chrono::milliseconds(10));
+		total += bytesRead;
+
+		if (total >= expectedLen)
+			break;
+
+		if (chrono::steady_clock::now() > StartTime + Timeout)
+		{
+			Logger::Log("Timeout detected on send message: " + ToHexString(lastSentRequest_.data(), lastSentRequest_.size()));
+			PurgeComm(hCom_, PURGE_RXCLEAR);
+			return false;
+		}
+
+		this_thread::sleep_for(chrono::milliseconds(5));
 	}
 
 	if (Logger::debugFlags == Logger::dfDetails)
 	{
-		std::string hexRequest;
-		hexRequest.reserve(expectedLen);
-
-		for (uint8_t i = 0; i < expectedLen; i++)
-		{
-			char buf[3];
-			snprintf(buf, sizeof(buf), "%02x", response[i]);
-			hexRequest += buf;
-		}
-
-		Logger::Log("COM << " + hexRequest);
+		Logger::Log("COM << " + ToHexString(lastSentRequest_.data(), lastSentRequest_.size()));
 	}
-
-	memcpy(buffer, response.data(), expectedLen);
-
-	response.clear();
 
 	return true;
 }

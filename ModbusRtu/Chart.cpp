@@ -5,12 +5,7 @@ MyChart::MyChart(int seriesCount)
 	isPacked.resize(seriesCount, false);
 }
 
-void MyChart::ResetZoomAxisX(System::Windows::Forms::DataVisualization::Charting::Axis^ axis)
-{
-	axis->ScaleView->ZoomReset(0);
-}
-
-void MyChart::ResetZoomAxisY(System::Windows::Forms::DataVisualization::Charting::Axis^ axis)
+void MyChart::ResetZoomAxis(System::Windows::Forms::DataVisualization::Charting::Axis^ axis)
 {
 	axis->ScaleView->ZoomReset(0);
 }
@@ -108,11 +103,17 @@ void MyChart::ChartClear(System::Windows::Forms::DataVisualization::Charting::Ch
 {
 	System::Windows::Forms::DataVisualization::Charting::ChartArea^ area = chart->ChartAreas[0];
 
+	area->AxisX->ScaleView->ZoomReset(0);
+	area->AxisY->ScaleView->ZoomReset(0);
+
 	area->AxisX->Minimum = Double::NaN;
 	area->AxisX->Maximum = Double::NaN;
 	area->AxisY->Minimum = Double::NaN;
 	area->AxisY->Maximum = Double::NaN;
-
+	area->AxisX->IsStartedFromZero = false;
+	area->AxisY->IsStartedFromZero = false;
+	area->AxisX->Interval = 0;
+	area->AxisY->Interval = 0;
 
 	for each (System::Windows::Forms::DataVisualization::Charting::Series ^ series in chart->Series)
 	{
@@ -147,31 +148,29 @@ void MyChart::FitToData(System::Windows::Forms::DataVisualization::Charting::Cha
 	area->AxisX->ScaleView->ZoomReset(0);
 	area->AxisY->ScaleView->ZoomReset(0);
 
-	double minX = System::Double::MaxValue, maxX = System::Double::MinValue;
-	double minY = System::Double::MaxValue, maxY = System::Double::MinValue;
+	double minX = System::Double::MaxValue;
+	double maxX = System::Double::MinValue;
 	bool hasPoints = false;
 
 	for each (auto series in chart->Series)
 	{
 		if (!series->Enabled) continue;
+
 		for each (auto point in series->Points)
 		{
 			if (point->IsEmpty) continue;
 
 			double x = point->XValue;
-			if (System::Double::IsNaN(x) || System::Double::IsInfinity(x)) continue;
 
-			if (point->YValues == nullptr || point->YValues->Length == 0) continue;
-			double y = point->YValues[0];
-			if (System::Double::IsNaN(y) || System::Double::IsInfinity(y)) continue;
+			if (System::Double::IsNaN(x) || System::Double::IsInfinity(x)) continue;
 
 			if (x < minX) minX = x;
 			if (x > maxX) maxX = x;
-			if (y < minY) minY = y;
-			if (y > maxY) maxY = y;
+
 			hasPoints = true;
 		}
 	}
+
 	if (!hasPoints) return;
 
 	// ---------- X ----------
@@ -181,21 +180,12 @@ void MyChart::FitToData(System::Windows::Forms::DataVisualization::Charting::Cha
 	const double ONE_MINUTE = 1.0 / 1440.0;
 
 	double rangeX = maxX - minX;
+
 	if (System::Double::IsNaN(rangeX) || System::Double::IsInfinity(rangeX)) return;
 
-	double marginX;
-	if (rangeX < 1e-9)
-	{
-		// Одна точка (или несколько в один момент времени):
-		// окно ~2 минуты вокруг неё.
-		marginX = ONE_MINUTE;
-	}
-	else
-	{
-		// 5% от диапазона, но не меньше одной секунды —
-		// иначе для очень плотных данных ось вырождается.
-		marginX = System::Math::Max(rangeX * 0.05, ONE_SECOND);
-	}
+	// Одна точка (или несколько в один момент времени): окно ~2 минуты вокруг неё.
+	// 5% от диапазона, но не меньше одной секунды — иначе для очень плотных данных ось вырождается.
+	double marginX = (rangeX < 1e-9) ? ONE_MINUTE : System::Math::Max(rangeX * 0.05, ONE_SECOND);
 
 	double newMinX = minX - marginX;
 	double newMaxX = maxX + marginX;
@@ -205,36 +195,14 @@ void MyChart::FitToData(System::Windows::Forms::DataVisualization::Charting::Cha
 		newMinX >= newMaxX)
 		return;
 
-	// ---------- Y ----------
-	double rangeY = maxY - minY;
-	if (System::Double::IsNaN(rangeY) || System::Double::IsInfinity(rangeY)) return;
-
-	double marginY;
-	if (rangeY < 1e-9)
-	{
-		// Одна точка. 10% от |значения| — работает и для 25, и для 100 000.
-		marginY = System::Math::Max(System::Math::Abs(minY) * 0.1, 1.0);
-	}
-	else
-	{
-		marginY = System::Math::Max(rangeY * 0.2, 0.2);
-	}
-
-	double newMinY = minY - marginY;
-	double newMaxY = maxY + marginY;
-
-	if (System::Double::IsNaN(newMinY) || System::Double::IsInfinity(newMinY) ||
-		System::Double::IsNaN(newMaxY) || System::Double::IsInfinity(newMaxY) ||
-		newMinY >= newMaxY)
-		return;
-
-	// ---------- Применяем ----------
 	area->AxisX->IsStartedFromZero = false;
 	area->AxisY->IsStartedFromZero = false;
+
 	area->AxisX->Minimum = newMinX;
 	area->AxisX->Maximum = newMaxX;
-	area->AxisY->Minimum = newMinY;
-	area->AxisY->Maximum = newMaxY;
+
+	area->AxisY->Minimum = Double::NaN;
+	area->AxisY->Maximum = Double::NaN;
 
 	chart->Invalidate();
 }
@@ -276,7 +244,7 @@ void MyChart::AdjustAxisToInteger(System::Windows::Forms::DataVisualization::Cha
 
 	double range = maxVis - minVis;
 
-	if (range <= 0.0)
+	if (Double::IsNaN(range) || Double::IsInfinity(range) || range <= 0.0)
 	{
 		axis->Interval = 1;
 		return;
@@ -311,6 +279,7 @@ void MyChart::AdjustAxisToFloat(System::Windows::Forms::DataVisualization::Chart
 	if (System::Double::IsNaN(minVis) || System::Double::IsNaN(maxVis) ||
 		System::Double::IsInfinity(minVis) || System::Double::IsInfinity(maxVis))
 	{
+		axis->Interval = 0;
 		axis->LabelStyle->Format = "0.###";
 		return;
 	}
@@ -389,10 +358,12 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 		return;
 	}
 
+	const double DEFAULT_WINDOW = 1.0 / 86400.0; // 1 second
+
 	System::Windows::Forms::DataVisualization::Charting::DataPointCollection^ pts = series->Points;
 	int pointCount = pts->Count;
 
-	double offset = chart->ChartAreas[0]->AxisX->ScaleView->IsZoomed ? 0.0 : 1.0E-6 * (pointCount * 0.2);
+	double offset = chart->ChartAreas[0]->AxisX->ScaleView->IsZoomed ? 0.0 : Math::Max(DEFAULT_WINDOW, 1.0e-6 * (pointCount * 0.2));
 
 	if (pointCount > 0)
 	{
@@ -424,7 +395,10 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 	}
 
 	pts->AddXY(x, y);
-	chart->ChartAreas[0]->AxisX->Maximum = x + offset;
+	
+	if (!chart->ChartAreas[0]->AxisX->ScaleView->IsZoomed)
+		chart->ChartAreas[0]->AxisX->Maximum = x + offset;
+
 	chart->Invalidate();
 	//series->Points->AddXY(x, y);
 }
@@ -496,7 +470,7 @@ bool MyChart::SaveChartToCsv(System::Windows::Forms::DataVisualization::Charting
 	System::IO::Directory::CreateDirectory(path);
 
 	String^ chartName = chart->Name;
-	String^ fileName = "\\vtc_data_" + chartName + "_" + System::DateTime::Now.ToString("yyyyMMdd—HHmmss") + ".csv";
+	String^ fileName = "\\vtc_data_" + chartName + "_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
 
 	return SaveChartToCsv(chart, path + fileName);
 }
@@ -612,7 +586,6 @@ void MyChart::ScrollRight(System::Windows::Forms::DataVisualization::Charting::C
 {
 	double viewSize = chart->ChartAreas[0]->AxisX->ScaleView->ViewMaximum - chart->ChartAreas[0]->AxisX->ScaleView->ViewMinimum;
 	viewSize = viewSize / 4;
-	double step = (viewSize > 0) ? viewSize * ScrollStepFactor : 0.5;
 	double newPos = chart->ChartAreas[0]->AxisX->ScaleView->Position + viewSize;
 
 	chart->ChartAreas[0]->AxisX->ScaleView->Scroll(newPos);
@@ -622,7 +595,6 @@ void MyChart::ScrollLeft(System::Windows::Forms::DataVisualization::Charting::Ch
 {
 	double viewSize = chart->ChartAreas[0]->AxisX->ScaleView->ViewMaximum - chart->ChartAreas[0]->AxisX->ScaleView->ViewMinimum;
 	viewSize = viewSize / 4;
-	double step = (viewSize > 0) ? viewSize * ScrollStepFactor : 0.5;
 	double newPos = chart->ChartAreas[0]->AxisX->ScaleView->Position - viewSize;
 
 	chart->ChartAreas[0]->AxisX->ScaleView->Scroll(newPos);
@@ -632,7 +604,6 @@ void MyChart::ScrollUp(System::Windows::Forms::DataVisualization::Charting::Char
 {
 	double viewSize = chart->ChartAreas[0]->AxisY->ScaleView->ViewMaximum - chart->ChartAreas[0]->AxisY->ScaleView->ViewMinimum;
 	viewSize = viewSize / 4;
-	double step = (viewSize > 0) ? viewSize * ScrollStepFactor : 1.0;
 	double newPos = chart->ChartAreas[0]->AxisY->ScaleView->Position + viewSize;
 
 	chart->ChartAreas[0]->AxisY->ScaleView->Scroll(newPos);
@@ -642,7 +613,6 @@ void MyChart::ScrollDown(System::Windows::Forms::DataVisualization::Charting::Ch
 {
 	double viewSize = chart->ChartAreas[0]->AxisY->ScaleView->ViewMaximum - chart->ChartAreas[0]->AxisY->ScaleView->ViewMinimum;
 	viewSize = viewSize / 4;
-	double step = (viewSize > 0) ? viewSize * ScrollStepFactor : 1.0;
 	double newPos = chart->ChartAreas[0]->AxisY->ScaleView->Position - viewSize;
 
 	chart->ChartAreas[0]->AxisY->ScaleView->Scroll(newPos);

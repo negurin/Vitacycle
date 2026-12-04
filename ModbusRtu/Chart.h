@@ -9,8 +9,7 @@ class MyChart
 public:
 	MyChart(int seriesCount = 1);
 
-	void ResetZoomAxisX(System::Windows::Forms::DataVisualization::Charting::Axis^ axis);
-	void ResetZoomAxisY(System::Windows::Forms::DataVisualization::Charting::Axis^ axis);
+	void ResetZoomAxis(System::Windows::Forms::DataVisualization::Charting::Axis^ axis);
 
 	void ResetZoomChart(System::Windows::Forms::DataVisualization::Charting::Axis^ axisX,
 		System::Windows::Forms::DataVisualization::Charting::Axis^ axisY);
@@ -41,6 +40,7 @@ public:
 	void UpdateChart(System::Windows::Forms::DataVisualization::Charting::Series^ series, double x, double y);
 	void UpdateChart(System::Windows::Forms::DataVisualization::Charting::Series^ series,
 		System::Windows::Forms::DataVisualization::Charting::Chart^ chart, int seriesNumber, double x, double y);
+
 	void CutChartTail(System::Windows::Forms::DataVisualization::Charting::Series^ series, int history);
 	void CutChartTail(System::Windows::Forms::DataVisualization::Charting::Series^ series,
 		System::Windows::Forms::DataVisualization::Charting::Chart^ chart, int history);

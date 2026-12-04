@@ -236,12 +236,12 @@ private:
 	System::TimeSpan flowRateTime4_;
 	System::TimeSpan flowRateTime5_;
 	System::TimeSpan flowRateTime6_;
-	bool root1Enable_; // TODO: Реализовать через массив
-	bool root2Enable_;
-	bool root3Enable_;
-	bool root4Enable_;
-	bool root5Enable_;
-	bool root6Enable_;
+	bool root1Enable_ = false; // TODO: Реализовать через массив
+	bool root2Enable_ = false;
+	bool root3Enable_ = false;
+	bool root4Enable_ = false;
+	bool root5Enable_ = false;
+	bool root6Enable_ = false;
 
 public:
 	void SetPressure(int num, float press);
@@ -301,6 +301,14 @@ public:
 	static const int Root1AngleB = 149;
 	static const int Root2AngleA = 31;
 	static const int Root2AngleB = 209;
+	static const int Root3AngleA = 91;
+	static const int Root3AngleB = 269;
+	static const int Root4AngleA = 151;
+	static const int Root4AngleB = 339;
+	static const int Root5AngleA = 211;
+	static const int Root5AngleB = 39;
+	static const int Root6AngleA = 271;
+	static const int Root6AngleB = 99;
 
 public:
 	RootsData() : Actuator(MaxValves, MaxPumps) {}

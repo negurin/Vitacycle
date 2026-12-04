@@ -3,6 +3,8 @@
 #include "ModbusManager.h"
 #include "Conveyer.h"
 #include "Chart.h"
+#include <windows.h>
+#pragma comment(lib, "user32.lib")
 
 #pragma managed(push, off)
 #include "Modbus.h"
@@ -366,6 +368,23 @@ namespace ModbusRtu
 	private: System::Windows::Forms::Button^ btnRootsReset;
 	private: System::Windows::Forms::CheckBox^ chbRoot1Enable;
 	private: System::Windows::Forms::CheckBox^ chbRoot2Enable;
+	private: System::Windows::Forms::CheckBox^ chbLogAutoscroll;
+	private: System::Windows::Forms::CheckBox^ chbRoot6Enable;
+	private: System::Windows::Forms::Label^ lblConveyerRoot6Status;
+
+
+	private: System::Windows::Forms::CheckBox^ chbRoot5Enable;
+	private: System::Windows::Forms::Label^ lblConveyerRoot5Status;
+
+
+	private: System::Windows::Forms::CheckBox^ chbRoot4Enable;
+	private: System::Windows::Forms::Label^ lblConveyerRoot4Status;
+
+
+	private: System::Windows::Forms::CheckBox^ chbRoot3Enable;
+	private: System::Windows::Forms::Label^ lblConveyerRoot3Status;
+
+
 
 
 
@@ -428,6 +447,10 @@ namespace ModbusRtu
 			System::Windows::Forms::DataVisualization::Charting::Series^ series13 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
 			System::Windows::Forms::DataVisualization::Charting::Series^ series14 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
 			System::Windows::Forms::DataVisualization::Charting::Series^ series15 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series16 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series17 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series18 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series19 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
 			System::Windows::Forms::DataVisualization::Charting::Title^ title4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
 			this->gpbUartParams = (gcnew System::Windows::Forms::GroupBox());
 			this->nudChartHistory = (gcnew System::Windows::Forms::NumericUpDown());
@@ -451,6 +474,7 @@ namespace ModbusRtu
 			this->btnExit = (gcnew System::Windows::Forms::Button());
 			this->imageList32x32 = (gcnew System::Windows::Forms::ImageList(this->components));
 			this->pnlActions = (gcnew System::Windows::Forms::Panel());
+			this->chbLogAutoscroll = (gcnew System::Windows::Forms::CheckBox());
 			this->btnClearLog = (gcnew System::Windows::Forms::Button());
 			this->lblCopyright = (gcnew System::Windows::Forms::Label());
 			this->rtbLog = (gcnew System::Windows::Forms::RichTextBox());
@@ -633,6 +657,14 @@ namespace ModbusRtu
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			this->pageConveyer = (gcnew System::Windows::Forms::TabPage());
 			this->pnlConveyer = (gcnew System::Windows::Forms::Panel());
+			this->chbRoot6Enable = (gcnew System::Windows::Forms::CheckBox());
+			this->lblConveyerRoot6Status = (gcnew System::Windows::Forms::Label());
+			this->chbRoot5Enable = (gcnew System::Windows::Forms::CheckBox());
+			this->lblConveyerRoot5Status = (gcnew System::Windows::Forms::Label());
+			this->chbRoot4Enable = (gcnew System::Windows::Forms::CheckBox());
+			this->lblConveyerRoot4Status = (gcnew System::Windows::Forms::Label());
+			this->chbRoot3Enable = (gcnew System::Windows::Forms::CheckBox());
+			this->lblConveyerRoot3Status = (gcnew System::Windows::Forms::Label());
 			this->chbRoot2Enable = (gcnew System::Windows::Forms::CheckBox());
 			this->chbRoot1Enable = (gcnew System::Windows::Forms::CheckBox());
 			this->lblConveyerRoot2Status = (gcnew System::Windows::Forms::Label());
@@ -954,6 +986,7 @@ namespace ModbusRtu
 			// pnlActions
 			// 
 			this->pnlActions->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlActions->Controls->Add(this->chbLogAutoscroll);
 			this->pnlActions->Controls->Add(this->btnClearLog);
 			this->pnlActions->Controls->Add(this->lblCopyright);
 			this->pnlActions->Controls->Add(this->btnExit);
@@ -962,6 +995,21 @@ namespace ModbusRtu
 			this->pnlActions->Name = L"pnlActions";
 			this->pnlActions->Size = System::Drawing::Size(1184, 52);
 			this->pnlActions->TabIndex = 1;
+			// 
+			// chbLogAutoscroll
+			// 
+			this->chbLogAutoscroll->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->chbLogAutoscroll->AutoSize = true;
+			this->chbLogAutoscroll->Checked = true;
+			this->chbLogAutoscroll->CheckState = System::Windows::Forms::CheckState::Checked;
+			this->chbLogAutoscroll->Location = System::Drawing::Point(830, 17);
+			this->chbLogAutoscroll->Name = L"chbLogAutoscroll";
+			this->chbLogAutoscroll->Size = System::Drawing::Size(102, 17);
+			this->chbLogAutoscroll->TabIndex = 3;
+			this->chbLogAutoscroll->Text = L"Автопрокрутка";
+			this->chbLogAutoscroll->UseVisualStyleBackColor = true;
+			this->chbLogAutoscroll->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbLogAutoscroll_CheckedChanged);
 			// 
 			// btnClearLog
 			// 
@@ -2909,6 +2957,7 @@ namespace ModbusRtu
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
 			chartArea4->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
 			chartArea4->AxisY->IsInterlaced = true;
+			chartArea4->AxisY->IsStartedFromZero = false;
 			chartArea4->AxisY->LabelAutoFitMaxFontSize = 12;
 			chartArea4->AxisY->LabelStyle->Format = L"F0";
 			chartArea4->AxisY->MinorGrid->Enabled = true;
@@ -2917,6 +2966,7 @@ namespace ModbusRtu
 			chartArea4->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
 			chartArea4->AxisY->Title = L"Давление, кПа";
 			chartArea4->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea4->AxisY2->IsStartedFromZero = false;
 			chartArea4->CursorX->Interval = 0;
 			chartArea4->CursorX->IsUserEnabled = true;
 			chartArea4->CursorX->IsUserSelectionEnabled = true;
@@ -2986,24 +3036,60 @@ namespace ModbusRtu
 			series13->LegendText = L"КМ6";
 			series13->Name = L"Press6";
 			series13->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series14->BorderWidth = 3;
+			series14->BorderWidth = 2;
 			series14->ChartArea = L"ChartRoots";
 			series14->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series14->Color = System::Drawing::Color::HotPink;
+			series14->Color = System::Drawing::Color::CornflowerBlue;
 			series14->LabelBorderWidth = 2;
 			series14->Legend = L"Legend1";
 			series14->LegendText = L"Расход КМ1, мс";
 			series14->Name = L"FlowRateMs1";
 			series14->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series15->BorderWidth = 3;
+			series15->BorderWidth = 2;
 			series15->ChartArea = L"ChartRoots";
 			series15->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series15->Color = System::Drawing::Color::Orchid;
+			series15->Color = System::Drawing::Color::LightGreen;
 			series15->LabelBorderWidth = 2;
 			series15->Legend = L"Legend1";
 			series15->LegendText = L"Расход КМ2, мс";
 			series15->Name = L"FlowRateMs2";
 			series15->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series16->BorderWidth = 2;
+			series16->ChartArea = L"ChartRoots";
+			series16->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series16->Color = System::Drawing::Color::Salmon;
+			series16->LabelBorderWidth = 2;
+			series16->Legend = L"Legend1";
+			series16->LegendText = L"Расход КМ3, мс";
+			series16->Name = L"FlowRateMs3";
+			series16->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series17->BorderWidth = 2;
+			series17->ChartArea = L"ChartRoots";
+			series17->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series17->Color = System::Drawing::Color::Wheat;
+			series17->LabelBorderWidth = 2;
+			series17->Legend = L"Legend1";
+			series17->LegendText = L"Расход КМ4, мс";
+			series17->Name = L"FlowRateMs4";
+			series17->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series18->BorderWidth = 2;
+			series18->ChartArea = L"ChartRoots";
+			series18->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series18->Color = System::Drawing::Color::PaleTurquoise;
+			series18->LabelBorderWidth = 2;
+			series18->Legend = L"Legend1";
+			series18->LegendText = L"Расход КМ5, мс";
+			series18->Name = L"FlowRateMs5";
+			series18->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series19->BorderWidth = 2;
+			series19->ChartArea = L"ChartRoots";
+			series19->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series19->Color = System::Drawing::Color::Plum;
+			series19->LabelBorderWidth = 2;
+			series19->Legend = L"Legend1";
+			series19->LegendText = L"Расход КМ6, мс";
+			series19->Name = L"FlowRateMs6";
+			series19->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
 			this->chartRootsPress->Series->Add(series8);
 			this->chartRootsPress->Series->Add(series9);
 			this->chartRootsPress->Series->Add(series10);
@@ -3012,6 +3098,10 @@ namespace ModbusRtu
 			this->chartRootsPress->Series->Add(series13);
 			this->chartRootsPress->Series->Add(series14);
 			this->chartRootsPress->Series->Add(series15);
+			this->chartRootsPress->Series->Add(series16);
+			this->chartRootsPress->Series->Add(series17);
+			this->chartRootsPress->Series->Add(series18);
+			this->chartRootsPress->Series->Add(series19);
 			this->chartRootsPress->Size = System::Drawing::Size(265, 256);
 			this->chartRootsPress->TabIndex = 27;
 			title4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
@@ -3489,6 +3579,14 @@ namespace ModbusRtu
 			// 
 			// pnlConveyer
 			// 
+			this->pnlConveyer->Controls->Add(this->chbRoot6Enable);
+			this->pnlConveyer->Controls->Add(this->lblConveyerRoot6Status);
+			this->pnlConveyer->Controls->Add(this->chbRoot5Enable);
+			this->pnlConveyer->Controls->Add(this->lblConveyerRoot5Status);
+			this->pnlConveyer->Controls->Add(this->chbRoot4Enable);
+			this->pnlConveyer->Controls->Add(this->lblConveyerRoot4Status);
+			this->pnlConveyer->Controls->Add(this->chbRoot3Enable);
+			this->pnlConveyer->Controls->Add(this->lblConveyerRoot3Status);
 			this->pnlConveyer->Controls->Add(this->chbRoot2Enable);
 			this->pnlConveyer->Controls->Add(this->chbRoot1Enable);
 			this->pnlConveyer->Controls->Add(this->lblConveyerRoot2Status);
@@ -3508,6 +3606,86 @@ namespace ModbusRtu
 			this->pnlConveyer->Name = L"pnlConveyer";
 			this->pnlConveyer->Size = System::Drawing::Size(1176, 633);
 			this->pnlConveyer->TabIndex = 0;
+			// 
+			// chbRoot6Enable
+			// 
+			this->chbRoot6Enable->AutoSize = true;
+			this->chbRoot6Enable->Location = System::Drawing::Point(480, 444);
+			this->chbRoot6Enable->Name = L"chbRoot6Enable";
+			this->chbRoot6Enable->Size = System::Drawing::Size(48, 17);
+			this->chbRoot6Enable->TabIndex = 53;
+			this->chbRoot6Enable->Text = L"КМ6";
+			this->chbRoot6Enable->UseVisualStyleBackColor = true;
+			this->chbRoot6Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot6Enable_CheckedChanged);
+			// 
+			// lblConveyerRoot6Status
+			// 
+			this->lblConveyerRoot6Status->AutoSize = true;
+			this->lblConveyerRoot6Status->Location = System::Drawing::Point(602, 445);
+			this->lblConveyerRoot6Status->Name = L"lblConveyerRoot6Status";
+			this->lblConveyerRoot6Status->Size = System::Drawing::Size(68, 13);
+			this->lblConveyerRoot6Status->TabIndex = 52;
+			this->lblConveyerRoot6Status->Text = L"Остановлен";
+			// 
+			// chbRoot5Enable
+			// 
+			this->chbRoot5Enable->AutoSize = true;
+			this->chbRoot5Enable->Location = System::Drawing::Point(480, 398);
+			this->chbRoot5Enable->Name = L"chbRoot5Enable";
+			this->chbRoot5Enable->Size = System::Drawing::Size(48, 17);
+			this->chbRoot5Enable->TabIndex = 51;
+			this->chbRoot5Enable->Text = L"КМ5";
+			this->chbRoot5Enable->UseVisualStyleBackColor = true;
+			this->chbRoot5Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot5Enable_CheckedChanged);
+			// 
+			// lblConveyerRoot5Status
+			// 
+			this->lblConveyerRoot5Status->AutoSize = true;
+			this->lblConveyerRoot5Status->Location = System::Drawing::Point(602, 399);
+			this->lblConveyerRoot5Status->Name = L"lblConveyerRoot5Status";
+			this->lblConveyerRoot5Status->Size = System::Drawing::Size(68, 13);
+			this->lblConveyerRoot5Status->TabIndex = 50;
+			this->lblConveyerRoot5Status->Text = L"Остановлен";
+			// 
+			// chbRoot4Enable
+			// 
+			this->chbRoot4Enable->AutoSize = true;
+			this->chbRoot4Enable->Location = System::Drawing::Point(480, 352);
+			this->chbRoot4Enable->Name = L"chbRoot4Enable";
+			this->chbRoot4Enable->Size = System::Drawing::Size(48, 17);
+			this->chbRoot4Enable->TabIndex = 49;
+			this->chbRoot4Enable->Text = L"КМ4";
+			this->chbRoot4Enable->UseVisualStyleBackColor = true;
+			this->chbRoot4Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot4Enable_CheckedChanged);
+			// 
+			// lblConveyerRoot4Status
+			// 
+			this->lblConveyerRoot4Status->AutoSize = true;
+			this->lblConveyerRoot4Status->Location = System::Drawing::Point(602, 354);
+			this->lblConveyerRoot4Status->Name = L"lblConveyerRoot4Status";
+			this->lblConveyerRoot4Status->Size = System::Drawing::Size(68, 13);
+			this->lblConveyerRoot4Status->TabIndex = 48;
+			this->lblConveyerRoot4Status->Text = L"Остановлен";
+			// 
+			// chbRoot3Enable
+			// 
+			this->chbRoot3Enable->AutoSize = true;
+			this->chbRoot3Enable->Location = System::Drawing::Point(480, 306);
+			this->chbRoot3Enable->Name = L"chbRoot3Enable";
+			this->chbRoot3Enable->Size = System::Drawing::Size(48, 17);
+			this->chbRoot3Enable->TabIndex = 47;
+			this->chbRoot3Enable->Text = L"КМ3";
+			this->chbRoot3Enable->UseVisualStyleBackColor = true;
+			this->chbRoot3Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot3Enable_CheckedChanged);
+			// 
+			// lblConveyerRoot3Status
+			// 
+			this->lblConveyerRoot3Status->AutoSize = true;
+			this->lblConveyerRoot3Status->Location = System::Drawing::Point(602, 308);
+			this->lblConveyerRoot3Status->Name = L"lblConveyerRoot3Status";
+			this->lblConveyerRoot3Status->Size = System::Drawing::Size(68, 13);
+			this->lblConveyerRoot3Status->TabIndex = 46;
+			this->lblConveyerRoot3Status->Text = L"Остановлен";
 			// 
 			// chbRoot2Enable
 			// 
@@ -3561,12 +3739,12 @@ namespace ModbusRtu
 			// cmbConveyerPhotoperiod
 			// 
 			this->cmbConveyerPhotoperiod->FormattingEnabled = true;
-			this->cmbConveyerPhotoperiod->Items->AddRange(gcnew cli::array< System::Object^  >(2) { L"720", L"1440" });
+			this->cmbConveyerPhotoperiod->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"720", L"1440", L"43200" });
 			this->cmbConveyerPhotoperiod->Location = System::Drawing::Point(189, 73);
 			this->cmbConveyerPhotoperiod->Name = L"cmbConveyerPhotoperiod";
 			this->cmbConveyerPhotoperiod->Size = System::Drawing::Size(121, 21);
 			this->cmbConveyerPhotoperiod->TabIndex = 39;
-			this->cmbConveyerPhotoperiod->Text = L"720";
+			this->cmbConveyerPhotoperiod->Text = L"43200";
 			this->cmbConveyerPhotoperiod->SelectedIndexChanged += gcnew System::EventHandler(this, &MainForm::cmbConveyerPhotoperiod_SelectedIndexChanged);
 			this->cmbConveyerPhotoperiod->TextUpdate += gcnew System::EventHandler(this, &MainForm::cmbConveyerPhotoperiod_TextUpdate);
 			// 
@@ -3848,8 +4026,12 @@ namespace ModbusRtu
 		Series^ rootsSeriesPress4;
 		Series^ rootsSeriesPress5;
 		Series^ rootsSeriesPress6;
-		Series^ rootsSeriesPress7; // INFO: Flow rate Roots1, ms
-		Series^ rootsSeriesPress8; // INFO: Flow rate Roots2, ms
+		Series^ rootsSeriesFlowRate1; // INFO: Flow rate Roots1, ms
+		Series^ rootsSeriesFlowRate2; // INFO: Flow rate Roots2, ms
+		Series^ rootsSeriesFlowRate3; // INFO: Flow rate Roots2, ms
+		Series^ rootsSeriesFlowRate4; // INFO: Flow rate Roots2, ms
+		Series^ rootsSeriesFlowRate5; // INFO: Flow rate Roots2, ms
+		Series^ rootsSeriesFlowRate6; // INFO: Flow rate Roots2, ms
 		Series^ buaSeriesConduct;
 		Series^ buaSeriesPress1;
 		Series^ buaSeriesPress2;
@@ -3930,8 +4112,12 @@ namespace ModbusRtu
 			delete rootsSeriesPress4;
 			delete rootsSeriesPress5;
 			delete rootsSeriesPress6;
-			delete rootsSeriesPress7;
-			delete rootsSeriesPress8;
+			delete rootsSeriesFlowRate1;
+			delete rootsSeriesFlowRate2;
+			delete rootsSeriesFlowRate3;
+			delete rootsSeriesFlowRate4;
+			delete rootsSeriesFlowRate5;
+			delete rootsSeriesFlowRate6;
 			delete buaSeriesConduct;
 			delete buaSeriesPress1;
 			delete buaSeriesPress2;
@@ -3959,8 +4145,12 @@ namespace ModbusRtu
 			rootsSeriesPress4 = nullptr;
 			rootsSeriesPress5 = nullptr;
 			rootsSeriesPress6 = nullptr;
-			rootsSeriesPress7 = nullptr;
-			rootsSeriesPress8 = nullptr;
+			rootsSeriesFlowRate1 = nullptr;
+			rootsSeriesFlowRate2 = nullptr;
+			rootsSeriesFlowRate3 = nullptr;
+			rootsSeriesFlowRate4 = nullptr;
+			rootsSeriesFlowRate5 = nullptr;
+			rootsSeriesFlowRate6 = nullptr;
 			buaSeriesConduct = nullptr;
 			buaSeriesPress1 = nullptr;
 			buaSeriesPress2 = nullptr;
@@ -4038,6 +4228,7 @@ namespace ModbusRtu
 		this->cmbBaudrate->SelectedIndex = 0;
 
 		this->btnClearLog->Visible = false;
+		this->chbLogAutoscroll->Visible = false;
 
 		this->chlbLightPlates->SelectedIndex = 0;
 
@@ -4189,8 +4380,12 @@ namespace ModbusRtu
 		rootsSeriesPress4 = this->chartRootsPress->Series["Press4"];
 		rootsSeriesPress5 = this->chartRootsPress->Series["Press5"];
 		rootsSeriesPress6 = this->chartRootsPress->Series["Press6"];
-		rootsSeriesPress7 = this->chartRootsPress->Series["FlowRateMs1"];
-		rootsSeriesPress8 = this->chartRootsPress->Series["FlowRateMs2"];
+		rootsSeriesFlowRate1 = this->chartRootsPress->Series["FlowRateMs1"];
+		rootsSeriesFlowRate2 = this->chartRootsPress->Series["FlowRateMs2"];
+		rootsSeriesFlowRate3 = this->chartRootsPress->Series["FlowRateMs3"];
+		rootsSeriesFlowRate4 = this->chartRootsPress->Series["FlowRateMs4"];
+		rootsSeriesFlowRate5 = this->chartRootsPress->Series["FlowRateMs5"];
+		rootsSeriesFlowRate6 = this->chartRootsPress->Series["FlowRateMs6"];
 		buaSeriesConduct = this->chartConduct->Series["SeriesConduct"];
 		buaSeriesPress1 = this->chartPressure->Series["BuaSeriesPress1"];
 		buaSeriesPress2 = this->chartPressure->Series["BuaSeriesPress2"];
@@ -4373,8 +4568,12 @@ namespace ModbusRtu
 		chartRoots_->DrawDemoPlot(rootsSeriesPress4, 5);
 		chartRoots_->DrawDemoPlot(rootsSeriesPress5, 6);
 		chartRoots_->DrawDemoPlot(rootsSeriesPress6, 7);
-		chartRoots_->DrawDemoPlot(rootsSeriesPress7, 8);
-		chartRoots_->DrawDemoPlot(rootsSeriesPress8, 9);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate1, 8);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate2, 9);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate3, 10);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate4, 11);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate5, 12);
+		chartRoots_->DrawDemoPlot(rootsSeriesFlowRate6, 13);
 		chartAirFilter_->DrawDemoPlot(airFilterSeries1, 8);
 		chartAirFilter_->DrawDemoPlot(airFilterSeries2, 9);
 		chartAirFilter_->DrawDemoPlot(airFilterSeries3, 10);
@@ -4486,6 +4685,16 @@ namespace ModbusRtu
 		this->nudPollPeriod->Enabled = flag;
 	}
 
+	private: void EnableConveyerRootsSelection(bool state)
+	{
+		this->chbRoot1Enable->Enabled = state;
+		this->chbRoot2Enable->Enabled = state;
+		this->chbRoot3Enable->Enabled = state;
+		this->chbRoot4Enable->Enabled = state;
+		this->chbRoot5Enable->Enabled = state;
+		this->chbRoot6Enable->Enabled = state;
+	}
+
 	private: void FontInitialize()
 	{
 		fontCollectionBold_ = gcnew PrivateFontCollection();
@@ -4554,10 +4763,18 @@ namespace ModbusRtu
 			this->lblConveyerBua->Font = ptSansBold16;
 			this->chbRoot1Enable->Font = ptSansBold16;
 			this->chbRoot2Enable->Font = ptSansBold16;
+			this->chbRoot3Enable->Font = ptSansBold16;
+			this->chbRoot4Enable->Font = ptSansBold16;
+			this->chbRoot5Enable->Font = ptSansBold16;
+			this->chbRoot6Enable->Font = ptSansBold16;
 			this->lblConveyerLight->Font = ptSansBold16;
 			this->lblConveyerBuaStatus->Font = ptSansBold16;
 			this->lblConveyerRoot1Status->Font = ptSansBold16;
 			this->lblConveyerRoot2Status->Font = ptSansBold16;
+			this->lblConveyerRoot3Status->Font = ptSansBold16;
+			this->lblConveyerRoot4Status->Font = ptSansBold16;
+			this->lblConveyerRoot5Status->Font = ptSansBold16;
+			this->lblConveyerRoot6Status->Font = ptSansBold16;
 			this->lblConveyerLightStatus->Font = ptSansBold16;
 			this->lblConveyerPhotoperiod->Font = ptSansBold12;
 			this->lblConductometerPu->Font = ptSansNarrow12;
@@ -4582,10 +4799,18 @@ namespace ModbusRtu
 			this->lblConveyerBua->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->chbRoot1Enable->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->chbRoot2Enable->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->chbRoot3Enable->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->chbRoot4Enable->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->chbRoot5Enable->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->chbRoot6Enable->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerLight->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerBuaStatus->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerRoot1Status->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerRoot2Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblConveyerRoot3Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblConveyerRoot4Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblConveyerRoot5Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblConveyerRoot6Status->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerLightStatus->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblRootsPosition->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerPhotoperiod->ForeColor = System::Drawing::SystemColors::GrayText;
@@ -4854,26 +5079,38 @@ namespace ModbusRtu
 		{
 		case(VtcRegisters::rootsPress1):
 			UpdateDataRoot(1, this->tbxRootPS1, data, rootsSeriesPress1);
-			UpdateFlowRate(1, rootsSeriesPress7);
+			UpdateFlowRate(1, rootsSeriesFlowRate1);
 			break; // FIXIT: Может создать объект rootModuleN и из него вытаскивать данные??
 		case(VtcRegisters::rootsValv1Stt): UpdateValveBtn(data, roots_, &roots_->Valve1, this->btnRootValve1); break; // ...тогда вызов был бы: UpdateData(rootModule1);
 		case(VtcRegisters::rootsPump1Stt): UpdatePumpBtn(data, roots_, &roots_->Pump1, this->btnRootPump1); break;
 		case(VtcRegisters::rootsPress2):
 			UpdateDataRoot(2, this->tbxRootPS2, data, rootsSeriesPress2);
-			UpdateFlowRate(2, rootsSeriesPress8);
+			UpdateFlowRate(2, rootsSeriesFlowRate2);
 			break;
 		case(VtcRegisters::rootsValv2Stt): UpdateValveBtn(data, roots_, &roots_->Valve2, this->btnRootValve2); break;
 		case(VtcRegisters::rootsPump2Stt): UpdatePumpBtn(data, roots_, &roots_->Pump2, this->btnRootPump2); break;
-		case(VtcRegisters::rootsPress3): UpdateDataRoot(3, this->tbxRootPS3, data, rootsSeriesPress3); break;
+		case(VtcRegisters::rootsPress3):
+			UpdateDataRoot(3, this->tbxRootPS3, data, rootsSeriesPress3);
+			UpdateFlowRate(3, rootsSeriesFlowRate3);
+			break;
 		case(VtcRegisters::rootsValv3Stt): UpdateValveBtn(data, roots_, &roots_->Valve3, this->btnRootValve3); break;
 		case(VtcRegisters::rootsPump3Stt): UpdatePumpBtn(data, roots_, &roots_->Pump3, this->btnRootPump3); break;
-		case(VtcRegisters::rootsPress4): UpdateDataRoot(4, this->tbxRootPS4, data, rootsSeriesPress4); break;
+		case(VtcRegisters::rootsPress4):
+			UpdateDataRoot(4, this->tbxRootPS4, data, rootsSeriesPress4);
+			UpdateFlowRate(4, rootsSeriesFlowRate4);
+			break;
 		case(VtcRegisters::rootsValv4Stt): UpdateValveBtn(data, roots_, &roots_->Valve4, this->btnRootValve4); break;
 		case(VtcRegisters::rootsPump4Stt): UpdatePumpBtn(data, roots_, &roots_->Pump4, this->btnRootPump4); break;
-		case(VtcRegisters::rootsPress5): UpdateDataRoot(5, this->tbxRootPS5, data, rootsSeriesPress5); break;
+		case(VtcRegisters::rootsPress5):
+			UpdateDataRoot(5, this->tbxRootPS5, data, rootsSeriesPress5);
+			UpdateFlowRate(5, rootsSeriesFlowRate5);
+			break;
 		case(VtcRegisters::rootsValv5Stt): UpdateValveBtn(data, roots_, &roots_->Valve5, this->btnRootValve5); break;
 		case(VtcRegisters::rootsPump5Stt): UpdatePumpBtn(data, roots_, &roots_->Pump5, this->btnRootPump5); break;
-		case(VtcRegisters::rootsPress6): UpdateDataRoot(6, this->tbxRootPS6, data, rootsSeriesPress6); break;
+		case(VtcRegisters::rootsPress6):
+			UpdateDataRoot(6, this->tbxRootPS6, data, rootsSeriesPress6);
+			UpdateFlowRate(6, rootsSeriesFlowRate6);
+			break;
 		case(VtcRegisters::rootsValv6Stt): UpdateValveBtn(data, roots_, &roots_->Valve6, this->btnRootValve6); break;
 		case(VtcRegisters::rootsPump6Stt): UpdatePumpBtn(data, roots_, &roots_->Pump6, this->btnRootPump6); break;
 		case(VtcRegisters::rootsXCoord): UpdateBuaCoord(1, this->tbxRootsPosition, data, "X: "); break;
@@ -4894,7 +5131,9 @@ namespace ModbusRtu
 			rootsSeriesPress1->Points->Count.ToString(), rootsSeriesPress2->Points->Count.ToString(),
 			rootsSeriesPress3->Points->Count.ToString(), rootsSeriesPress4->Points->Count.ToString(),
 			rootsSeriesPress5->Points->Count.ToString(), rootsSeriesPress6->Points->Count.ToString(),
-			rootsSeriesPress7->Points->Count.ToString(), rootsSeriesPress8->Points->Count.ToString(),
+			rootsSeriesFlowRate1->Points->Count.ToString(), rootsSeriesFlowRate2->Points->Count.ToString(),
+			rootsSeriesFlowRate3->Points->Count.ToString(), rootsSeriesFlowRate4->Points->Count.ToString(),
+			rootsSeriesFlowRate5->Points->Count.ToString(), rootsSeriesFlowRate6->Points->Count.ToString(),
 			airFilterSeries1->Points->Count.ToString(), airFilterSeries2->Points->Count.ToString(),
 			airFilterSeries3->Points->Count.ToString(), airFilterSeries4->Points->Count.ToString()
 		);
@@ -5247,10 +5486,13 @@ namespace ModbusRtu
 
 	private: void ScrollToTheEndText()
 	{
-		if (rtbLog->TextLength > 0)
+		if (this->chbLogAutoscroll->Checked)
 		{
-			rtbLog->SelectionStart = rtbLog->TextLength;
-			rtbLog->SelectionLength = 0;
+			if (rtbLog->TextLength > 0)
+			{
+				rtbLog->SelectionStart = rtbLog->TextLength;
+				rtbLog->SelectionLength = 0;
+			}
 		}
 	}
 
@@ -5277,6 +5519,9 @@ namespace ModbusRtu
 
 	private: void LogMessage(String^ message)
 	{
+		const UINT EM_GETSCROLLPOS = WM_USER + 221; // 0x04DD
+		const UINT EM_SETSCROLLPOS = WM_USER + 222; // 0x04DE
+
 		if (rtbLog == nullptr) return;
 		if (rtbLog->IsDisposed || rtbLog->Disposing) return;
 
@@ -5295,10 +5540,36 @@ namespace ModbusRtu
 
 			if (rtbLog->IsDisposed || rtbLog->Disposing) return;
 
-			rtbLog->AppendText(GetCurrTimeStamp() + " | " + message + Environment::NewLine);
+			if (this->chbLogAutoscroll->Checked == false)
+			{
+				HWND hWnd = reinterpret_cast<HWND>(rtbLog->Handle.ToPointer()); //
+
+				POINT scrollPos = { 0, 0 }; //
+				::SendMessage(hWnd, EM_GETSCROLLPOS, static_cast<WPARAM>(0), reinterpret_cast<LPARAM>(&scrollPos));
+
+				int savedSelStart = rtbLog->SelectionStart;
+				int savedSelLength = rtbLog->SelectionLength;
+
+				SendMessage(hWnd, WM_SETREDRAW, FALSE, 0);
+
+				rtbLog->AppendText(GetCurrTimeStamp() + " | " + message + Environment::NewLine);
+
+				rtbLog->SelectionStart = savedSelStart;
+				rtbLog->SelectionLength = savedSelLength;
+
+				SendMessage(hWnd, EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&scrollPos));
+
+				SendMessage(hWnd, WM_SETREDRAW, TRUE, 0);
+				rtbLog->Invalidate();
+			}
+			else
+			{
+				rtbLog->AppendText(GetCurrTimeStamp() + " | " + message + Environment::NewLine);
+			}
+
 			Logger::logLength++;
 
-			ScrollToTheEndText();
+			//ScrollToTheEndText();
 
 			TrimLogLines(rtbLog, Logger::maxLogLength);
 		}
@@ -5310,6 +5581,9 @@ namespace ModbusRtu
 
 	private: void ShowInfo(String^ message)
 	{
+		const UINT EM_GETSCROLLPOS = WM_USER + 221; // 0x04DD
+		const UINT EM_SETSCROLLPOS = WM_USER + 222; // 0x04DE
+
 		if (rtbLog->InvokeRequired)
 		{
 			rtbLog->BeginInvoke(gcnew Action<String^>(this, &MainForm::LogMessage), message);
@@ -5325,10 +5599,38 @@ namespace ModbusRtu
 		{
 			if (String::IsNullOrEmpty(message)) message = String::Empty;
 
-			rtbLog->AppendText(message + Environment::NewLine);
+			if (this->chbLogAutoscroll->Checked == false)
+			{
+
+				HWND hWnd = reinterpret_cast<HWND>(rtbLog->Handle.ToPointer());
+
+				POINT scrollPos = { 0, 0 };
+				::SendMessage(hWnd, EM_GETSCROLLPOS, static_cast<WPARAM>(0), reinterpret_cast<LPARAM>(&scrollPos));
+
+				int savedSelStart = rtbLog->SelectionStart;
+				int savedSelLength = rtbLog->SelectionLength;
+
+				SendMessage(hWnd, WM_SETREDRAW, FALSE, 0);
+
+				rtbLog->AppendText(message + Environment::NewLine);
+
+				rtbLog->SelectionStart = savedSelStart;
+				rtbLog->SelectionLength = savedSelLength;
+
+				SendMessage(hWnd, EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&scrollPos));
+
+				SendMessage(hWnd, WM_SETREDRAW, TRUE, 0);
+				rtbLog->Invalidate();
+			}
+			else
+			{
+				rtbLog->AppendText(message + Environment::NewLine);
+
+			}
+
 			Logger::logLength++;
 
-			ScrollToTheEndText();
+			//ScrollToTheEndText();
 		}
 		finally
 		{
@@ -5405,12 +5707,14 @@ namespace ModbusRtu
 		else if (selectedPage->Name == L"pageLog")
 		{
 			this->btnClearLog->Visible = true;
+			this->chbLogAutoscroll->Visible = true;
 			this->rtbLog->Focus();
 		}
 
 		if (selectedPage->Name != L"pageLog")
 		{
 			this->btnClearLog->Visible = false;
+			this->chbLogAutoscroll->Visible = false;
 		}
 	}
 
@@ -5760,6 +6064,10 @@ namespace ModbusRtu
 	{
 		SetRootLabelStatus(this->lblConveyerRoot1Status, conveyer_->GetRootStatus(1));
 		SetRootLabelStatus(this->lblConveyerRoot2Status, conveyer_->GetRootStatus(2));
+		SetRootLabelStatus(this->lblConveyerRoot3Status, conveyer_->GetRootStatus(3));
+		SetRootLabelStatus(this->lblConveyerRoot4Status, conveyer_->GetRootStatus(4));
+		SetRootLabelStatus(this->lblConveyerRoot5Status, conveyer_->GetRootStatus(5));
+		SetRootLabelStatus(this->lblConveyerRoot6Status, conveyer_->GetRootStatus(6));
 	}
 
 	private: void SetRootLabelStatus(System::Windows::Forms::Label^ label, ConveyerStatus status)
@@ -6339,6 +6647,8 @@ namespace ModbusRtu
 				modbusMgr_->commands[modbusMgr_->WriteBuaPump3Cmd]->RegAddr = VtcRegisters::buaPump3Imp; // INFO: Enable impulse mode
 				this->btnStartConveyer->BackColor = Color::PaleGreen;
 				conveyer_->Start();
+
+				EnableConveyerRootsSelection(false);
 			}
 		}
 	}
@@ -6350,6 +6660,8 @@ namespace ModbusRtu
 			modbusMgr_->commands[modbusMgr_->WriteBuaPump3Cmd]->RegAddr = VtcRegisters::buaPump3Cmd; // INFO: Disable impulse mode
 			this->btnStartConveyer->ResetBackColor();
 			conveyer_->Stop();
+
+			EnableConveyerRootsSelection(true);
 		}
 	}
 
@@ -6494,5 +6806,30 @@ namespace ModbusRtu
 		roots_->SetRootEnable(2, this->chbRoot2Enable->Checked);
 	}
 
-	};
+	private: System::Void chbRoot3Enable_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		roots_->SetRootEnable(3, this->chbRoot3Enable->Checked);
+	}
+
+	private: System::Void chbRoot4Enable_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		roots_->SetRootEnable(4, this->chbRoot4Enable->Checked);
+	}
+
+	private: System::Void chbRoot5Enable_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		roots_->SetRootEnable(5, this->chbRoot5Enable->Checked);
+	}
+
+	private: System::Void chbRoot6Enable_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		roots_->SetRootEnable(6, this->chbRoot6Enable->Checked);
+	}
+
+	private: System::Void chbLogAutoscroll_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
+	{
+		if (this->chbLogAutoscroll->Checked == true)
+			this->rtbLog->Focus();
+	}
+};
 }

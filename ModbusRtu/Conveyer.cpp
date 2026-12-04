@@ -13,10 +13,22 @@ Conveyer::Conveyer(ModbusManager^ mdbs, LogDelegate^ logger, RootsData* roots, B
 	if (bua == nullptr) throw gcnew System::ArgumentNullException("bua");
 	if (light == nullptr) throw gcnew System::ArgumentNullException("light");
 
-	roots1Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 1);
-	roots2Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 2);
+	//roots1Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 1);
+	//roots2Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 2);
 	buaCtrl_ = gcnew BuaCtrl(mdbs_, logger_, bua_);
 	lightCtrl_ = gcnew LightCtrl(mdbs_, logger_, light_);
+
+	rootsCtrl_ = gcnew List<RootsCtrl^>();
+
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 1));
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 2));
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 3));
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 4));
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 5));
+	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 6));
+
+	for (int i = 0; i < MaxRootsModules; i++)
+		rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, i + 1));
 }
 
 Conveyer::~Conveyer()
@@ -47,10 +59,13 @@ void Conveyer::Start(int intervalMs)
 
 	SetStatus(ConveyerStatus::Enable);
 
-	roots1Ctrl_->StartAutomation();
-	roots2Ctrl_->StartAutomation();
+	//roots1Ctrl_->StartAutomation();
+	//roots2Ctrl_->StartAutomation();
 	buaCtrl_->StartAutomation();
 	lightCtrl_->StartAutomation();
+
+	for each (RootsCtrl ^ root in rootsCtrl_)
+		root->StartAutomation();
 
 	conveyerThread_ = gcnew Thread(gcnew ThreadStart(this, &Conveyer::ConveyerWorker));
 	conveyerThread_->IsBackground = true;
@@ -59,10 +74,13 @@ void Conveyer::Start(int intervalMs)
 
 void Conveyer::Stop()
 {
-	roots1Ctrl_->StopAutomation();
-	roots2Ctrl_->StopAutomation();
+	//roots1Ctrl_->StopAutomation();
+	//roots2Ctrl_->StopAutomation();
 	buaCtrl_->StopAutomation();
 	lightCtrl_->StopAutomation();
+
+	for each (RootsCtrl ^ root in rootsCtrl_)
+		root->StopAutomation();
 }
 
 void Conveyer::Abort()
@@ -116,13 +134,20 @@ void Conveyer::ConveyerWorker()
 	{
 		if (msElapsedSinceMarker(lastPoll) >= pollIntervalMs_)
 		{
-			roots1Ctrl_->UpdateAutomation();
-			roots2Ctrl_->UpdateAutomation();
+			//roots1Ctrl_->UpdateAutomation();
+			//roots2Ctrl_->UpdateAutomation();
 			buaCtrl_->UpdateAutomation();
 			lightCtrl_->UpdateAutomation();
 
-			if (roots1Ctrl_->Status == ConveyerStatus::Disable &&
-				roots2Ctrl_->Status == ConveyerStatus::Disable &&
+			for each (RootsCtrl ^ root in rootsCtrl_)
+				root->UpdateAutomation();
+
+			if (rootsCtrl_[0]->Status == ConveyerStatus::Disable &&
+				rootsCtrl_[1]->Status == ConveyerStatus::Disable &&
+				rootsCtrl_[2]->Status == ConveyerStatus::Disable &&
+				rootsCtrl_[3]->Status == ConveyerStatus::Disable &&
+				rootsCtrl_[4]->Status == ConveyerStatus::Disable &&
+				rootsCtrl_[5]->Status == ConveyerStatus::Disable &&
 				buaCtrl_->Status == ConveyerStatus::Disable &&
 				lightCtrl_->Status == ConveyerStatus::Disable)
 			{
@@ -153,15 +178,18 @@ ConveyerStatus Conveyer::GetBuaStatus()
 
 ConveyerStatus Conveyer::GetRootStatus(int number)
 {
-	switch (number)
-	{
-	case (1): return roots1Ctrl_->Status;
-	case (2): return roots2Ctrl_->Status;
-	case (3): return ConveyerStatus::Disable;
-	case (4): return ConveyerStatus::Disable;
-	case (5): return ConveyerStatus::Disable;
-	default: return ConveyerStatus::Disable;
-	}
+	//return ConveyerStatus::Disable;
+	return rootsCtrl_[number - 1]->Status;
+
+	//switch (number)
+	//{
+	//case (1): return roots1Ctrl_->Status;
+	//case (2): return roots2Ctrl_->Status;
+	//case (3): return ConveyerStatus::Disable;
+	//case (4): return ConveyerStatus::Disable;
+	//case (5): return ConveyerStatus::Disable;
+	//default: return ConveyerStatus::Disable;
+	//}
 }
 
 ConveyerStatus Conveyer::GetLightStatus()
@@ -255,7 +283,7 @@ RootsCtrl::RootsCtrl(ModbusManager^ mdbs, LogDelegate^ logger, RootsData* roots,
 	if (roots == nullptr) throw gcnew System::ArgumentNullException("roots");
 	if (bua == nullptr) throw gcnew System::ArgumentNullException("bua");
 
-	stopwatch_ = gcnew Stopwatch();
+	flowRateTimer_ = gcnew Stopwatch();
 
 	Name = "КМ" + rootNumber;
 	RootNumber = rootNumber;
@@ -279,8 +307,8 @@ void RootsCtrl::UpdateAutomation()
 	{
 		Angle = roots_->GetAngle();
 		Press = roots_->GetPressure(RootNumber);
-		roots_->SetFlowRateMs(RootNumber, stopwatch_->ElapsedMilliseconds);
-		roots_->SetFlowRateTime(RootNumber, stopwatch_->Elapsed);
+		roots_->SetFlowRateMs(RootNumber, flowRateTimer_->ElapsedMilliseconds);
+		roots_->SetFlowRateTime(RootNumber, flowRateTimer_->Elapsed);
 
 		if (Status == ConveyerStatus::Initializing) // INFO: Initialize Roots
 		{
@@ -288,13 +316,13 @@ void RootsCtrl::UpdateAutomation()
 				SetStatus(ConveyerStatus::RootsStartBubbleRemoving);
 			else if (Press <= PressLoKPa)
 			{
-				if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
-					SetStatus(ConveyerStatus::RootsIrrigation);
+				//if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
+				SetStatus(ConveyerStatus::RootsIrrigation);
 			}
 			else
 			{
-				if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
-					SetStatus(ConveyerStatus::RootsIrrigation);
+				//if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
+				SetStatus(ConveyerStatus::RootsIrrigation);
 			}
 		}
 		else if (Status == ConveyerStatus::RootsIrrigation) // INFO: Режим полива (Irrigation)
@@ -311,8 +339,9 @@ void RootsCtrl::UpdateAutomation()
 						if (GetRootValveState(RootNumber) == BtStateOff)
 							OpenRootValve(RootNumber);
 
-						if (stopwatch_->IsRunning == false)
-							stopwatch_->Start();
+						if (GetBuaPumpState(bua_->Pump1) == BtStateOn || GetBuaPumpState(bua_->Pump2) == BtStateOn)
+							if (flowRateTimer_->IsRunning == false)
+								flowRateTimer_->Start();
 
 						if (bua_->SprinkleTank == Tank1)
 						{
@@ -349,10 +378,12 @@ void RootsCtrl::UpdateAutomation()
 				if (GetBuaPumpState(bua_->Pump1) == BtStateOff &&
 					GetBuaPumpState(bua_->Pump2) == BtStateOff &&
 					GetRootValveState(RootNumber) == BtStateOn)
+				{
 					CloseRootValve(RootNumber);
 
-				if (stopwatch_->IsRunning)
-					stopwatch_->Stop();
+					if (flowRateTimer_->IsRunning)
+						flowRateTimer_->Stop();
+				}
 
 				//if (!IsIrrigation)
 				//{
@@ -368,9 +399,6 @@ void RootsCtrl::UpdateAutomation()
 		{
 			if (Press >= PressHiKPa)
 			{
-				if (stopwatch_->IsRunning)
-					stopwatch_->Stop();
-
 				if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
 					StopBuaPump(bua_->Pump1);
 
@@ -391,7 +419,12 @@ void RootsCtrl::UpdateAutomation()
 				if (GetBuaPumpState(bua_->Pump1) == BtStateOff &&
 					GetBuaPumpState(bua_->Pump2) == BtStateOff &&
 					GetRootValveState(RootNumber) == BtStateOn)
+				{
 					CloseRootValve(RootNumber);
+
+					if (flowRateTimer_->IsRunning)
+						flowRateTimer_->Stop();
+				}
 
 				//if (GetRootValveState(RootNumber) == BtStateOn)
 				//	CloseRootValve(RootNumber);
@@ -476,8 +509,8 @@ void RootsCtrl::UpdateAutomation()
 		}
 		else if (Status == ConveyerStatus::Stop) // INFO: Остановка конвейера
 		{
-			if (stopwatch_->IsRunning)
-				stopwatch_->Stop();
+			if (flowRateTimer_->IsRunning)
+				flowRateTimer_->Stop();
 
 			if (GetRootPumpState(RootNumber) == BtStateOn)
 				StopRootPump(RootNumber);
@@ -692,12 +725,12 @@ void RootsCtrl::StopAutomation()
 {
 	if (roots_->GetRootEnable(RootNumber))
 	{
-		if (stopwatch_->IsRunning)
-			stopwatch_->Stop();
+		if (flowRateTimer_->IsRunning)
+			flowRateTimer_->Stop();
 
 		SetStatus(ConveyerStatus::Stop);
 
-		Log("\t " + Name + " : Расход воды = " + stopwatch_->Elapsed.ToString() + " (" + stopwatch_->ElapsedMilliseconds.ToString() + " мс)");
+		Log("\t " + Name + " : Расход воды = " + flowRateTimer_->Elapsed.ToString() + " (" + flowRateTimer_->ElapsedMilliseconds.ToString() + " мс)");
 	}
 }
 

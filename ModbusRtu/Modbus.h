@@ -36,6 +36,8 @@ private:
 	bool ValidateResponse(const std::vector<uint8_t>& response, uint8_t expectedSlaveId, uint8_t expectedFunctionCode);
 	void ModbusErrorMessage(size_t errorNumber, uint8_t slaveId, uint8_t functionCode, uint16_t startAddr, size_t length);
 
+	std::vector<uint8_t> lastSentRequest_;  // последний успешно отправленный запрос
+
 public:
 	size_t modbusErrorNumber = 0;
 

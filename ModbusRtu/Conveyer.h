@@ -60,6 +60,7 @@ private:
 	LightCtrl^ lightCtrl_;
 	RootsCtrl^ roots1Ctrl_;
 	RootsCtrl^ roots2Ctrl_;
+	List<RootsCtrl^>^ rootsCtrl_; // INFO: All roots modules
 
 	volatile bool isConveyerActive_;
 	int pollIntervalMs_;
@@ -83,6 +84,7 @@ public:
 private:
 	static const int DefaultPollIntervalMs = 1000;
 	static const int DelayOnStart = 1000;
+	static const int MaxRootsModules = 6;
 
 private:
 	System::DateTime lastPoll;
@@ -156,7 +158,7 @@ private:
 	RootsData* roots_;
 	BuaData* bua_;
 	String^ specify_;
-	Stopwatch^ stopwatch_;
+	Stopwatch^ flowRateTimer_;
 
 public:
 	property String^ Specify { String^ get() { return specify_; } void set(String^ spec) { specify_ = spec; } }
@@ -173,8 +175,8 @@ private:
 	static const int BubbleRemovingPumpCycleAmount = 10;
 	static const int PressHi = 892;
 	static const int PressLo = 778;
-	static const float PressHiKPa = -0.8f;
-	static const float PressLoKPa = -1.5f;
+	static const float PressHiKPa = -0.7f; //-0.5f; //-0.8f;
+	static const float PressLoKPa = -0.9f; //-0.7f; //-1.5f;
 	static const int AngleWide = 15; // Angle wide, degree
 	static int irrigateRootsCount_ = 0;
 
@@ -232,7 +234,7 @@ private:
 
 private:
 	static const int DefaultActiveTank = 1;
-	int pressHi_ = 600;
+	int pressHi_ = 550;
 	int pressLo_ = 300;
 	float press_ = 0;
 	System::DateTime timer_;
