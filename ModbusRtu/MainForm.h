@@ -6305,7 +6305,7 @@ namespace ModbusRtu
 
 	private: System::Void SaveChartToCsv()
 	{
-		String^ fileName = "\\vtc_cond_data_" + System::DateTime::Now.ToString("yyyyMMdd—HHmmss") + ".csv";
+		String^ fileName = "\\vtc_cond_data_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
 		fileName = GetFolderPath() + fileName;
 
 		if (chartCond_->SaveChartToCsv(this->chartConduct, fileName))
@@ -6395,7 +6395,7 @@ namespace ModbusRtu
 
 	private: System::Void btnChartPresSave_Click(System::Object^ sender, System::EventArgs^ e)
 	{
-		String^ fileName = "\\vtc_pres_data_" + System::DateTime::Now.ToString("yyyyMMdd—HHmmss") + ".csv";
+		String^ fileName = "\\vtc_pres_data_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
 		fileName = GetFolderPath() + fileName;
 
 		if (chartPress_->SaveChartToCsv(this->chartPressure, fileName))
@@ -6609,7 +6609,7 @@ namespace ModbusRtu
 
 	private: System::Void btnChartRootsSave_Click(System::Object^ sender, System::EventArgs^ e)
 	{
-		String^ fileName = "\\vtc_roots_data_" + System::DateTime::Now.ToString("yyyyMMdd—HHmmss") + ".csv";
+		String^ fileName = "\\vtc_roots_data_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
 		fileName = GetFolderPath() + fileName;
 
 		if (chartRoots_->SaveChartToCsv(this->chartRootsPress, fileName))
@@ -6766,7 +6766,7 @@ namespace ModbusRtu
 
 	private: System::Void btnChartAirFilterSave_Click(System::Object^ sender, System::EventArgs^ e)
 	{
-		String^ fileName = "\\vtc_airfilter_data_" + System::DateTime::Now.ToString("yyyyMMdd—HHmmss") + ".csv";
+		String^ fileName = "\\vtc_airfilter_data_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
 		fileName = GetFolderPath() + fileName;
 
 		if (chartAirFilter_->SaveChartToCsv(this->chartAirFilter, fileName))

@@ -396,8 +396,7 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 
 	pts->AddXY(x, y);
 	
-	if (!chart->ChartAreas[0]->AxisX->ScaleView->IsZoomed)
-		chart->ChartAreas[0]->AxisX->Maximum = x + offset;
+	chart->ChartAreas[0]->AxisX->Maximum = x + offset;
 
 	chart->Invalidate();
 	//series->Points->AddXY(x, y);
@@ -470,7 +469,7 @@ bool MyChart::SaveChartToCsv(System::Windows::Forms::DataVisualization::Charting
 	System::IO::Directory::CreateDirectory(path);
 
 	String^ chartName = chart->Name;
-	String^ fileName = "\\vtc_data_" + chartName + "_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".csv";
+	String^ fileName = "\\vtc_data_" + chartName + "_" + System::DateTime::Now.ToString("yyyyMMdd_HHmmss") + ".csv";
 
 	return SaveChartToCsv(chart, path + fileName);
 }

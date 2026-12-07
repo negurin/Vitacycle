@@ -945,10 +945,14 @@ void BuaCtrl::UpdateAutomation()
 		if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
 			CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 
+		if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+			CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
 			bua_->GetValveState(bua_->Valve1) == BtStateOff &&
 			bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve3) == BtStateOff)
+			bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+			bua_->GetValveState(bua_->Valve4) == BtStateOff)
 		{
 			if (msElapsedSinceMarker(timer_) > OneSecondMs) // INFO: 1 sec
 			{
@@ -980,12 +984,29 @@ void BuaCtrl::UpdateAutomation()
 				OpenValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
 		}
 
-		if (bua_->GetValveState(bua_->Valve3) == BtStateOff &&
-			(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
-			OpenValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+		if (bua_->GetConduct() >= bua_->GetConductHi())
+		{
+			if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
+				CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+
+			if (bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve4) == BtStateOff &&
+				(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
+				OpenValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+		}
+		else
+		{
+			if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+				CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
+			if (bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve4) == BtStateOff &&
+				(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
+				OpenValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+		}
 
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve3) == BtStateOn &&
+			(bua_->GetValveState(bua_->Valve3) == BtStateOn || bua_->GetValveState(bua_->Valve4) == BtStateOn) &&
 			(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
 			StartPump(bua_->Pump5, mdbs_->WriteBuaPump5Cmd);
 
@@ -1006,10 +1027,14 @@ void BuaCtrl::UpdateAutomation()
 		if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
 			CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 
+		if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+			CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
 			bua_->GetValveState(bua_->Valve1) == BtStateOff &&
 			bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve3) == BtStateOff)
+			bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+			bua_->GetValveState(bua_->Valve4) == BtStateOff)
 			ReadState();
 	}
 	else if (Status == ConveyerStatus::Stop) // INFO: Остановка конвейера
@@ -1040,9 +1065,13 @@ void BuaCtrl::UpdateAutomation()
 			if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
 				CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 
+			if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+				CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
 			if (bua_->GetValveState(bua_->Valve1) == BtStateOff &&
 				bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-				bua_->GetValveState(bua_->Valve3) == BtStateOff)
+				bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve4) == BtStateOff)
 			{
 				SetStatus(ConveyerStatus::Disable);
 			}
