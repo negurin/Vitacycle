@@ -13,19 +13,10 @@ Conveyer::Conveyer(ModbusManager^ mdbs, LogDelegate^ logger, RootsData* roots, B
 	if (bua == nullptr) throw gcnew System::ArgumentNullException("bua");
 	if (light == nullptr) throw gcnew System::ArgumentNullException("light");
 
-	//roots1Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 1);
-	//roots2Ctrl_ = gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 2);
 	buaCtrl_ = gcnew BuaCtrl(mdbs_, logger_, bua_);
 	lightCtrl_ = gcnew LightCtrl(mdbs_, logger_, light_);
 
 	rootsCtrl_ = gcnew List<RootsCtrl^>();
-
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 1));
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 2));
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 3));
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 4));
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 5));
-	//rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, 6));
 
 	for (int i = 0; i < MaxRootsModules; i++)
 		rootsCtrl_->Add(gcnew RootsCtrl(mdbs_, logger_, roots_, bua_, i + 1));
@@ -59,8 +50,6 @@ void Conveyer::Start(int intervalMs)
 
 	SetStatus(ConveyerStatus::Enable);
 
-	//roots1Ctrl_->StartAutomation();
-	//roots2Ctrl_->StartAutomation();
 	buaCtrl_->StartAutomation();
 	lightCtrl_->StartAutomation();
 
@@ -74,8 +63,6 @@ void Conveyer::Start(int intervalMs)
 
 void Conveyer::Stop()
 {
-	//roots1Ctrl_->StopAutomation();
-	//roots2Ctrl_->StopAutomation();
 	buaCtrl_->StopAutomation();
 	lightCtrl_->StopAutomation();
 
@@ -134,8 +121,6 @@ void Conveyer::ConveyerWorker()
 	{
 		if (msElapsedSinceMarker(lastPoll) >= pollIntervalMs_)
 		{
-			//roots1Ctrl_->UpdateAutomation();
-			//roots2Ctrl_->UpdateAutomation();
 			buaCtrl_->UpdateAutomation();
 			lightCtrl_->UpdateAutomation();
 
@@ -178,18 +163,7 @@ ConveyerStatus Conveyer::GetBuaStatus()
 
 ConveyerStatus Conveyer::GetRootStatus(int number)
 {
-	//return ConveyerStatus::Disable;
 	return rootsCtrl_[number - 1]->Status;
-
-	//switch (number)
-	//{
-	//case (1): return roots1Ctrl_->Status;
-	//case (2): return roots2Ctrl_->Status;
-	//case (3): return ConveyerStatus::Disable;
-	//case (4): return ConveyerStatus::Disable;
-	//case (5): return ConveyerStatus::Disable;
-	//default: return ConveyerStatus::Disable;
-	//}
 }
 
 ConveyerStatus Conveyer::GetLightStatus()
@@ -257,10 +231,6 @@ void SubsControl::UpdateAutomation()
 {
 }
 
-//void SubsControl::UpdateAutomation2()
-//{
-//}
-
 void SubsControl::SetActuatorState(int state, int number, int cmdNumber)
 {
 	if (mdbs_->IsPollingActive())
@@ -307,29 +277,31 @@ void RootsCtrl::UpdateAutomation()
 	{
 		Angle = roots_->GetAngle();
 		Press = roots_->GetPressure(RootNumber);
+		PressHiThreshold = roots_->GetRootPressHi(RootNumber);
+		PressLoThreshold = roots_->GetRootPressLo(RootNumber);
 		roots_->SetFlowRateMs(RootNumber, flowRateTimer_->ElapsedMilliseconds);
 		roots_->SetFlowRateTime(RootNumber, flowRateTimer_->Elapsed);
 
 		if (Status == ConveyerStatus::Initializing) // INFO: Initialize Roots
 		{
-			if (Press >= PressHiKPa)
+			if (Press >= PressHiThreshold)
 				SetStatus(ConveyerStatus::RootsStartBubbleRemoving);
-			else if (Press <= PressLoKPa)
+			else if (Press <= PressLoThreshold)
 			{
 				//if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
-				SetStatus(ConveyerStatus::RootsIrrigation);
+					SetStatus(ConveyerStatus::RootsIrrigation);
 			}
 			else
 			{
 				//if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
-				SetStatus(ConveyerStatus::RootsIrrigation);
+					SetStatus(ConveyerStatus::RootsIrrigation);
 			}
 		}
 		else if (Status == ConveyerStatus::RootsIrrigation) // INFO: Режим полива (Irrigation)
 		{
 			if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
 			{
-				if (Press < PressHiKPa && bua_->SprinkleTank > 0)
+				if (Press < PressHiThreshold && bua_->SprinkleTank > 0)
 				{
 					if (GetRootPumpState(RootNumber) == BtStateOn)
 						StopRootPump(RootNumber);
@@ -339,31 +311,33 @@ void RootsCtrl::UpdateAutomation()
 						if (GetRootValveState(RootNumber) == BtStateOff)
 							OpenRootValve(RootNumber);
 
+						if (GetRootValveState(RootNumber) == BtStateOn)
+						{
+							if (bua_->SprinkleTank == Tank1)
+							{
+								if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
+									StopBuaPump(bua_->Pump2);
+
+								if (GetBuaPumpState(bua_->Pump1) == BtStateOff && GetBuaPumpState(bua_->Pump2) == BtStateOff)
+									StartBuaPump(bua_->Pump1);
+							}
+							else if (bua_->SprinkleTank == Tank2)
+							{
+								if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
+									StopBuaPump(bua_->Pump1);
+
+								if (GetBuaPumpState(bua_->Pump2) == BtStateOff && GetBuaPumpState(bua_->Pump1) == BtStateOff)
+									StartBuaPump(bua_->Pump2);
+							}
+						}
+
 						if (GetBuaPumpState(bua_->Pump1) == BtStateOn || GetBuaPumpState(bua_->Pump2) == BtStateOn)
 							if (flowRateTimer_->IsRunning == false)
 								flowRateTimer_->Start();
-
-						if (bua_->SprinkleTank == Tank1)
-						{
-							if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
-								StopBuaPump(bua_->Pump2);
-
-							if (GetBuaPumpState(bua_->Pump1) == BtStateOff && GetBuaPumpState(bua_->Pump2) == BtStateOff)
-								StartBuaPump(bua_->Pump1);
-						}
-						else if (bua_->SprinkleTank == Tank2)
-						{
-							if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
-								StopBuaPump(bua_->Pump1);
-
-							if (GetBuaPumpState(bua_->Pump2) == BtStateOff && GetBuaPumpState(bua_->Pump1) == BtStateOff)
-								StartBuaPump(bua_->Pump2);
-						}
 					}
 				}
-				else if (Press >= PressHiKPa)
+				else if (Press >= PressHiThreshold)
 				{
-					IrrigateRootsCount--;
 					SetStatus(ConveyerStatus::RootsStartBubbleRemoving);
 				}
 			}
@@ -384,66 +358,59 @@ void RootsCtrl::UpdateAutomation()
 					if (flowRateTimer_->IsRunning)
 						flowRateTimer_->Stop();
 				}
-
-				//if (!IsIrrigation)
-				//{
-				//	if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
-				//		StopBuaPump(bua_->Pump1);
-
-				//	if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
-				//		StopBuaPump(bua_->Pump2);
-				//}
 			}
 		}
 		else if (Status == ConveyerStatus::RootsStartBubbleRemoving) // INFO: Включение режима удаления пузырей
 		{
-			if (Press >= PressHiKPa)
+			/// INFO: Включаем режим удаления пузырей только если насосы подачи воды выключены
+			/// (этот режим выполняется только либо при старте конвейера, либо после режима полива)
+
+			if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
+				StopBuaPump(bua_->Pump1);
+
+			if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
+				StopBuaPump(bua_->Pump2);
+
+			if (GetBuaPumpState(bua_->Pump1) == BtStateOff &&
+				GetBuaPumpState(bua_->Pump2) == BtStateOff &&
+				GetRootValveState(RootNumber) == BtStateOn)
 			{
-				if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
-					StopBuaPump(bua_->Pump1);
+				CloseRootValve(RootNumber);
 
-				if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
-					StopBuaPump(bua_->Pump2);
+				if (flowRateTimer_->IsRunning)
+					flowRateTimer_->Stop();
+			}
 
-				//if (!IsIrrigation)
-				//{
-				//	if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
-				//		StopBuaPump(bua_->Pump1);
+			if (GetRootPumpState(RootNumber) == BtStateOff &&
+				GetRootValveState(RootNumber) == BtStateOff)
+				StartRootPump(RootNumber);
 
-				//	if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
-				//		StopBuaPump(bua_->Pump2);
-				//}
-
-				/// INFO: Включаем режим удаления пузырей только если насосы подачи воды выключены
-				/// (этот режим выполняется только либо при старте конвейера, либо после режима полива)
-				if (GetBuaPumpState(bua_->Pump1) == BtStateOff &&
-					GetBuaPumpState(bua_->Pump2) == BtStateOff &&
-					GetRootValveState(RootNumber) == BtStateOn)
-				{
-					CloseRootValve(RootNumber);
-
-					if (flowRateTimer_->IsRunning)
-						flowRateTimer_->Stop();
-				}
-
-				//if (GetRootValveState(RootNumber) == BtStateOn)
-				//	CloseRootValve(RootNumber);
-
-				if (GetRootPumpState(RootNumber) == BtStateOff &&
-					GetRootValveState(RootNumber) == BtStateOff)
-					StartRootPump(RootNumber);
-
-				if (GetRootPumpState(RootNumber) == BtStateOn &&
-					GetRootValveState(RootNumber) == BtStateOff)
-				{
-					timer_ = System::DateTime::Now;
-					SetStatus(ConveyerStatus::RootsBubbleRemoving);
-					Count = 0;
-				}
+			if (GetRootPumpState(RootNumber) == BtStateOn &&
+				GetRootValveState(RootNumber) == BtStateOff)
+			{
+				timer_ = System::DateTime::Now;
+				SetStatus(ConveyerStatus::RootsBubbleRemoving);
+				Count = 0;
 			}
 		}
 		else if (Status == ConveyerStatus::RootsBubbleRemoving) // INFO: Режим удаления пузырей
 		{
+			if (GetBuaPumpState(bua_->Pump1) == BtStateOn)
+				StopBuaPump(bua_->Pump1);
+
+			if (GetBuaPumpState(bua_->Pump2) == BtStateOn)
+				StopBuaPump(bua_->Pump2);
+
+			if (GetBuaPumpState(bua_->Pump1) == BtStateOff &&
+				GetBuaPumpState(bua_->Pump2) == BtStateOff &&
+				GetRootValveState(RootNumber) == BtStateOn)
+			{
+				CloseRootValve(RootNumber);
+
+				if (flowRateTimer_->IsRunning)
+					flowRateTimer_->Stop();
+			}
+
 			if (msElapsedSinceMarker(timer_) >= OneMinuteMs)
 			{
 				if (GetRootPumpState(RootNumber) == BtStateOn)
@@ -478,7 +445,7 @@ void RootsCtrl::UpdateAutomation()
 					SetStatus(ConveyerStatus::RootsBubbleRemoving);
 				}
 			}
-			else if (Press <= PressLoKPa)
+			else if (Press <= PressLoThreshold)
 			{
 				if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
 					SetStatus(ConveyerStatus::RootsIrrigation);
@@ -501,7 +468,7 @@ void RootsCtrl::UpdateAutomation()
 					SetStatus(ConveyerStatus::RootsBubbleRemoving);
 				}
 			}
-			else if (Press <= PressLoKPa)
+			else if (Press <= PressLoThreshold)
 			{
 				if (IsWorkAngle(Angle, RootAngleA, RootAngleB))
 					SetStatus(ConveyerStatus::RootsIrrigation);
@@ -569,7 +536,7 @@ void RootsCtrl::SetStatus(ConveyerStatus status)
 	case (ConveyerStatus::Stop): Log(String::Join(" ", "\t", Name, ": Остановка")); break;
 	case (ConveyerStatus::Disable): Log(String::Join(" ", "\t", Name, ": Остановлен")); break;
 	case (ConveyerStatus::Initializing): Log(String::Join(" ", "\t", Name, ": Инициализация")); break;
-	case (ConveyerStatus::RootsIrrigation): IrrigateRootsCount++; Log(String::Join(" ", "\t", Name, ": Режим полива")); break;
+	case (ConveyerStatus::RootsIrrigation): Log(String::Join(" ", "\t", Name, ": Режим полива (угол = " + roots_->GetAngle() + ")")); break;
 	case (ConveyerStatus::RootsStartBubbleRemoving): Log(String::Join(" ", "\t", Name, ": Запуск режима удаления пузырей")); break;
 	case (ConveyerStatus::RootsBubbleRemoving): Log(String::Join(" ", "\t", Name, ": Режим удаления пузырей")); break;
 	case (ConveyerStatus::RootsBubbleRemovalDelay): Log(String::Join(" ", "\t", Name, ": Режим удаления пузырей (пауза)")); break;
@@ -712,7 +679,7 @@ void RootsCtrl::StartAutomation()
 	if (roots_->GetRootEnable(RootNumber))
 	{
 		Count = 0;
-		bua_->SprinkleTank = 2;
+		//bua_->SprinkleTank = 2;
 
 		Log("\t КМ" + RootNumber + " : Угол A = " + RootAngleA + " ± 15°");
 		Log("\t КМ" + RootNumber + " : Угол B = " + RootAngleB + " ± 15°");
@@ -730,7 +697,8 @@ void RootsCtrl::StopAutomation()
 
 		SetStatus(ConveyerStatus::Stop);
 
-		Log("\t " + Name + " : Расход воды = " + flowRateTimer_->Elapsed.ToString() + " (" + flowRateTimer_->ElapsedMilliseconds.ToString() + " мс)");
+		Log("\t " + Name + " : Расход воды = " + flowRateTimer_->Elapsed.ToString() +
+			" (" + flowRateTimer_->ElapsedMilliseconds.ToString() + " мс)");
 	}
 }
 
@@ -743,6 +711,9 @@ BuaCtrl::BuaCtrl(ModbusManager^ mdbs, LogDelegate^ logger, BuaData* bua) : SubsC
 	if (bua == nullptr) throw gcnew System::ArgumentNullException("bua");
 
 	Name = "БУА";
+
+	tank1_ = gcnew Tank();
+	tank2_ = gcnew Tank();
 }
 
 BuaCtrl::~BuaCtrl()
@@ -789,52 +760,76 @@ void BuaCtrl::SetStatus(ConveyerStatus status)
 	case (ConveyerStatus::Disable): Log(String::Join(" ", "\t", Name, ": Остановлен")); break;
 	case (ConveyerStatus::Initializing): Log(String::Join(" ", "\t", Name, ": Инициализация")); break;
 	case (ConveyerStatus::BuaWaterEnrichment): Log(String::Join(" ", "\t", Name, ": Обогащение воды")); break;
-	case (ConveyerStatus::BuaFillingTheTank): Log(String::Join(" ", "\t", Name, ": Наполнение резервуара")); break;
+	case (ConveyerStatus::BuaFillingTheTank): Log(String::Join(" ", "\t", Name, ": Наполнение резервуара РВ " + FillingTank)); break;
+	case (ConveyerStatus::BuaDischarge): Log(String::Join(" ", "\t", Name, ": Слив в резервуар РВ " + DischargeTank)); break;
 	case (ConveyerStatus::BuaIdle): Log(String::Join(" ", "\t", Name, ": Водные резервуары полны")); break;
 	default: break;
 	}
 }
 
-void BuaCtrl::SetFilllingTank()
+void BuaCtrl::SetTankState()
 {
-	if (!isTank1Full_ && !isTank2Full_) // INFO: Both is not full
-	{
-		if (fillingTank_ == 0)
-			fillingTank_ = Tank1;
-	}
-	else if (isTank1Full_ && !isTank2Full_) // INFO: Tank1 - full, Tank2 - not full
-	{
-		fillingTank_ = Tank2;
-	}
-	else if (!isTank1Full_ && isTank2Full_) // INFO: Tank1 - not full, Tank2 - full
-	{
-		fillingTank_ = Tank1;
-	}
-	else if (isTank1Full_ && isTank2Full_) // INFO: Both is full
-	{
-		fillingTank_ = 0;
-	}
-}
+	//DischargeTank = Tank0;
+	//bua_->SprinkleTank = Tank0;
 
-void BuaCtrl::SetSprinkleTank()
-{
-	if (isTank1Empty_ && bua_->SprinkleTank == Tank1)
-		bua_->SprinkleTank = 0;
+	if (IsTank1Full && FillingTank == Tank1)
+		FillingTank = Tank0;
 
-	if (isTank2Empty_ && bua_->SprinkleTank == Tank2)
-		bua_->SprinkleTank = 0;
+	if (IsTank2Full && FillingTank == Tank2)
+		FillingTank = Tank0;
 
-	if (isTank1Full_ && bua_->SprinkleTank != Tank2) // ???
+	if (IsTank1Empty && IsTank2Empty)
+	{
+		FillingTank = Tank1;
+		DischargeTank = Tank2;
+		bua_->SprinkleTank = Tank0;
+	}
+	else if (IsTank1Partial && IsTank2Empty)
+	{
+		FillingTank = Tank2;
+		DischargeTank = Tank0;
 		bua_->SprinkleTank = Tank1;
-
-	if (isTank2Full_ && bua_->SprinkleTank != Tank1) // ???
-		bua_->SprinkleTank = Tank2;
-
-	if (!isTank1Full_ && isTank2Full_ && bua_->SprinkleTank == Tank1)
-		bua_->SprinkleTank = Tank2;
-
-	if (isTank1Full_ && !isTank2Full_ && bua_->SprinkleTank == Tank2)
+	}
+	else if (IsTank1Full && IsTank2Empty)
+	{
+		DischargeTank = Tank2;
 		bua_->SprinkleTank = Tank1;
+	}
+	else if (IsTank1Empty && IsTank2Partial)
+	{
+		FillingTank = Tank1;
+		DischargeTank = Tank0;
+		bua_->SprinkleTank = Tank2;
+	}
+	else if (IsTank1Partial && IsTank2Partial)
+	{
+		if (bua_->SprinkleTank == Tank0)
+			bua_->SprinkleTank = Tank1;
+
+		if (DischargeTank == Tank0 && FillingTank == Tank0)
+			DischargeTank = Tank2;
+	}
+	else if (IsTank1Full && IsTank2Partial)
+	{
+		DischargeTank = Tank2;
+		bua_->SprinkleTank = Tank1;
+	}
+	else if (IsTank1Empty && IsTank2Full)
+	{
+		DischargeTank = Tank1;
+		bua_->SprinkleTank = Tank2;
+	}
+	else if (IsTank1Partial && IsTank2Full)
+	{
+		DischargeTank = Tank1;
+		bua_->SprinkleTank = Tank2;
+	}
+	else if (IsTank1Full && IsTank2Full)
+	{
+		FillingTank = Tank0;
+		DischargeTank = Tank0;
+		bua_->SprinkleTank = Tank1;
+	}
 }
 
 void BuaCtrl::GetTank1State()
@@ -847,32 +842,16 @@ void BuaCtrl::GetTank2State()
 	GetTankState(isTank2Full_, isTank2Empty_, bua_->GetPressure2());
 }
 
-void BuaCtrl::ReadState()
+void BuaCtrl::UpdateTankStatus()
 {
-	GetTank1State();
-	GetTank2State();
+	if (FillingTank > Tank0)
+		bua_->SetTankStatus(FillingTank, bua_->TankStatusFilling);
 
-	SetFilllingTank();
-	SetSprinkleTank();
+	if (bua_->SprinkleTank > Tank0)
+		bua_->SetTankStatus(bua_->SprinkleTank, bua_->TankStatusSprinkle);
 
-	if (fillingTank_ > 0)
-	{
-		if (bua_->GetConduct() < bua_->GetConductLo())
-		{
-			if (Status != ConveyerStatus::BuaWaterEnrichment)
-				SetStatus(ConveyerStatus::BuaWaterEnrichment);
-		}
-		else if (bua_->GetConduct() > bua_->GetConductLo())
-		{
-			if (Status != ConveyerStatus::BuaFillingTheTank)
-				SetStatus(ConveyerStatus::BuaFillingTheTank);
-		}
-	}
-	else
-	{
-		if (Status != ConveyerStatus::BuaIdle)
-			SetStatus(ConveyerStatus::BuaIdle);
-	}
+	if (DischargeTank > Tank0)
+		bua_->SetTankStatus(DischargeTank, bua_->TankStatusDischarge);
 }
 
 void BuaCtrl::GetTankState(bool% isTankFull, bool% isTankEmpty, float pressure)
@@ -894,6 +873,38 @@ void BuaCtrl::GetTankState(bool% isTankFull, bool% isTankEmpty, float pressure)
 	}
 }
 
+void BuaCtrl::ReadState()
+{
+	GetTank1State();
+	GetTank2State();
+
+	SetTankState();
+	UpdateTankStatus();
+
+	if (FillingTank > Tank0)
+	{
+		if (bua_->GetConduct() < bua_->GetConductLo())
+		{
+			if (Status != ConveyerStatus::BuaWaterEnrichment)
+				SetStatus(ConveyerStatus::BuaWaterEnrichment);
+		}
+		else if (bua_->GetConduct() >= bua_->GetConductLo())
+		{
+			if (Status != ConveyerStatus::BuaFillingTheTank)
+				SetStatus(ConveyerStatus::BuaFillingTheTank);
+		}
+	}
+	else
+	{
+		if (bua_->GetConduct() >= bua_->GetConductHi() && DischargeTank > Tank0)
+		{
+			SetStatus(ConveyerStatus::BuaDischarge);
+		}
+		else if (Status != ConveyerStatus::BuaIdle)
+			SetStatus(ConveyerStatus::BuaIdle);
+	}
+}
+
 void BuaCtrl::UpdateAutomation()
 {
 	if (Status == ConveyerStatus::Initializing) // INFO: Initialize conveyer
@@ -901,11 +912,12 @@ void BuaCtrl::UpdateAutomation()
 		GetTank1State();
 		GetTank2State();
 
-		SetFilllingTank();
-		SetSprinkleTank();
+		SetTankState();
 
-		Log(String::Join(" ", "\t", Name, ": Резервуар для наполнения:", fillingTank_));
+
+		Log(String::Join(" ", "\t", Name, ": Резервуар для наполнения:", FillingTank));
 		Log(String::Join(" ", "\t", Name, ": Резервуар для полива:", bua_->SprinkleTank));
+		Log(String::Join(" ", "\t", Name, ": Резервуар для слива:", DischargeTank));
 
 		timer_ = System::DateTime::Now;
 
@@ -917,64 +929,54 @@ void BuaCtrl::UpdateAutomation()
 			StartPump(bua_->Pump4, mdbs_->WriteBuaPump4Cmd);
 
 		if (bua_->GetPumpState(bua_->Pump4) == BtStateOn)
-			SetStatus(ConveyerStatus::BuaReadState);
-	}
-	else if (Status == ConveyerStatus::BuaReadState)
-	{
-		if (fillingTank_ > 0)
-		{
-			if (bua_->GetConduct() < bua_->GetConductHi())
-				SetStatus(ConveyerStatus::BuaWaterEnrichment);
-			else if (bua_->GetConduct() >= bua_->GetConductHi())
-				SetStatus(ConveyerStatus::BuaFillingTheTank);
-		}
-		else
-			SetStatus(ConveyerStatus::BuaIdle);
+			ReadState();
 	}
 	else if (Status == ConveyerStatus::BuaWaterEnrichment) // INFO: Обогащение воды
 	{
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOn)
 			StopPump(bua_->Pump5, mdbs_->WriteBuaPump5Cmd);
 
-		if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
-			CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
-
-		if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
-			CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
-
-		if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
-			CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
-
-		if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
-			CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
-
-		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve1) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve3) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve4) == BtStateOff)
-		{
-			if (msElapsedSinceMarker(timer_) > OneSecondMs) // INFO: 1 sec
-			{
-				timer_ = System::DateTime::Now;
-				StartPump(bua_->Pump3, mdbs_->WriteBuaPump3Cmd);
-			}
-
-			ReadState();
-		}
-	}
-	else if (Status == ConveyerStatus::BuaFillingTheTank) // INFO: Разбавление воды & Наполнение резервуара
-	{
-		if (fillingTank_ == Tank1)
+		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff)
 		{
 			if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
 				CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
 
-			if (bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-				bua_->GetValveState(bua_->Valve1) == BtStateOff)
+			if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
+				CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
+
+			if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
+				CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+
+			if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+				CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve2) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve4) == BtStateOff)
+			{
+				if (msElapsedSinceMarker(timer_) > OneSecondMs) // INFO: 1 sec
+				{
+					timer_ = System::DateTime::Now;
+					StartPump(bua_->Pump3, mdbs_->WriteBuaPump3Cmd);
+				}
+
+				ReadState();
+			}
+		}
+	}
+	else if (Status == ConveyerStatus::BuaFillingTheTank) // INFO: Разбавление воды & Наполнение резервуара
+	{
+		if (FillingTank == Tank1)
+		{
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
+				CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
+
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve2) == BtStateOff)
 				OpenValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
 		}
-		else if (fillingTank_ == Tank2)
+		else if (FillingTank == Tank2)
 		{
 			if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
 				CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
@@ -989,8 +991,7 @@ void BuaCtrl::UpdateAutomation()
 			if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
 				CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 
-			if (bua_->GetValveState(bua_->Valve3) == BtStateOff &&
-				bua_->GetValveState(bua_->Valve4) == BtStateOff &&
+			if ((bua_->GetValveState(bua_->Valve3) == BtStateOff && bua_->GetValveState(bua_->Valve4) == BtStateOff) &&
 				(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
 				OpenValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
 		}
@@ -999,8 +1000,7 @@ void BuaCtrl::UpdateAutomation()
 			if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
 				CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
 
-			if (bua_->GetValveState(bua_->Valve3) == BtStateOff &&
-				bua_->GetValveState(bua_->Valve4) == BtStateOff &&
+			if ((bua_->GetValveState(bua_->Valve3) == BtStateOff && bua_->GetValveState(bua_->Valve4) == BtStateOff) &&
 				(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
 				OpenValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 		}
@@ -1013,29 +1013,69 @@ void BuaCtrl::UpdateAutomation()
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOn)
 			ReadState();
 	}
+	else if (Status == ConveyerStatus::BuaDischarge)
+	{
+		if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
+			CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+
+		if (DischargeTank == Tank1)
+		{
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
+				CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
+
+			if (bua_->GetValveState(bua_->Valve2) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve1) == BtStateOff)
+				OpenValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
+		}
+		else if (DischargeTank == Tank2)
+		{
+			if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
+				CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
+
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve2) == BtStateOff)
+				OpenValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
+		}
+
+		if ((bua_->GetValveState(bua_->Valve3) == BtStateOff && bua_->GetValveState(bua_->Valve4) == BtStateOff) &&
+			(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
+			OpenValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+
+		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
+			bua_->GetValveState(bua_->Valve4) == BtStateOn &&
+			(bua_->GetValveState(bua_->Valve1) == BtStateOn || bua_->GetValveState(bua_->Valve2) == BtStateOn))
+			StartPump(bua_->Pump5, mdbs_->WriteBuaPump5Cmd);
+
+		if (bua_->GetPumpState(bua_->Pump5) == BtStateOn)
+			ReadState();
+	}
 	else if (Status == ConveyerStatus::BuaIdle)
 	{
 		if (bua_->GetPumpState(bua_->Pump5) == BtStateOn)
 			StopPump(bua_->Pump5, mdbs_->WriteBuaPump5Cmd);
 
-		if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
-			CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
+		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff)
+		{
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOn)
+				CloseValve(bua_->Valve1, mdbs_->WriteBuaValve1Cmd);
 
-		if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
-			CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
+			if (bua_->GetValveState(bua_->Valve2) == BtStateOn)
+				CloseValve(bua_->Valve2, mdbs_->WriteBuaValve2Cmd);
 
-		if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
-			CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
+			if (bua_->GetValveState(bua_->Valve3) == BtStateOn)
+				CloseValve(bua_->Valve3, mdbs_->WriteBuaValve3Cmd);
 
-		if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
-			CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
+			if (bua_->GetValveState(bua_->Valve4) == BtStateOn)
+				CloseValve(bua_->Valve4, mdbs_->WriteBuaValve4Cmd);
 
-		if (bua_->GetPumpState(bua_->Pump5) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve1) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve2) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve3) == BtStateOff &&
-			bua_->GetValveState(bua_->Valve4) == BtStateOff)
-			ReadState();
+			if (bua_->GetValveState(bua_->Valve1) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve2) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve3) == BtStateOff &&
+				bua_->GetValveState(bua_->Valve4) == BtStateOff)
+			{
+				ReadState();
+			}
+		}
 	}
 	else if (Status == ConveyerStatus::Stop) // INFO: Остановка конвейера
 	{
@@ -1045,6 +1085,9 @@ void BuaCtrl::UpdateAutomation()
 		if (bua_->GetPumpState(bua_->Pump2) == BtStateOn)
 			StopPump(bua_->Pump2, mdbs_->WriteBuaPump2Cmd);
 
+		if (bua_->GetPumpState(bua_->Pump3) == BtStateOn)
+			StopPump(bua_->Pump3, mdbs_->WriteBuaPump3Cmd);
+
 		if (bua_->GetPumpState(bua_->Pump4) == BtStateOn)
 			StopPump(bua_->Pump4, mdbs_->WriteBuaPump4Cmd);
 
@@ -1053,6 +1096,7 @@ void BuaCtrl::UpdateAutomation()
 
 		if (bua_->GetPumpState(bua_->Pump1) == BtStateOff &&
 			bua_->GetPumpState(bua_->Pump2) == BtStateOff &&
+			bua_->GetPumpState(bua_->Pump3) == BtStateOff &&
 			bua_->GetPumpState(bua_->Pump4) == BtStateOff &&
 			bua_->GetPumpState(bua_->Pump5) == BtStateOff)
 		{
@@ -1081,18 +1125,31 @@ void BuaCtrl::UpdateAutomation()
 
 void BuaCtrl::StartAutomation()
 {
-	bua_->SprinkleTank = 0;
+	bua_->SprinkleTank = Tank0;
 
-	fillingTank_ = 0;
-	isTank1Full_ = false;
-	isTank2Full_ = false;
-	isTank1Empty_ = false;
-	isTank2Empty_ = false;
+	FillingTank = Tank0;
+	DischargeTank = Tank0;
+
+	IsTank1Full = false;
+	IsTank2Full = false;
+	IsTank1Empty = false;
+	IsTank2Empty = false;
+
 	SetStatus(ConveyerStatus::Initializing);
 }
 
 void BuaCtrl::StopAutomation()
 {
+	bua_->SprinkleTank = Tank0;
+
+	FillingTank = Tank0;
+	DischargeTank = Tank0;
+
+	IsTank1Full = false;
+	IsTank2Full = false;
+	IsTank1Empty = false;
+	IsTank2Empty = false;
+
 	SetStatus(ConveyerStatus::Stop);
 }
 

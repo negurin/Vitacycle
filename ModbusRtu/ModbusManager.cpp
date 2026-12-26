@@ -30,20 +30,20 @@ ModbusManager::!ModbusManager()
 void ModbusManager::InitCmdTable()
 {
 	// Commands table: CommandId, Enabled, SlaveId, FunctionId, StartAddr, Quant, Data
-	commands->Add(gcnew Command(WriteBuaValve1Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve1Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaValve2Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve2Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaValve3Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve3Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaValve4Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve4Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPump1Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump1Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPump2Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump2Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPump3Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump3Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPump4Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump4Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPump5Cmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump5Cmd, 1, 0));
-	commands->Add(gcnew Command(WriteBuaPipelineCmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPipeline, 1, 0));
-	commands->Add(gcnew Command(WriteBuaHiThresholdCmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaCondHi, 1, 0));
-	commands->Add(gcnew Command(WriteBuaLoThresholdCmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaCondLo, 1, 0));
-	commands->Add(gcnew Command(WriteBuaDelayImpCmd, false, BuaData::BuaAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaDelayImp, 1, 0));
-	commands->Add(gcnew Command(ReadBuaRegsCmd, true, BuaData::BuaAddress, rtu_->FuncReadHoldingRegisters, 1, 14, 0));
+	commands->Add(gcnew Command(WriteBuaValve1Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve1Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaValve2Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve2Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaValve3Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve3Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaValve4Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaValve4Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPump1Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump1Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPump2Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump2Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPump3Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump3Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPump4Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump4Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPump5Cmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPump5Cmd, 1, 0));
+	commands->Add(gcnew Command(WriteBuaPipelineCmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaPipeline, 1, 0));
+	commands->Add(gcnew Command(WriteBuaHiThresholdCmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaCondHi, 1, 0));
+	commands->Add(gcnew Command(WriteBuaLoThresholdCmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaCondLo, 1, 0));
+	commands->Add(gcnew Command(WriteBuaDelayImpCmd, false, BuaData::ModuleAddress, rtu_->FuncWriteMultipleRegisters, VtcRegisters::buaDelayImp, 1, 0));
+	commands->Add(gcnew Command(ReadBuaRegsCmd, true, BuaData::ModuleAddress, rtu_->FuncReadHoldingRegisters, 1, 14, 0));
 
 	// Commands table: CommandId, Enabled, SlaveId, FunctionId, StartAddr, Quant, Data
 	int cmdCnt = commands->Count;

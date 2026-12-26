@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "ModbusManager.h"
 #include "Conveyer.h"
@@ -35,18 +35,19 @@ namespace ModbusRtu
 	using namespace System::Globalization;
 
 	/// <summary>
-	/// Сводка для MainForm
+	/// РЎРІРѕРґРєР° РґР»СЏ MainForm
 	/// </summary>
 	public ref class MainForm : public System::Windows::Forms::Form
 	{
-	private: System::Windows::Forms::Label^ lblVent;
 
-	private: System::Windows::Forms::Label^ lblBua;
-	private: System::Windows::Forms::Label^ lblRoots;
+
+
+
+
 	private: System::Windows::Forms::TabPage^ pageRoots;
 	private: System::Windows::Forms::Label^ lblDate;
 	private: System::Windows::Forms::Label^ lblTime;
-	private: System::Windows::Forms::PictureBox^ pbxBuaPin;
+
 	private: System::Windows::Forms::Button^ btnRootPump5;
 
 	private: System::Windows::Forms::Button^ btnRootPump4;
@@ -79,13 +80,13 @@ namespace ModbusRtu
 	private: System::Windows::Forms::TextBox^ tbxRootPS2;
 
 	private: System::Windows::Forms::TextBox^ tbxRootPS1;
-	private: System::Windows::Forms::PictureBox^ pbxLightPin;
+
 	private: System::Windows::Forms::ToolTip^ toolTipMain;
 
 	private: System::Windows::Forms::CheckBox^ chbDynamicPoll;
 	private: System::Windows::Forms::PictureBox^ pbxMain;
 
-	private: System::Windows::Forms::Label^ lblLight;
+
 
 	private: System::Windows::Forms::Timer^ timDateTime;
 
@@ -384,6 +385,27 @@ namespace ModbusRtu
 	private: System::Windows::Forms::CheckBox^ chbRoot3Enable;
 	private: System::Windows::Forms::Label^ lblConveyerRoot3Status;
 
+	private: System::Windows::Forms::Label^ lblTank2Status;
+	private: System::Windows::Forms::Label^ lblTank1Status;
+	private: System::Windows::Forms::PictureBox^ pbxConveyerBoard;
+
+	private: System::Windows::Forms::PictureBox^ pbxRootsBoard;
+
+	private: System::Windows::Forms::PictureBox^ pbxLightBoard;
+
+
+	private: System::Windows::Forms::PictureBox^ pbxBuaBoard;
+	private: System::Windows::Forms::PictureBox^ pbxSettingsBoard;
+	private: System::Windows::Forms::Label^ lblDescription;
+
+	private: System::Windows::Forms::Label^ lblVersion;
+	private: System::Windows::Forms::Label^ lblCopyrightShow;
+	private: System::Windows::Forms::Button^ btnSaveLog;
+
+
+
+
+
 
 
 
@@ -409,49 +431,49 @@ namespace ModbusRtu
 
 	private:
 		/// <summary>
-		/// Обязательная переменная конструктора.
+		/// РћР±СЏР·Р°С‚РµР»СЊРЅР°СЏ РїРµСЂРµРјРµРЅРЅР°СЏ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР°.
 		/// </summary>
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Требуемый метод для поддержки конструктора — не изменяйте 
-		/// содержимое этого метода с помощью редактора кода.
+		/// РўСЂРµР±СѓРµРјС‹Р№ РјРµС‚РѕРґ РґР»СЏ РїРѕРґРґРµСЂР¶РєРё РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° вЂ” РЅРµ РёР·РјРµРЅСЏР№С‚Рµ 
+		/// СЃРѕРґРµСЂР¶РёРјРѕРµ СЌС‚РѕРіРѕ РјРµС‚РѕРґР° СЃ РїРѕРјРѕС‰СЊСЋ СЂРµРґР°РєС‚РѕСЂР° РєРѕРґР°.
 		/// </summary>
 		void InitializeComponent(void)
 		{
 			this->components = (gcnew System::ComponentModel::Container());
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MainForm::typeid));
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea1 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea2 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series3 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea3 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend3 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series5 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series6 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series7 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title3 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea4 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series8 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series9 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series10 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series11 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series12 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series13 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series14 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series15 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series16 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series17 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series18 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series19 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea17 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend17 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series77 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series78 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title17 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea18 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend18 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series79 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title18 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea19 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend19 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series80 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series81 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series82 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series83 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title19 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea20 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend20 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series84 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series85 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series86 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series87 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series88 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series89 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series90 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series91 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series92 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series93 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series94 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series95 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title20 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
 			this->gpbUartParams = (gcnew System::Windows::Forms::GroupBox());
 			this->nudChartHistory = (gcnew System::Windows::Forms::NumericUpDown());
 			this->lblChartHistory = (gcnew System::Windows::Forms::Label());
@@ -474,6 +496,7 @@ namespace ModbusRtu
 			this->btnExit = (gcnew System::Windows::Forms::Button());
 			this->imageList32x32 = (gcnew System::Windows::Forms::ImageList(this->components));
 			this->pnlActions = (gcnew System::Windows::Forms::Panel());
+			this->btnSaveLog = (gcnew System::Windows::Forms::Button());
 			this->chbLogAutoscroll = (gcnew System::Windows::Forms::CheckBox());
 			this->btnClearLog = (gcnew System::Windows::Forms::Button());
 			this->lblCopyright = (gcnew System::Windows::Forms::Label());
@@ -525,15 +548,17 @@ namespace ModbusRtu
 			this->tcMain = (gcnew System::Windows::Forms::TabControl());
 			this->pageMain = (gcnew System::Windows::Forms::TabPage());
 			this->pnlMain = (gcnew System::Windows::Forms::Panel());
+			this->lblCopyrightShow = (gcnew System::Windows::Forms::Label());
+			this->lblVersion = (gcnew System::Windows::Forms::Label());
+			this->lblDescription = (gcnew System::Windows::Forms::Label());
+			this->pbxSettingsBoard = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxConveyerBoard = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxRootsBoard = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxLightBoard = (gcnew System::Windows::Forms::PictureBox());
+			this->pbxBuaBoard = (gcnew System::Windows::Forms::PictureBox());
 			this->pbxVtcBanner = (gcnew System::Windows::Forms::PictureBox());
-			this->pbxLightPin = (gcnew System::Windows::Forms::PictureBox());
-			this->pbxBuaPin = (gcnew System::Windows::Forms::PictureBox());
 			this->lblDate = (gcnew System::Windows::Forms::Label());
 			this->lblTime = (gcnew System::Windows::Forms::Label());
-			this->lblRoots = (gcnew System::Windows::Forms::Label());
-			this->lblBua = (gcnew System::Windows::Forms::Label());
-			this->lblVent = (gcnew System::Windows::Forms::Label());
-			this->lblLight = (gcnew System::Windows::Forms::Label());
 			this->pbxMain = (gcnew System::Windows::Forms::PictureBox());
 			this->pageLight = (gcnew System::Windows::Forms::TabPage());
 			this->gpbLightPanels = (gcnew System::Windows::Forms::GroupBox());
@@ -577,6 +602,8 @@ namespace ModbusRtu
 			this->gpbBuaParams = (gcnew System::Windows::Forms::GroupBox());
 			this->chbN3ImpMode = (gcnew System::Windows::Forms::CheckBox());
 			this->panel3 = (gcnew System::Windows::Forms::Panel());
+			this->lblTank2Status = (gcnew System::Windows::Forms::Label());
+			this->lblTank1Status = (gcnew System::Windows::Forms::Label());
 			this->lblConductometerPu = (gcnew System::Windows::Forms::Label());
 			this->tbxConductometerPu = (gcnew System::Windows::Forms::TextBox());
 			this->btnMixWater = (gcnew System::Windows::Forms::Button());
@@ -700,9 +727,12 @@ namespace ModbusRtu
 			this->tcMain->SuspendLayout();
 			this->pageMain->SuspendLayout();
 			this->pnlMain->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxSettingsBoard))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxConveyerBoard))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxRootsBoard))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLightBoard))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBuaBoard))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxVtcBanner))->BeginInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLightPin))->BeginInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBuaPin))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxMain))->BeginInit();
 			this->pageLight->SuspendLayout();
 			this->gpbLightPanels->SuspendLayout();
@@ -762,7 +792,7 @@ namespace ModbusRtu
 			this->gpbUartParams->Size = System::Drawing::Size(1170, 98);
 			this->gpbUartParams->TabIndex = 0;
 			this->gpbUartParams->TabStop = false;
-			this->gpbUartParams->Text = L"Параметры UART";
+			this->gpbUartParams->Text = L"РџР°СЂР°РјРµС‚СЂС‹ UART";
 			// 
 			// nudChartHistory
 			// 
@@ -783,7 +813,7 @@ namespace ModbusRtu
 			this->lblChartHistory->Name = L"lblChartHistory";
 			this->lblChartHistory->Size = System::Drawing::Size(105, 13);
 			this->lblChartHistory->TabIndex = 17;
-			this->lblChartHistory->Text = L"История графиков:";
+			this->lblChartHistory->Text = L"РСЃС‚РѕСЂРёСЏ РіСЂР°С„РёРєРѕРІ:";
 			// 
 			// chbDebugOut
 			// 
@@ -960,7 +990,7 @@ namespace ModbusRtu
 			this->btnExit->Name = L"btnExit";
 			this->btnExit->Size = System::Drawing::Size(80, 41);
 			this->btnExit->TabIndex = 0;
-			this->btnExit->Text = L"Выход";
+			this->btnExit->Text = L"Р’С‹С…РѕРґ";
 			this->btnExit->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnExit->UseVisualStyleBackColor = true;
 			this->btnExit->Click += gcnew System::EventHandler(this, &MainForm::btnExit_Click);
@@ -982,10 +1012,14 @@ namespace ModbusRtu
 			this->imageList32x32->Images->SetKeyName(10, L"32x32-scale-max-1.png");
 			this->imageList32x32->Images->SetKeyName(11, L"32x32-drops.png");
 			this->imageList32x32->Images->SetKeyName(12, L"32x32-vtc_conveyer_2.png");
+			this->imageList32x32->Images->SetKeyName(13, L"32x32-save.png");
+			this->imageList32x32->Images->SetKeyName(14, L"32x32_vtc_icon_new_3.png");
+			this->imageList32x32->Images->SetKeyName(15, L"32x32_vtc_icon_new_4.png");
 			// 
 			// pnlActions
 			// 
 			this->pnlActions->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlActions->Controls->Add(this->btnSaveLog);
 			this->pnlActions->Controls->Add(this->chbLogAutoscroll);
 			this->pnlActions->Controls->Add(this->btnClearLog);
 			this->pnlActions->Controls->Add(this->lblCopyright);
@@ -996,6 +1030,23 @@ namespace ModbusRtu
 			this->pnlActions->Size = System::Drawing::Size(1184, 52);
 			this->pnlActions->TabIndex = 1;
 			// 
+			// btnSaveLog
+			// 
+			this->btnSaveLog->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->btnSaveLog->ImageAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			this->btnSaveLog->ImageIndex = 13;
+			this->btnSaveLog->ImageList = this->imageList32x32;
+			this->btnSaveLog->Location = System::Drawing::Point(865, 5);
+			this->btnSaveLog->Name = L"btnSaveLog";
+			this->btnSaveLog->Size = System::Drawing::Size(100, 41);
+			this->btnSaveLog->TabIndex = 4;
+			this->btnSaveLog->Text = L"РЎРѕС…СЂР°РЅРёС‚СЊ";
+			this->btnSaveLog->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
+			this->btnSaveLog->UseVisualStyleBackColor = true;
+			this->btnSaveLog->Visible = false;
+			this->btnSaveLog->Click += gcnew System::EventHandler(this, &MainForm::btnSaveLog_Click);
+			// 
 			// chbLogAutoscroll
 			// 
 			this->chbLogAutoscroll->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
@@ -1003,11 +1054,11 @@ namespace ModbusRtu
 			this->chbLogAutoscroll->AutoSize = true;
 			this->chbLogAutoscroll->Checked = true;
 			this->chbLogAutoscroll->CheckState = System::Windows::Forms::CheckState::Checked;
-			this->chbLogAutoscroll->Location = System::Drawing::Point(830, 17);
+			this->chbLogAutoscroll->Location = System::Drawing::Point(738, 18);
 			this->chbLogAutoscroll->Name = L"chbLogAutoscroll";
 			this->chbLogAutoscroll->Size = System::Drawing::Size(102, 17);
 			this->chbLogAutoscroll->TabIndex = 3;
-			this->chbLogAutoscroll->Text = L"Автопрокрутка";
+			this->chbLogAutoscroll->Text = L"РђРІС‚РѕРїСЂРѕРєСЂСѓС‚РєР°";
 			this->chbLogAutoscroll->UseVisualStyleBackColor = true;
 			this->chbLogAutoscroll->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbLogAutoscroll_CheckedChanged);
 			// 
@@ -1022,7 +1073,7 @@ namespace ModbusRtu
 			this->btnClearLog->Name = L"btnClearLog";
 			this->btnClearLog->Size = System::Drawing::Size(95, 41);
 			this->btnClearLog->TabIndex = 2;
-			this->btnClearLog->Text = L"Очистить";
+			this->btnClearLog->Text = L"РћС‡РёСЃС‚РёС‚СЊ";
 			this->btnClearLog->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnClearLog->UseVisualStyleBackColor = true;
 			this->btnClearLog->Click += gcnew System::EventHandler(this, &MainForm::btnClearLog_Click);
@@ -1038,7 +1089,7 @@ namespace ModbusRtu
 			this->lblCopyright->Name = L"lblCopyright";
 			this->lblCopyright->Size = System::Drawing::Size(95, 16);
 			this->lblCopyright->TabIndex = 1;
-			this->lblCopyright->Text = L"© Copyright";
+			this->lblCopyright->Text = L"В© Copyright";
 			// 
 			// rtbLog
 			// 
@@ -1061,7 +1112,7 @@ namespace ModbusRtu
 			this->lblBuaTitle->Name = L"lblBuaTitle";
 			this->lblBuaTitle->Size = System::Drawing::Size(150, 13);
 			this->lblBuaTitle->TabIndex = 15;
-			this->lblBuaTitle->Text = L"Блок увлажнения и аэрации";
+			this->lblBuaTitle->Text = L"Р‘Р»РѕРє СѓРІР»Р°Р¶РЅРµРЅРёСЏ Рё Р°СЌСЂР°С†РёРё";
 			// 
 			// tbxConductometer
 			// 
@@ -1238,64 +1289,64 @@ namespace ModbusRtu
 			// chartPressure
 			// 
 			this->chartPressure->BackColor = System::Drawing::Color::Transparent;
-			chartArea1->AxisX->LabelStyle->Format = L"F0";
-			chartArea1->AxisX->MajorGrid->Interval = 0;
-			chartArea1->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea1->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea1->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea17->AxisX->LabelStyle->Format = L"F0";
+			chartArea17->AxisX->MajorGrid->Interval = 0;
+			chartArea17->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea17->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea17->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea1->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea1->AxisY->IsInterlaced = true;
-			chartArea1->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea1->AxisY->LabelStyle->Format = L"F0";
-			chartArea1->AxisY->MinorGrid->Enabled = true;
-			chartArea1->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea1->AxisY->MinorTickMark->Enabled = true;
-			chartArea1->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea1->AxisY->Title = L"Давление";
-			chartArea1->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea1->CursorX->Interval = 0;
-			chartArea1->CursorX->IsUserEnabled = true;
-			chartArea1->CursorX->IsUserSelectionEnabled = true;
-			chartArea1->CursorY->Interval = 0;
-			chartArea1->CursorY->IsUserEnabled = true;
-			chartArea1->CursorY->IsUserSelectionEnabled = true;
-			chartArea1->Name = L"ChartBuaPress";
-			this->chartPressure->ChartAreas->Add(chartArea1);
+			chartArea17->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea17->AxisY->IsInterlaced = true;
+			chartArea17->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea17->AxisY->LabelStyle->Format = L"F0";
+			chartArea17->AxisY->MinorGrid->Enabled = true;
+			chartArea17->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea17->AxisY->MinorTickMark->Enabled = true;
+			chartArea17->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea17->AxisY->Title = L"Р”Р°РІР»РµРЅРёРµ";
+			chartArea17->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea17->CursorX->Interval = 0;
+			chartArea17->CursorX->IsUserEnabled = true;
+			chartArea17->CursorX->IsUserSelectionEnabled = true;
+			chartArea17->CursorY->Interval = 0;
+			chartArea17->CursorY->IsUserEnabled = true;
+			chartArea17->CursorY->IsUserSelectionEnabled = true;
+			chartArea17->Name = L"ChartBuaPress";
+			this->chartPressure->ChartAreas->Add(chartArea17);
 			this->chartPressure->Dock = System::Windows::Forms::DockStyle::Top;
-			legend1->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend1->Name = L"Legend1";
-			this->chartPressure->Legends->Add(legend1);
+			legend17->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend17->Name = L"Legend1";
+			this->chartPressure->Legends->Add(legend17);
 			this->chartPressure->Location = System::Drawing::Point(0, 335);
 			this->chartPressure->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartPressure->Name = L"chartPressure";
-			series1->BorderWidth = 3;
-			series1->ChartArea = L"ChartBuaPress";
-			series1->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series1->Color = System::Drawing::Color::LimeGreen;
-			series1->LabelBorderWidth = 2;
-			series1->Legend = L"Legend1";
-			series1->LegendText = L"ДД1";
-			series1->Name = L"BuaSeriesPress2";
-			series1->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series2->BorderWidth = 3;
-			series2->ChartArea = L"ChartBuaPress";
-			series2->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series2->Color = System::Drawing::Color::RoyalBlue;
-			series2->LabelBorderWidth = 2;
-			series2->Legend = L"Legend1";
-			series2->LegendText = L"ДД2";
-			series2->Name = L"BuaSeriesPress1";
-			series2->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartPressure->Series->Add(series1);
-			this->chartPressure->Series->Add(series2);
+			series77->BorderWidth = 3;
+			series77->ChartArea = L"ChartBuaPress";
+			series77->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series77->Color = System::Drawing::Color::LimeGreen;
+			series77->LabelBorderWidth = 2;
+			series77->Legend = L"Legend1";
+			series77->LegendText = L"Р”Р”1";
+			series77->Name = L"BuaSeriesPress2";
+			series77->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series78->BorderWidth = 3;
+			series78->ChartArea = L"ChartBuaPress";
+			series78->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series78->Color = System::Drawing::Color::RoyalBlue;
+			series78->LabelBorderWidth = 2;
+			series78->Legend = L"Legend1";
+			series78->LegendText = L"Р”Р”2";
+			series78->Name = L"BuaSeriesPress1";
+			series78->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartPressure->Series->Add(series77);
+			this->chartPressure->Series->Add(series78);
 			this->chartPressure->Size = System::Drawing::Size(244, 256);
 			this->chartPressure->TabIndex = 26;
 			this->chartPressure->Text = L"chartPressure";
-			title1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title1->Name = L"Title1";
-			title1->Text = L"Датчики давления";
-			this->chartPressure->Titles->Add(title1);
+			title17->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title17->Name = L"Title1";
+			title17->Text = L"Р”Р°С‚С‡РёРєРё РґР°РІР»РµРЅРёСЏ";
+			this->chartPressure->Titles->Add(title17);
 			this->chartPressure->Customize += gcnew System::EventHandler(this, &MainForm::chartPressure1_Customize);
 			// 
 			// pnlChartPressure1
@@ -1507,55 +1558,55 @@ namespace ModbusRtu
 			// chartConduct
 			// 
 			this->chartConduct->BackColor = System::Drawing::Color::Transparent;
-			chartArea2->AxisX->LabelStyle->Format = L"F0";
-			chartArea2->AxisX->MajorGrid->Interval = 0;
-			chartArea2->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea2->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea2->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea18->AxisX->LabelStyle->Format = L"F0";
+			chartArea18->AxisX->MajorGrid->Interval = 0;
+			chartArea18->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea18->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea18->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea2->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea2->AxisY->IsInterlaced = true;
-			chartArea2->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea2->AxisY->LabelStyle->Format = L"F0";
-			chartArea2->AxisY->MinorGrid->Enabled = true;
-			chartArea2->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea2->AxisY->MinorTickMark->Enabled = true;
-			chartArea2->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea2->AxisY->Title = L"Значение, мкСм/см";
-			chartArea2->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea2->CursorX->Interval = 0;
-			chartArea2->CursorX->IsUserEnabled = true;
-			chartArea2->CursorX->IsUserSelectionEnabled = true;
-			chartArea2->CursorY->Interval = 0;
-			chartArea2->CursorY->IsUserEnabled = true;
-			chartArea2->CursorY->IsUserSelectionEnabled = true;
-			chartArea2->Name = L"ChartBuaCond";
-			this->chartConduct->ChartAreas->Add(chartArea2);
+			chartArea18->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea18->AxisY->IsInterlaced = true;
+			chartArea18->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea18->AxisY->LabelStyle->Format = L"F0";
+			chartArea18->AxisY->MinorGrid->Enabled = true;
+			chartArea18->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea18->AxisY->MinorTickMark->Enabled = true;
+			chartArea18->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea18->AxisY->Title = L"Р—РЅР°С‡РµРЅРёРµ, РјРєРЎРј/СЃРј";
+			chartArea18->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea18->CursorX->Interval = 0;
+			chartArea18->CursorX->IsUserEnabled = true;
+			chartArea18->CursorX->IsUserSelectionEnabled = true;
+			chartArea18->CursorY->Interval = 0;
+			chartArea18->CursorY->IsUserEnabled = true;
+			chartArea18->CursorY->IsUserSelectionEnabled = true;
+			chartArea18->Name = L"ChartBuaCond";
+			this->chartConduct->ChartAreas->Add(chartArea18);
 			this->chartConduct->Dock = System::Windows::Forms::DockStyle::Top;
-			legend2->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend2->Name = L"Legend1";
-			this->chartConduct->Legends->Add(legend2);
+			legend18->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend18->Name = L"Legend1";
+			this->chartConduct->Legends->Add(legend18);
 			this->chartConduct->Location = System::Drawing::Point(0, 38);
 			this->chartConduct->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartConduct->Name = L"chartConduct";
-			series3->BorderWidth = 3;
-			series3->ChartArea = L"ChartBuaCond";
-			series3->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series3->Color = System::Drawing::Color::RoyalBlue;
-			series3->IsVisibleInLegend = false;
-			series3->LabelBorderWidth = 2;
-			series3->Legend = L"Legend1";
-			series3->LegendText = L"ДК";
-			series3->Name = L"SeriesConduct";
-			series3->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartConduct->Series->Add(series3);
+			series79->BorderWidth = 3;
+			series79->ChartArea = L"ChartBuaCond";
+			series79->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series79->Color = System::Drawing::Color::RoyalBlue;
+			series79->IsVisibleInLegend = false;
+			series79->LabelBorderWidth = 2;
+			series79->Legend = L"Legend1";
+			series79->LegendText = L"Р”Рљ";
+			series79->Name = L"SeriesConduct";
+			series79->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartConduct->Series->Add(series79);
 			this->chartConduct->Size = System::Drawing::Size(244, 256);
 			this->chartConduct->TabIndex = 23;
 			this->chartConduct->Text = L"chartConductometer";
-			title2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title2->Name = L"Title1";
-			title2->Text = L"Показания кондуктометра";
-			this->chartConduct->Titles->Add(title2);
+			title18->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title18->Name = L"Title1";
+			title18->Text = L"РџРѕРєР°Р·Р°РЅРёСЏ РєРѕРЅРґСѓРєС‚РѕРјРµС‚СЂР°";
+			this->chartConduct->Titles->Add(title18);
 			this->chartConduct->Customize += gcnew System::EventHandler(this, &MainForm::chartConduct_Customize);
 			// 
 			// pnlChartConduct
@@ -1724,26 +1775,28 @@ namespace ModbusRtu
 			this->pageMain->Controls->Add(this->pnlMain);
 			this->pageMain->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->pageMain->ImageIndex = 0;
+			this->pageMain->ImageIndex = 14;
 			this->pageMain->Location = System::Drawing::Point(4, 42);
 			this->pageMain->Name = L"pageMain";
 			this->pageMain->Padding = System::Windows::Forms::Padding(3);
 			this->pageMain->Size = System::Drawing::Size(1176, 633);
 			this->pageMain->TabIndex = 0;
-			this->pageMain->Text = L"Главная";
+			this->pageMain->Text = L"Р“Р»Р°РІРЅР°СЏ";
 			this->pageMain->UseVisualStyleBackColor = true;
 			// 
 			// pnlMain
 			// 
+			this->pnlMain->Controls->Add(this->lblCopyrightShow);
+			this->pnlMain->Controls->Add(this->lblVersion);
+			this->pnlMain->Controls->Add(this->lblDescription);
+			this->pnlMain->Controls->Add(this->pbxSettingsBoard);
+			this->pnlMain->Controls->Add(this->pbxConveyerBoard);
+			this->pnlMain->Controls->Add(this->pbxRootsBoard);
+			this->pnlMain->Controls->Add(this->pbxLightBoard);
+			this->pnlMain->Controls->Add(this->pbxBuaBoard);
 			this->pnlMain->Controls->Add(this->pbxVtcBanner);
-			this->pnlMain->Controls->Add(this->pbxLightPin);
-			this->pnlMain->Controls->Add(this->pbxBuaPin);
 			this->pnlMain->Controls->Add(this->lblDate);
 			this->pnlMain->Controls->Add(this->lblTime);
-			this->pnlMain->Controls->Add(this->lblRoots);
-			this->pnlMain->Controls->Add(this->lblBua);
-			this->pnlMain->Controls->Add(this->lblVent);
-			this->pnlMain->Controls->Add(this->lblLight);
 			this->pnlMain->Controls->Add(this->pbxMain);
 			this->pnlMain->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlMain->Location = System::Drawing::Point(3, 3);
@@ -1751,129 +1804,146 @@ namespace ModbusRtu
 			this->pnlMain->Size = System::Drawing::Size(1170, 627);
 			this->pnlMain->TabIndex = 0;
 			// 
+			// lblCopyrightShow
+			// 
+			this->lblCopyrightShow->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Right));
+			this->lblCopyrightShow->AutoSize = true;
+			this->lblCopyrightShow->Location = System::Drawing::Point(878, 603);
+			this->lblCopyrightShow->Name = L"lblCopyrightShow";
+			this->lblCopyrightShow->Size = System::Drawing::Size(241, 13);
+			this->lblCopyrightShow->TabIndex = 33;
+			this->lblCopyrightShow->Text = L"Vitacycle Software В© 2026 Nikolai Gurin (negurin)";
+			// 
+			// lblVersion
+			// 
+			this->lblVersion->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
+			this->lblVersion->AutoSize = true;
+			this->lblVersion->Location = System::Drawing::Point(5, 603);
+			this->lblVersion->Name = L"lblVersion";
+			this->lblVersion->Size = System::Drawing::Size(10, 13);
+			this->lblVersion->TabIndex = 32;
+			this->lblVersion->Text = L"-";
+			// 
+			// lblDescription
+			// 
+			this->lblDescription->AutoSize = true;
+			this->lblDescription->Font = (gcnew System::Drawing::Font(L"PT Sans", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lblDescription->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblDescription->Location = System::Drawing::Point(80, 102);
+			this->lblDescription->Name = L"lblDescription";
+			this->lblDescription->Size = System::Drawing::Size(672, 112);
+			this->lblDescription->TabIndex = 18;
+			this->lblDescription->Text = resources->GetString(L"lblDescription.Text");
+			// 
+			// pbxSettingsBoard
+			// 
+			this->pbxSettingsBoard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pbxSettingsBoard->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxSettingsBoard.Image")));
+			this->pbxSettingsBoard->Location = System::Drawing::Point(590, 419);
+			this->pbxSettingsBoard->Name = L"pbxSettingsBoard";
+			this->pbxSettingsBoard->Size = System::Drawing::Size(260, 149);
+			this->pbxSettingsBoard->SizeMode = System::Windows::Forms::PictureBoxSizeMode::CenterImage;
+			this->pbxSettingsBoard->TabIndex = 17;
+			this->pbxSettingsBoard->TabStop = false;
+			this->pbxSettingsBoard->Click += gcnew System::EventHandler(this, &MainForm::pbxSettingsBoard_Click);
+			this->pbxSettingsBoard->MouseEnter += gcnew System::EventHandler(this, &MainForm::pbxSettingsBoard_MouseEnter);
+			this->pbxSettingsBoard->MouseLeave += gcnew System::EventHandler(this, &MainForm::pbxSettingsBoard_MouseLeave);
+			// 
+			// pbxConveyerBoard
+			// 
+			this->pbxConveyerBoard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pbxConveyerBoard->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxConveyerBoard.Image")));
+			this->pbxConveyerBoard->Location = System::Drawing::Point(304, 419);
+			this->pbxConveyerBoard->Name = L"pbxConveyerBoard";
+			this->pbxConveyerBoard->Size = System::Drawing::Size(260, 149);
+			this->pbxConveyerBoard->SizeMode = System::Windows::Forms::PictureBoxSizeMode::CenterImage;
+			this->pbxConveyerBoard->TabIndex = 16;
+			this->pbxConveyerBoard->TabStop = false;
+			this->pbxConveyerBoard->Click += gcnew System::EventHandler(this, &MainForm::pbxConveyerBoard_Click);
+			this->pbxConveyerBoard->MouseEnter += gcnew System::EventHandler(this, &MainForm::pbxConveyerBoard_MouseEnter);
+			this->pbxConveyerBoard->MouseLeave += gcnew System::EventHandler(this, &MainForm::pbxConveyerBoard_MouseLeave);
+			// 
+			// pbxRootsBoard
+			// 
+			this->pbxRootsBoard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pbxRootsBoard->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxRootsBoard.Image")));
+			this->pbxRootsBoard->Location = System::Drawing::Point(18, 419);
+			this->pbxRootsBoard->Name = L"pbxRootsBoard";
+			this->pbxRootsBoard->Size = System::Drawing::Size(260, 149);
+			this->pbxRootsBoard->SizeMode = System::Windows::Forms::PictureBoxSizeMode::CenterImage;
+			this->pbxRootsBoard->TabIndex = 15;
+			this->pbxRootsBoard->TabStop = false;
+			this->pbxRootsBoard->Click += gcnew System::EventHandler(this, &MainForm::pbxRootsBoard_Click);
+			this->pbxRootsBoard->MouseEnter += gcnew System::EventHandler(this, &MainForm::pbxRootsBoard_MouseEnter);
+			this->pbxRootsBoard->MouseLeave += gcnew System::EventHandler(this, &MainForm::pbxRootsBoard_MouseLeave);
+			// 
+			// pbxLightBoard
+			// 
+			this->pbxLightBoard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pbxLightBoard->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLightBoard.Image")));
+			this->pbxLightBoard->Location = System::Drawing::Point(304, 250);
+			this->pbxLightBoard->Name = L"pbxLightBoard";
+			this->pbxLightBoard->Size = System::Drawing::Size(260, 149);
+			this->pbxLightBoard->SizeMode = System::Windows::Forms::PictureBoxSizeMode::CenterImage;
+			this->pbxLightBoard->TabIndex = 14;
+			this->pbxLightBoard->TabStop = false;
+			this->pbxLightBoard->Click += gcnew System::EventHandler(this, &MainForm::pbxLightBoard_Click);
+			this->pbxLightBoard->MouseEnter += gcnew System::EventHandler(this, &MainForm::pbxLightBoard_MouseEnter);
+			this->pbxLightBoard->MouseLeave += gcnew System::EventHandler(this, &MainForm::pbxLightBoard_MouseLeave);
+			// 
+			// pbxBuaBoard
+			// 
+			this->pbxBuaBoard->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->pbxBuaBoard->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxBuaBoard.Image")));
+			this->pbxBuaBoard->Location = System::Drawing::Point(18, 250);
+			this->pbxBuaBoard->Name = L"pbxBuaBoard";
+			this->pbxBuaBoard->Size = System::Drawing::Size(260, 149);
+			this->pbxBuaBoard->SizeMode = System::Windows::Forms::PictureBoxSizeMode::CenterImage;
+			this->pbxBuaBoard->TabIndex = 13;
+			this->pbxBuaBoard->TabStop = false;
+			this->pbxBuaBoard->Click += gcnew System::EventHandler(this, &MainForm::pbxBuaBoard_Click);
+			this->pbxBuaBoard->MouseEnter += gcnew System::EventHandler(this, &MainForm::pbxBuaBoard_MouseEnter);
+			this->pbxBuaBoard->MouseLeave += gcnew System::EventHandler(this, &MainForm::pbxBuaBoard_MouseLeave);
+			// 
 			// pbxVtcBanner
 			// 
 			this->pbxVtcBanner->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxVtcBanner.Image")));
-			this->pbxVtcBanner->Location = System::Drawing::Point(90, 43);
+			this->pbxVtcBanner->Location = System::Drawing::Point(18, 24);
 			this->pbxVtcBanner->Name = L"pbxVtcBanner";
-			this->pbxVtcBanner->Size = System::Drawing::Size(276, 51);
+			this->pbxVtcBanner->Size = System::Drawing::Size(602, 52);
 			this->pbxVtcBanner->TabIndex = 12;
 			this->pbxVtcBanner->TabStop = false;
 			// 
-			// pbxLightPin
-			// 
-			this->pbxLightPin->BackColor = System::Drawing::SystemColors::Control;
-			this->pbxLightPin->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->pbxLightPin->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxLightPin.Image")));
-			this->pbxLightPin->Location = System::Drawing::Point(590, 173);
-			this->pbxLightPin->Name = L"pbxLightPin";
-			this->pbxLightPin->Size = System::Drawing::Size(54, 54);
-			this->pbxLightPin->TabIndex = 11;
-			this->pbxLightPin->TabStop = false;
-			this->pbxLightPin->Click += gcnew System::EventHandler(this, &MainForm::pbxLightPin_Click);
-			// 
-			// pbxBuaPin
-			// 
-			this->pbxBuaPin->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->pbxBuaPin->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxBuaPin.Image")));
-			this->pbxBuaPin->Location = System::Drawing::Point(827, 227);
-			this->pbxBuaPin->Name = L"pbxBuaPin";
-			this->pbxBuaPin->Size = System::Drawing::Size(212, 181);
-			this->pbxBuaPin->TabIndex = 10;
-			this->pbxBuaPin->TabStop = false;
-			this->pbxBuaPin->Click += gcnew System::EventHandler(this, &MainForm::pbxBuaPin_Click);
-			// 
 			// lblDate
 			// 
+			this->lblDate->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
 			this->lblDate->AutoSize = true;
 			this->lblDate->Font = (gcnew System::Drawing::Font(L"PT Sans", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lblDate->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblDate->Location = System::Drawing::Point(122, 177);
+			this->lblDate->Location = System::Drawing::Point(932, 24);
 			this->lblDate->Name = L"lblDate";
 			this->lblDate->Size = System::Drawing::Size(187, 28);
 			this->lblDate->TabIndex = 9;
-			this->lblDate->Text = L"четверг, 16 апреля";
+			this->lblDate->Text = L"С‡РµС‚РІРµСЂРі, 16 Р°РїСЂРµР»СЏ";
 			// 
 			// lblTime
 			// 
+			this->lblTime->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
 			this->lblTime->AutoSize = true;
 			this->lblTime->Font = (gcnew System::Drawing::Font(L"PT Sans", 32, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lblTime->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblTime->Location = System::Drawing::Point(117, 121);
+			this->lblTime->Location = System::Drawing::Point(794, 12);
 			this->lblTime->Name = L"lblTime";
 			this->lblTime->Size = System::Drawing::Size(132, 56);
 			this->lblTime->TabIndex = 8;
 			this->lblTime->Text = L"09:45";
 			// 
-			// lblRoots
-			// 
-			this->lblRoots->AutoSize = true;
-			this->lblRoots->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->lblRoots->Font = (gcnew System::Drawing::Font(L"PT Sans", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblRoots->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblRoots->Location = System::Drawing::Point(101, 273);
-			this->lblRoots->Name = L"lblRoots";
-			this->lblRoots->Size = System::Drawing::Size(238, 27);
-			this->lblRoots->TabIndex = 4;
-			this->lblRoots->Text = L"Блок корневых модулей";
-			this->lblRoots->Click += gcnew System::EventHandler(this, &MainForm::lblRoots_Click);
-			this->lblRoots->MouseEnter += gcnew System::EventHandler(this, &MainForm::lblRoots_MouseEnter);
-			this->lblRoots->MouseLeave += gcnew System::EventHandler(this, &MainForm::lblRoots_MouseLeave);
-			// 
-			// lblBua
-			// 
-			this->lblBua->AutoSize = true;
-			this->lblBua->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->lblBua->Font = (gcnew System::Drawing::Font(L"PT Sans", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblBua->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblBua->Location = System::Drawing::Point(101, 387);
-			this->lblBua->Name = L"lblBua";
-			this->lblBua->Size = System::Drawing::Size(269, 27);
-			this->lblBua->TabIndex = 3;
-			this->lblBua->Text = L"Блок увлажнения и аэрации";
-			this->lblBua->Click += gcnew System::EventHandler(this, &MainForm::lblBua_Click);
-			this->lblBua->MouseEnter += gcnew System::EventHandler(this, &MainForm::lblBua_MouseEnter);
-			this->lblBua->MouseLeave += gcnew System::EventHandler(this, &MainForm::lblBua_MouseLeave);
-			// 
-			// lblVent
-			// 
-			this->lblVent->AutoSize = true;
-			this->lblVent->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->lblVent->Font = (gcnew System::Drawing::Font(L"PT Sans", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblVent->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblVent->Location = System::Drawing::Point(101, 349);
-			this->lblVent->Name = L"lblVent";
-			this->lblVent->Size = System::Drawing::Size(170, 27);
-			this->lblVent->TabIndex = 2;
-			this->lblVent->Text = L"Блок вентиляции";
-			this->lblVent->MouseEnter += gcnew System::EventHandler(this, &MainForm::lblVent_MouseEnter);
-			this->lblVent->MouseLeave += gcnew System::EventHandler(this, &MainForm::lblVent_MouseLeave);
-			// 
-			// lblLight
-			// 
-			this->lblLight->AutoSize = true;
-			this->lblLight->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->lblLight->Font = (gcnew System::Drawing::Font(L"PT Sans", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblLight->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblLight->Location = System::Drawing::Point(101, 311);
-			this->lblLight->Name = L"lblLight";
-			this->lblLight->Size = System::Drawing::Size(164, 27);
-			this->lblLight->TabIndex = 1;
-			this->lblLight->Text = L"Блок освещения";
-			this->lblLight->Click += gcnew System::EventHandler(this, &MainForm::lblLight_Click);
-			this->lblLight->MouseEnter += gcnew System::EventHandler(this, &MainForm::lblLight_MouseEnter);
-			this->lblLight->MouseLeave += gcnew System::EventHandler(this, &MainForm::lblLight_MouseLeave);
-			// 
 			// pbxMain
 			// 
 			this->pbxMain->Dock = System::Windows::Forms::DockStyle::Fill;
-			this->pbxMain->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pbxMain.Image")));
 			this->pbxMain->Location = System::Drawing::Point(0, 0);
 			this->pbxMain->Name = L"pbxMain";
 			this->pbxMain->Size = System::Drawing::Size(1170, 627);
@@ -1892,7 +1962,7 @@ namespace ModbusRtu
 			this->pageLight->Padding = System::Windows::Forms::Padding(3);
 			this->pageLight->Size = System::Drawing::Size(1176, 633);
 			this->pageLight->TabIndex = 4;
-			this->pageLight->Text = L"Свет";
+			this->pageLight->Text = L"РЎРІРµС‚";
 			this->pageLight->UseVisualStyleBackColor = true;
 			// 
 			// gpbLightPanels
@@ -1906,7 +1976,7 @@ namespace ModbusRtu
 			this->gpbLightPanels->Size = System::Drawing::Size(747, 92);
 			this->gpbLightPanels->TabIndex = 3;
 			this->gpbLightPanels->TabStop = false;
-			this->gpbLightPanels->Text = L"Светодиодные панели";
+			this->gpbLightPanels->Text = L"РЎРІРµС‚РѕРґРёРѕРґРЅС‹Рµ РїР°РЅРµР»Рё";
 			// 
 			// lblCurrLightPlate
 			// 
@@ -1925,7 +1995,7 @@ namespace ModbusRtu
 			this->chlbLightPlates->MultiColumn = true;
 			this->chlbLightPlates->Name = L"chlbLightPlates";
 			this->chlbLightPlates->Size = System::Drawing::Size(408, 73);
-			this->chlbLightPlates->TabIndex = 7;
+			this->chlbLightPlates->TabIndex = 11;
 			this->chlbLightPlates->SelectedIndexChanged += gcnew System::EventHandler(this, &MainForm::chlbLightPlates_SelectedIndexChanged);
 			// 
 			// chbLightPlates
@@ -1934,8 +2004,8 @@ namespace ModbusRtu
 			this->chbLightPlates->Location = System::Drawing::Point(197, 39);
 			this->chbLightPlates->Name = L"chbLightPlates";
 			this->chbLightPlates->Size = System::Drawing::Size(84, 17);
-			this->chbLightPlates->TabIndex = 4;
-			this->chbLightPlates->Text = L"Все панели";
+			this->chbLightPlates->TabIndex = 10;
+			this->chbLightPlates->Text = L"Р’СЃРµ РїР°РЅРµР»Рё";
 			this->chbLightPlates->UseVisualStyleBackColor = true;
 			this->chbLightPlates->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbLightPlates_CheckedChanged);
 			// 
@@ -1946,7 +2016,7 @@ namespace ModbusRtu
 			this->lblLightPanel->Name = L"lblLightPanel";
 			this->lblLightPanel->Size = System::Drawing::Size(94, 13);
 			this->lblLightPanel->TabIndex = 0;
-			this->lblLightPanel->Text = L"Текущая панель:";
+			this->lblLightPanel->Text = L"РўРµРєСѓС‰Р°СЏ РїР°РЅРµР»СЊ:";
 			// 
 			// gpbTempMonitor
 			// 
@@ -1959,7 +2029,7 @@ namespace ModbusRtu
 			this->gpbTempMonitor->Size = System::Drawing::Size(747, 121);
 			this->gpbTempMonitor->TabIndex = 2;
 			this->gpbTempMonitor->TabStop = false;
-			this->gpbTempMonitor->Text = L"Контроль температуры";
+			this->gpbTempMonitor->Text = L"РљРѕРЅС‚СЂРѕР»СЊ С‚РµРјРїРµСЂР°С‚СѓСЂС‹";
 			// 
 			// tbTemp2
 			// 
@@ -1970,6 +2040,7 @@ namespace ModbusRtu
 			this->tbTemp2->ReadOnly = true;
 			this->tbTemp2->Size = System::Drawing::Size(100, 20);
 			this->tbTemp2->TabIndex = 14;
+			this->tbTemp2->TabStop = false;
 			this->tbTemp2->Text = L"0";
 			// 
 			// tbTemp1
@@ -1981,6 +2052,7 @@ namespace ModbusRtu
 			this->tbTemp1->ReadOnly = true;
 			this->tbTemp1->Size = System::Drawing::Size(100, 20);
 			this->tbTemp1->TabIndex = 13;
+			this->tbTemp1->TabStop = false;
 			this->tbTemp1->Text = L"0";
 			// 
 			// lblTemp2
@@ -1990,7 +2062,7 @@ namespace ModbusRtu
 			this->lblTemp2->Name = L"lblTemp2";
 			this->lblTemp2->Size = System::Drawing::Size(53, 13);
 			this->lblTemp2->TabIndex = 3;
-			this->lblTemp2->Text = L"Датчик 2";
+			this->lblTemp2->Text = L"Р”Р°С‚С‡РёРє 2";
 			// 
 			// lblTemp1
 			// 
@@ -1999,7 +2071,7 @@ namespace ModbusRtu
 			this->lblTemp1->Name = L"lblTemp1";
 			this->lblTemp1->Size = System::Drawing::Size(53, 13);
 			this->lblTemp1->TabIndex = 2;
-			this->lblTemp1->Text = L"Датчик 1";
+			this->lblTemp1->Text = L"Р”Р°С‚С‡РёРє 1";
 			// 
 			// gpbFanControl
 			// 
@@ -2013,7 +2085,7 @@ namespace ModbusRtu
 			this->gpbFanControl->Size = System::Drawing::Size(747, 98);
 			this->gpbFanControl->TabIndex = 1;
 			this->gpbFanControl->TabStop = false;
-			this->gpbFanControl->Text = L"Охлаждение";
+			this->gpbFanControl->Text = L"РћС…Р»Р°Р¶РґРµРЅРёРµ";
 			// 
 			// tbFanBlowRaw
 			// 
@@ -2023,7 +2095,8 @@ namespace ModbusRtu
 			this->tbFanBlowRaw->Name = L"tbFanBlowRaw";
 			this->tbFanBlowRaw->ReadOnly = true;
 			this->tbFanBlowRaw->Size = System::Drawing::Size(100, 20);
-			this->tbFanBlowRaw->TabIndex = 12;
+			this->tbFanBlowRaw->TabIndex = 0;
+			this->tbFanBlowRaw->TabStop = false;
 			this->tbFanBlowRaw->Text = L"0";
 			// 
 			// btnFanEnable
@@ -2031,8 +2104,8 @@ namespace ModbusRtu
 			this->btnFanEnable->Location = System::Drawing::Point(427, 18);
 			this->btnFanEnable->Name = L"btnFanEnable";
 			this->btnFanEnable->Size = System::Drawing::Size(75, 30);
-			this->btnFanEnable->TabIndex = 11;
-			this->btnFanEnable->Text = L"Вкл/Выкл";
+			this->btnFanEnable->TabIndex = 9;
+			this->btnFanEnable->Text = L"Р’РєР»/Р’С‹РєР»";
 			this->btnFanEnable->UseVisualStyleBackColor = true;
 			this->btnFanEnable->Click += gcnew System::EventHandler(this, &MainForm::btnFanEnable_Click);
 			// 
@@ -2042,7 +2115,7 @@ namespace ModbusRtu
 			this->tbFanBlow->MaxLength = 3;
 			this->tbFanBlow->Name = L"tbFanBlow";
 			this->tbFanBlow->Size = System::Drawing::Size(100, 20);
-			this->tbFanBlow->TabIndex = 10;
+			this->tbFanBlow->TabIndex = 3;
 			this->tbFanBlow->Text = L"0";
 			this->tbFanBlow->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &MainForm::tbFanBlow_KeyUp);
 			// 
@@ -2053,7 +2126,7 @@ namespace ModbusRtu
 			this->trbFanBlow->Minimum = 1;
 			this->trbFanBlow->Name = L"trbFanBlow";
 			this->trbFanBlow->Size = System::Drawing::Size(225, 45);
-			this->trbFanBlow->TabIndex = 10;
+			this->trbFanBlow->TabIndex = 6;
 			this->trbFanBlow->Value = 1;
 			this->trbFanBlow->ValueChanged += gcnew System::EventHandler(this, &MainForm::trbFanBlow_ValueChanged);
 			// 
@@ -2064,7 +2137,7 @@ namespace ModbusRtu
 			this->lblFan->Name = L"lblFan";
 			this->lblFan->Size = System::Drawing::Size(66, 13);
 			this->lblFan->TabIndex = 1;
-			this->lblFan->Text = L"Вентилятор";
+			this->lblFan->Text = L"Р’РµРЅС‚РёР»СЏС‚РѕСЂ";
 			// 
 			// gpbLightControl
 			// 
@@ -2083,7 +2156,7 @@ namespace ModbusRtu
 			this->gpbLightControl->Size = System::Drawing::Size(747, 160);
 			this->gpbLightControl->TabIndex = 0;
 			this->gpbLightControl->TabStop = false;
-			this->gpbLightControl->Text = L"Управление светом";
+			this->gpbLightControl->Text = L"РЈРїСЂР°РІР»РµРЅРёРµ СЃРІРµС‚РѕРј";
 			// 
 			// tbRedLightRaw
 			// 
@@ -2093,7 +2166,8 @@ namespace ModbusRtu
 			this->tbRedLightRaw->Name = L"tbRedLightRaw";
 			this->tbRedLightRaw->ReadOnly = true;
 			this->tbRedLightRaw->Size = System::Drawing::Size(100, 20);
-			this->tbRedLightRaw->TabIndex = 9;
+			this->tbRedLightRaw->TabIndex = 0;
+			this->tbRedLightRaw->TabStop = false;
 			this->tbRedLightRaw->Text = L"0";
 			// 
 			// tbWhiteLightRaw
@@ -2104,7 +2178,8 @@ namespace ModbusRtu
 			this->tbWhiteLightRaw->Name = L"tbWhiteLightRaw";
 			this->tbWhiteLightRaw->ReadOnly = true;
 			this->tbWhiteLightRaw->Size = System::Drawing::Size(100, 20);
-			this->tbWhiteLightRaw->TabIndex = 8;
+			this->tbWhiteLightRaw->TabIndex = 0;
+			this->tbWhiteLightRaw->TabStop = false;
 			this->tbWhiteLightRaw->Text = L"0";
 			// 
 			// btnRedEnable
@@ -2112,8 +2187,8 @@ namespace ModbusRtu
 			this->btnRedEnable->Location = System::Drawing::Point(427, 79);
 			this->btnRedEnable->Name = L"btnRedEnable";
 			this->btnRedEnable->Size = System::Drawing::Size(75, 30);
-			this->btnRedEnable->TabIndex = 7;
-			this->btnRedEnable->Text = L"Вкл/Выкл";
+			this->btnRedEnable->TabIndex = 8;
+			this->btnRedEnable->Text = L"Р’РєР»/Р’С‹РєР»";
 			this->btnRedEnable->UseVisualStyleBackColor = true;
 			this->btnRedEnable->Click += gcnew System::EventHandler(this, &MainForm::btnRedEnable_Click);
 			// 
@@ -2122,8 +2197,8 @@ namespace ModbusRtu
 			this->btnWhiteEnable->Location = System::Drawing::Point(427, 18);
 			this->btnWhiteEnable->Name = L"btnWhiteEnable";
 			this->btnWhiteEnable->Size = System::Drawing::Size(75, 30);
-			this->btnWhiteEnable->TabIndex = 6;
-			this->btnWhiteEnable->Text = L"Вкл/Выкл";
+			this->btnWhiteEnable->TabIndex = 7;
+			this->btnWhiteEnable->Text = L"Р’РєР»/Р’С‹РєР»";
 			this->btnWhiteEnable->UseVisualStyleBackColor = true;
 			this->btnWhiteEnable->Click += gcnew System::EventHandler(this, &MainForm::btnWhiteEnable_Click);
 			// 
@@ -2133,7 +2208,7 @@ namespace ModbusRtu
 			this->tbRedLight->MaxLength = 3;
 			this->tbRedLight->Name = L"tbRedLight";
 			this->tbRedLight->Size = System::Drawing::Size(100, 20);
-			this->tbRedLight->TabIndex = 5;
+			this->tbRedLight->TabIndex = 2;
 			this->tbRedLight->Text = L"0";
 			this->tbRedLight->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &MainForm::tbRedLight_KeyUp);
 			// 
@@ -2144,7 +2219,7 @@ namespace ModbusRtu
 			this->trbRedLight->Minimum = 1;
 			this->trbRedLight->Name = L"trbRedLight";
 			this->trbRedLight->Size = System::Drawing::Size(225, 45);
-			this->trbRedLight->TabIndex = 4;
+			this->trbRedLight->TabIndex = 5;
 			this->trbRedLight->Value = 1;
 			this->trbRedLight->ValueChanged += gcnew System::EventHandler(this, &MainForm::trbRedLight_ValueChanged);
 			// 
@@ -2154,7 +2229,7 @@ namespace ModbusRtu
 			this->tbWhiteLight->MaxLength = 3;
 			this->tbWhiteLight->Name = L"tbWhiteLight";
 			this->tbWhiteLight->Size = System::Drawing::Size(100, 20);
-			this->tbWhiteLight->TabIndex = 3;
+			this->tbWhiteLight->TabIndex = 1;
 			this->tbWhiteLight->Text = L"0";
 			this->tbWhiteLight->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &MainForm::tbWhiteLight_KeyUp);
 			// 
@@ -2165,7 +2240,7 @@ namespace ModbusRtu
 			this->trbWhiteLight->Minimum = 1;
 			this->trbWhiteLight->Name = L"trbWhiteLight";
 			this->trbWhiteLight->Size = System::Drawing::Size(225, 45);
-			this->trbWhiteLight->TabIndex = 2;
+			this->trbWhiteLight->TabIndex = 4;
 			this->trbWhiteLight->Value = 1;
 			this->trbWhiteLight->ValueChanged += gcnew System::EventHandler(this, &MainForm::trbWhiteLight_ValueChanged);
 			// 
@@ -2176,7 +2251,7 @@ namespace ModbusRtu
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(78, 13);
 			this->label2->TabIndex = 1;
-			this->label2->Text = L"Красный свет";
+			this->label2->Text = L"РљСЂР°СЃРЅС‹Р№ СЃРІРµС‚";
 			// 
 			// label1
 			// 
@@ -2185,7 +2260,7 @@ namespace ModbusRtu
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(66, 13);
 			this->label1->TabIndex = 0;
-			this->label1->Text = L"Белый свет";
+			this->label1->Text = L"Р‘РµР»С‹Р№ СЃРІРµС‚";
 			// 
 			// pageBua
 			// 
@@ -2198,7 +2273,7 @@ namespace ModbusRtu
 			this->pageBua->Padding = System::Windows::Forms::Padding(3);
 			this->pageBua->Size = System::Drawing::Size(1176, 633);
 			this->pageBua->TabIndex = 1;
-			this->pageBua->Text = L"БУА";
+			this->pageBua->Text = L"Р‘РЈРђ";
 			this->pageBua->UseVisualStyleBackColor = true;
 			// 
 			// panel4
@@ -2227,7 +2302,7 @@ namespace ModbusRtu
 			this->gpbMakeWaterParams->Size = System::Drawing::Size(690, 78);
 			this->gpbMakeWaterParams->TabIndex = 17;
 			this->gpbMakeWaterParams->TabStop = false;
-			this->gpbMakeWaterParams->Text = L"Параметры автоматического приготовления раствора";
+			this->gpbMakeWaterParams->Text = L"РџР°СЂР°РјРµС‚СЂС‹ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РїСЂРёРіРѕС‚РѕРІР»РµРЅРёСЏ СЂР°СЃС‚РІРѕСЂР°";
 			// 
 			// lblDataPoint
 			// 
@@ -2254,7 +2329,7 @@ namespace ModbusRtu
 			this->lblDelayImps->Name = L"lblDelayImps";
 			this->lblDelayImps->Size = System::Drawing::Size(120, 13);
 			this->lblDelayImps->TabIndex = 22;
-			this->lblDelayImps->Text = L"Задержка между имп.";
+			this->lblDelayImps->Text = L"Р—Р°РґРµСЂР¶РєР° РјРµР¶РґСѓ РёРјРї.";
 			// 
 			// btnThresholdApply
 			// 
@@ -2265,7 +2340,7 @@ namespace ModbusRtu
 			this->btnThresholdApply->Name = L"btnThresholdApply";
 			this->btnThresholdApply->Size = System::Drawing::Size(76, 41);
 			this->btnThresholdApply->TabIndex = 20;
-			this->btnThresholdApply->Text = L"Применить";
+			this->btnThresholdApply->Text = L"РџСЂРёРјРµРЅРёС‚СЊ";
 			this->btnThresholdApply->UseVisualStyleBackColor = true;
 			this->btnThresholdApply->Click += gcnew System::EventHandler(this, &MainForm::btnThresholdApply_Click);
 			// 
@@ -2296,7 +2371,7 @@ namespace ModbusRtu
 			this->lblLoThreshold->Name = L"lblLoThreshold";
 			this->lblLoThreshold->Size = System::Drawing::Size(137, 13);
 			this->lblLoThreshold->TabIndex = 18;
-			this->lblLoThreshold->Text = L"Нижняя граница кондукт.";
+			this->lblLoThreshold->Text = L"РќРёР¶РЅСЏСЏ РіСЂР°РЅРёС†Р° РєРѕРЅРґСѓРєС‚.";
 			// 
 			// lblHiThreshold
 			// 
@@ -2305,7 +2380,7 @@ namespace ModbusRtu
 			this->lblHiThreshold->Name = L"lblHiThreshold";
 			this->lblHiThreshold->Size = System::Drawing::Size(139, 13);
 			this->lblHiThreshold->TabIndex = 16;
-			this->lblHiThreshold->Text = L"Верхняя граница кондукт.";
+			this->lblHiThreshold->Text = L"Р’РµСЂС…РЅСЏСЏ РіСЂР°РЅРёС†Р° РєРѕРЅРґСѓРєС‚.";
 			// 
 			// gpbBuaParams
 			// 
@@ -2316,7 +2391,7 @@ namespace ModbusRtu
 			this->gpbBuaParams->Size = System::Drawing::Size(230, 78);
 			this->gpbBuaParams->TabIndex = 18;
 			this->gpbBuaParams->TabStop = false;
-			this->gpbBuaParams->Text = L"Параметры БУА";
+			this->gpbBuaParams->Text = L"РџР°СЂР°РјРµС‚СЂС‹ Р‘РЈРђ";
 			// 
 			// chbN3ImpMode
 			// 
@@ -2325,7 +2400,7 @@ namespace ModbusRtu
 			this->chbN3ImpMode->Name = L"chbN3ImpMode";
 			this->chbN3ImpMode->Size = System::Drawing::Size(184, 17);
 			this->chbN3ImpMode->TabIndex = 0;
-			this->chbN3ImpMode->Text = L"Импульсный режим насоса N3";
+			this->chbN3ImpMode->Text = L"РРјРїСѓР»СЊСЃРЅС‹Р№ СЂРµР¶РёРј РЅР°СЃРѕСЃР° N3";
 			this->chbN3ImpMode->UseVisualStyleBackColor = true;
 			this->chbN3ImpMode->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbN3ImpMode_CheckedChanged);
 			// 
@@ -2333,6 +2408,8 @@ namespace ModbusRtu
 			// 
 			this->panel3->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left));
+			this->panel3->Controls->Add(this->lblTank2Status);
+			this->panel3->Controls->Add(this->lblTank1Status);
 			this->panel3->Controls->Add(this->lblConductometerPu);
 			this->panel3->Controls->Add(this->tbxConductometerPu);
 			this->panel3->Controls->Add(this->btnMixWater);
@@ -2357,6 +2434,26 @@ namespace ModbusRtu
 			this->panel3->Size = System::Drawing::Size(920, 443);
 			this->panel3->TabIndex = 21;
 			// 
+			// lblTank2Status
+			// 
+			this->lblTank2Status->AutoSize = true;
+			this->lblTank2Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblTank2Status->Location = System::Drawing::Point(619, 420);
+			this->lblTank2Status->Name = L"lblTank2Status";
+			this->lblTank2Status->Size = System::Drawing::Size(10, 13);
+			this->lblTank2Status->TabIndex = 21;
+			this->lblTank2Status->Text = L"-";
+			// 
+			// lblTank1Status
+			// 
+			this->lblTank1Status->AutoSize = true;
+			this->lblTank1Status->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblTank1Status->Location = System::Drawing::Point(619, 5);
+			this->lblTank1Status->Name = L"lblTank1Status";
+			this->lblTank1Status->Size = System::Drawing::Size(10, 13);
+			this->lblTank1Status->TabIndex = 20;
+			this->lblTank1Status->Text = L"-";
+			// 
 			// lblConductometerPu
 			// 
 			this->lblConductometerPu->AutoSize = true;
@@ -2364,7 +2461,7 @@ namespace ModbusRtu
 			this->lblConductometerPu->Name = L"lblConductometerPu";
 			this->lblConductometerPu->Size = System::Drawing::Size(183, 13);
 			this->lblConductometerPu->TabIndex = 19;
-			this->lblConductometerPu->Text = L"Концентрация раствора, мкСм/см";
+			this->lblConductometerPu->Text = L"РљРѕРЅС†РµРЅС‚СЂР°С†РёСЏ СЂР°СЃС‚РІРѕСЂР°, РјРєРЎРј/СЃРј";
 			// 
 			// tbxConductometerPu
 			// 
@@ -2390,7 +2487,7 @@ namespace ModbusRtu
 			this->btnMixWater->Name = L"btnMixWater";
 			this->btnMixWater->Size = System::Drawing::Size(97, 41);
 			this->btnMixWater->TabIndex = 17;
-			this->btnMixWater->Text = L"Включить";
+			this->btnMixWater->Text = L"Р’РєР»СЋС‡РёС‚СЊ";
 			this->btnMixWater->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnMixWater->UseVisualStyleBackColor = true;
 			this->btnMixWater->Click += gcnew System::EventHandler(this, &MainForm::btnMixWater_Click);
@@ -2402,7 +2499,7 @@ namespace ModbusRtu
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(91, 39);
 			this->label3->TabIndex = 16;
-			this->label3->Text = L"Автоматическое\r\nприготовление\r\nраствора";
+			this->label3->Text = L"РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРµ\r\nРїСЂРёРіРѕС‚РѕРІР»РµРЅРёРµ\r\nСЂР°СЃС‚РІРѕСЂР°";
 			// 
 			// pageRoots
 			// 
@@ -2441,7 +2538,7 @@ namespace ModbusRtu
 			this->pageRoots->Name = L"pageRoots";
 			this->pageRoots->Size = System::Drawing::Size(1176, 633);
 			this->pageRoots->TabIndex = 5;
-			this->pageRoots->Text = L"БКМ";
+			this->pageRoots->Text = L"Р‘РљРњ";
 			this->pageRoots->UseVisualStyleBackColor = true;
 			// 
 			// btnRootsReset
@@ -2476,7 +2573,7 @@ namespace ModbusRtu
 			this->btnAirFilterFanBlower->Name = L"btnAirFilterFanBlower";
 			this->btnAirFilterFanBlower->Size = System::Drawing::Size(80, 30);
 			this->btnAirFilterFanBlower->TabIndex = 42;
-			this->btnAirFilterFanBlower->Text = L"Вкл/Выкл";
+			this->btnAirFilterFanBlower->Text = L"Р’РєР»/Р’С‹РєР»";
 			this->btnAirFilterFanBlower->UseVisualStyleBackColor = true;
 			this->btnAirFilterFanBlower->Click += gcnew System::EventHandler(this, &MainForm::btnFanBlowEnable_Click);
 			// 
@@ -2487,7 +2584,7 @@ namespace ModbusRtu
 			this->lblFanBlowEnable->Name = L"lblFanBlowEnable";
 			this->lblFanBlowEnable->Size = System::Drawing::Size(77, 13);
 			this->lblFanBlowEnable->TabIndex = 40;
-			this->lblFanBlowEnable->Text = L"Воздуходувка";
+			this->lblFanBlowEnable->Text = L"Р’РѕР·РґСѓС…РѕРґСѓРІРєР°";
 			// 
 			// lblAirFilterTitle
 			// 
@@ -2496,7 +2593,7 @@ namespace ModbusRtu
 			this->lblAirFilterTitle->Name = L"lblAirFilterTitle";
 			this->lblAirFilterTitle->Size = System::Drawing::Size(105, 13);
 			this->lblAirFilterTitle->TabIndex = 39;
-			this->lblAirFilterTitle->Text = L"Воздушный фильтр";
+			this->lblAirFilterTitle->Text = L"Р’РѕР·РґСѓС€РЅС‹Р№ С„РёР»СЊС‚СЂ";
 			// 
 			// tbxAirFilterTemperature
 			// 
@@ -2519,7 +2616,7 @@ namespace ModbusRtu
 			this->lblAirFilterTemperature->Name = L"lblAirFilterTemperature";
 			this->lblAirFilterTemperature->Size = System::Drawing::Size(91, 13);
 			this->lblAirFilterTemperature->TabIndex = 34;
-			this->lblAirFilterTemperature->Text = L"Температура, °C";
+			this->lblAirFilterTemperature->Text = L"РўРµРјРїРµСЂР°С‚СѓСЂР°, В°C";
 			// 
 			// tbxAirFilterHumidity
 			// 
@@ -2542,7 +2639,7 @@ namespace ModbusRtu
 			this->lblAirFilterHumidity->Name = L"lblAirFilterHumidity";
 			this->lblAirFilterHumidity->Size = System::Drawing::Size(93, 13);
 			this->lblAirFilterHumidity->TabIndex = 35;
-			this->lblAirFilterHumidity->Text = L"Влажность, %RH";
+			this->lblAirFilterHumidity->Text = L"Р’Р»Р°Р¶РЅРѕСЃС‚СЊ, %RH";
 			// 
 			// tbxRootsHumidity
 			// 
@@ -2565,7 +2662,7 @@ namespace ModbusRtu
 			this->lblRootsHumidity->Name = L"lblRootsHumidity";
 			this->lblRootsHumidity->Size = System::Drawing::Size(93, 13);
 			this->lblRootsHumidity->TabIndex = 41;
-			this->lblRootsHumidity->Text = L"Влажность, %RH";
+			this->lblRootsHumidity->Text = L"Р’Р»Р°Р¶РЅРѕСЃС‚СЊ, %RH";
 			// 
 			// lblRootsDataPointCount
 			// 
@@ -2584,7 +2681,7 @@ namespace ModbusRtu
 			this->lblRootsTemperature->Name = L"lblRootsTemperature";
 			this->lblRootsTemperature->Size = System::Drawing::Size(91, 13);
 			this->lblRootsTemperature->TabIndex = 40;
-			this->lblRootsTemperature->Text = L"Температура, °C";
+			this->lblRootsTemperature->Text = L"РўРµРјРїРµСЂР°С‚СѓСЂР°, В°C";
 			// 
 			// tbxRootsTemperature
 			// 
@@ -2621,7 +2718,7 @@ namespace ModbusRtu
 			this->lblRootsPosition->Name = L"lblRootsPosition";
 			this->lblRootsPosition->Size = System::Drawing::Size(80, 13);
 			this->lblRootsPosition->TabIndex = 31;
-			this->lblRootsPosition->Text = L"Позиция БКМ:";
+			this->lblRootsPosition->Text = L"РџРѕР·РёС†РёСЏ Р‘РљРњ:";
 			// 
 			// panel1
 			// 
@@ -2653,84 +2750,84 @@ namespace ModbusRtu
 			// chartAirFilter
 			// 
 			this->chartAirFilter->BackColor = System::Drawing::Color::Transparent;
-			chartArea3->AxisX->LabelStyle->Format = L"F0";
-			chartArea3->AxisX->MajorGrid->Interval = 0;
-			chartArea3->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea3->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea3->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea19->AxisX->LabelStyle->Format = L"F0";
+			chartArea19->AxisX->MajorGrid->Interval = 0;
+			chartArea19->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea19->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea19->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea3->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea3->AxisY->IsInterlaced = true;
-			chartArea3->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea3->AxisY->LabelStyle->Format = L"F0";
-			chartArea3->AxisY->MinorGrid->Enabled = true;
-			chartArea3->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea3->AxisY->MinorTickMark->Enabled = true;
-			chartArea3->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea3->AxisY->Title = L"Значение";
-			chartArea3->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea3->CursorX->Interval = 0;
-			chartArea3->CursorX->IsUserEnabled = true;
-			chartArea3->CursorX->IsUserSelectionEnabled = true;
-			chartArea3->CursorY->Interval = 0;
-			chartArea3->CursorY->IsUserEnabled = true;
-			chartArea3->CursorY->IsUserSelectionEnabled = true;
-			chartArea3->Name = L"ChartAirFilter";
-			this->chartAirFilter->ChartAreas->Add(chartArea3);
+			chartArea19->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea19->AxisY->IsInterlaced = true;
+			chartArea19->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea19->AxisY->LabelStyle->Format = L"F0";
+			chartArea19->AxisY->MinorGrid->Enabled = true;
+			chartArea19->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea19->AxisY->MinorTickMark->Enabled = true;
+			chartArea19->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea19->AxisY->Title = L"Р—РЅР°С‡РµРЅРёРµ";
+			chartArea19->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea19->CursorX->Interval = 0;
+			chartArea19->CursorX->IsUserEnabled = true;
+			chartArea19->CursorX->IsUserSelectionEnabled = true;
+			chartArea19->CursorY->Interval = 0;
+			chartArea19->CursorY->IsUserEnabled = true;
+			chartArea19->CursorY->IsUserSelectionEnabled = true;
+			chartArea19->Name = L"ChartAirFilter";
+			this->chartAirFilter->ChartAreas->Add(chartArea19);
 			this->chartAirFilter->Dock = System::Windows::Forms::DockStyle::Top;
-			legend3->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend3->Name = L"Legend1";
-			this->chartAirFilter->Legends->Add(legend3);
+			legend19->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend19->Name = L"Legend1";
+			this->chartAirFilter->Legends->Add(legend19);
 			this->chartAirFilter->Location = System::Drawing::Point(0, 335);
 			this->chartAirFilter->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartAirFilter->Name = L"chartAirFilter";
-			series4->BorderWidth = 3;
-			series4->ChartArea = L"ChartAirFilter";
-			series4->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series4->Color = System::Drawing::Color::Tomato;
-			series4->LabelBorderWidth = 2;
-			series4->Legend = L"Legend1";
-			series4->LegendText = L"Температура ВМ, °C";
-			series4->Name = L"AirFilterSeries1";
-			series4->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series5->BorderWidth = 3;
-			series5->ChartArea = L"ChartAirFilter";
-			series5->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series5->Color = System::Drawing::Color::DodgerBlue;
-			series5->LabelBorderWidth = 2;
-			series5->Legend = L"Legend1";
-			series5->LegendText = L"Влажность ВМ, %RH";
-			series5->Name = L"AirFilterSeries2";
-			series5->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series6->BorderWidth = 3;
-			series6->ChartArea = L"ChartAirFilter";
-			series6->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series6->Color = System::Drawing::Color::Orange;
-			series6->LabelBorderWidth = 2;
-			series6->Legend = L"Legend1";
-			series6->LegendText = L"Температура ВФ, °C";
-			series6->Name = L"AirFilterSeries3";
-			series6->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series7->BorderWidth = 3;
-			series7->ChartArea = L"ChartAirFilter";
-			series7->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series7->Color = System::Drawing::Color::MediumTurquoise;
-			series7->LabelBorderWidth = 2;
-			series7->Legend = L"Legend1";
-			series7->LegendText = L"Влажность ВФ, %RH";
-			series7->Name = L"AirFilterSeries4";
-			series7->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartAirFilter->Series->Add(series4);
-			this->chartAirFilter->Series->Add(series5);
-			this->chartAirFilter->Series->Add(series6);
-			this->chartAirFilter->Series->Add(series7);
+			series80->BorderWidth = 3;
+			series80->ChartArea = L"ChartAirFilter";
+			series80->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series80->Color = System::Drawing::Color::Tomato;
+			series80->LabelBorderWidth = 2;
+			series80->Legend = L"Legend1";
+			series80->LegendText = L"РўРµРјРїРµСЂР°С‚СѓСЂР° Р’Рњ, В°C";
+			series80->Name = L"AirFilterSeries1";
+			series80->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series81->BorderWidth = 3;
+			series81->ChartArea = L"ChartAirFilter";
+			series81->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series81->Color = System::Drawing::Color::DodgerBlue;
+			series81->LabelBorderWidth = 2;
+			series81->Legend = L"Legend1";
+			series81->LegendText = L"Р’Р»Р°Р¶РЅРѕСЃС‚СЊ Р’Рњ, %RH";
+			series81->Name = L"AirFilterSeries2";
+			series81->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series82->BorderWidth = 3;
+			series82->ChartArea = L"ChartAirFilter";
+			series82->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series82->Color = System::Drawing::Color::Orange;
+			series82->LabelBorderWidth = 2;
+			series82->Legend = L"Legend1";
+			series82->LegendText = L"РўРµРјРїРµСЂР°С‚СѓСЂР° Р’Р¤, В°C";
+			series82->Name = L"AirFilterSeries3";
+			series82->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series83->BorderWidth = 3;
+			series83->ChartArea = L"ChartAirFilter";
+			series83->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series83->Color = System::Drawing::Color::MediumTurquoise;
+			series83->LabelBorderWidth = 2;
+			series83->Legend = L"Legend1";
+			series83->LegendText = L"Р’Р»Р°Р¶РЅРѕСЃС‚СЊ Р’Р¤, %RH";
+			series83->Name = L"AirFilterSeries4";
+			series83->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartAirFilter->Series->Add(series80);
+			this->chartAirFilter->Series->Add(series81);
+			this->chartAirFilter->Series->Add(series82);
+			this->chartAirFilter->Series->Add(series83);
 			this->chartAirFilter->Size = System::Drawing::Size(265, 256);
 			this->chartAirFilter->TabIndex = 31;
 			this->chartAirFilter->Text = L"chart1";
-			title3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title3->Name = L"Title1";
-			title3->Visible = false;
-			this->chartAirFilter->Titles->Add(title3);
+			title19->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title19->Name = L"Title1";
+			title19->Visible = false;
+			this->chartAirFilter->Titles->Add(title19);
 			this->chartAirFilter->Customize += gcnew System::EventHandler(this, &MainForm::chartAirFilter_Customize);
 			// 
 			// pnlAirFilterChartButtons
@@ -2948,166 +3045,166 @@ namespace ModbusRtu
 			// chartRootsPress
 			// 
 			this->chartRootsPress->BackColor = System::Drawing::Color::Transparent;
-			chartArea4->AxisX->IntervalType = System::Windows::Forms::DataVisualization::Charting::DateTimeIntervalType::Seconds;
-			chartArea4->AxisX->LabelStyle->Format = L"F0";
-			chartArea4->AxisX->MajorGrid->Interval = 0;
-			chartArea4->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea4->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea4->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea20->AxisX->IntervalType = System::Windows::Forms::DataVisualization::Charting::DateTimeIntervalType::Seconds;
+			chartArea20->AxisX->LabelStyle->Format = L"F0";
+			chartArea20->AxisX->MajorGrid->Interval = 0;
+			chartArea20->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea20->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea20->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea4->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea4->AxisY->IsInterlaced = true;
-			chartArea4->AxisY->IsStartedFromZero = false;
-			chartArea4->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea4->AxisY->LabelStyle->Format = L"F0";
-			chartArea4->AxisY->MinorGrid->Enabled = true;
-			chartArea4->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea4->AxisY->MinorTickMark->Enabled = true;
-			chartArea4->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea4->AxisY->Title = L"Давление, кПа";
-			chartArea4->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea4->AxisY2->IsStartedFromZero = false;
-			chartArea4->CursorX->Interval = 0;
-			chartArea4->CursorX->IsUserEnabled = true;
-			chartArea4->CursorX->IsUserSelectionEnabled = true;
-			chartArea4->CursorY->Interval = 0;
-			chartArea4->CursorY->IsUserEnabled = true;
-			chartArea4->CursorY->IsUserSelectionEnabled = true;
-			chartArea4->Name = L"ChartRoots";
-			this->chartRootsPress->ChartAreas->Add(chartArea4);
+			chartArea20->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea20->AxisY->IsInterlaced = true;
+			chartArea20->AxisY->IsStartedFromZero = false;
+			chartArea20->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea20->AxisY->LabelStyle->Format = L"F0";
+			chartArea20->AxisY->MinorGrid->Enabled = true;
+			chartArea20->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea20->AxisY->MinorTickMark->Enabled = true;
+			chartArea20->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea20->AxisY->Title = L"Р”Р°РІР»РµРЅРёРµ, РєРџР°";
+			chartArea20->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea20->AxisY2->IsStartedFromZero = false;
+			chartArea20->CursorX->Interval = 0;
+			chartArea20->CursorX->IsUserEnabled = true;
+			chartArea20->CursorX->IsUserSelectionEnabled = true;
+			chartArea20->CursorY->Interval = 0;
+			chartArea20->CursorY->IsUserEnabled = true;
+			chartArea20->CursorY->IsUserSelectionEnabled = true;
+			chartArea20->Name = L"ChartRoots";
+			this->chartRootsPress->ChartAreas->Add(chartArea20);
 			this->chartRootsPress->Dock = System::Windows::Forms::DockStyle::Top;
-			legend4->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend4->Name = L"Legend1";
-			this->chartRootsPress->Legends->Add(legend4);
+			legend20->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend20->Name = L"Legend1";
+			this->chartRootsPress->Legends->Add(legend20);
 			this->chartRootsPress->Location = System::Drawing::Point(0, 38);
 			this->chartRootsPress->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartRootsPress->Name = L"chartRootsPress";
-			series8->BorderWidth = 3;
-			series8->ChartArea = L"ChartRoots";
-			series8->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series8->Color = System::Drawing::Color::RoyalBlue;
-			series8->LabelBorderWidth = 2;
-			series8->Legend = L"Legend1";
-			series8->LegendText = L"КМ1";
-			series8->Name = L"Press1";
-			series8->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series9->BorderWidth = 3;
-			series9->ChartArea = L"ChartRoots";
-			series9->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series9->Color = System::Drawing::Color::LimeGreen;
-			series9->LabelBorderWidth = 2;
-			series9->Legend = L"Legend1";
-			series9->LegendText = L"КМ2";
-			series9->Name = L"Press2";
-			series9->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series10->BorderWidth = 3;
-			series10->ChartArea = L"ChartRoots";
-			series10->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series10->Color = System::Drawing::Color::Tomato;
-			series10->LabelBorderWidth = 2;
-			series10->Legend = L"Legend1";
-			series10->LegendText = L"КМ3";
-			series10->Name = L"Press3";
-			series10->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series11->BorderWidth = 3;
-			series11->ChartArea = L"ChartRoots";
-			series11->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series11->Color = System::Drawing::Color::Goldenrod;
-			series11->LabelBorderWidth = 2;
-			series11->Legend = L"Legend1";
-			series11->LegendText = L"КМ4";
-			series11->Name = L"Press4";
-			series11->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series12->BorderWidth = 3;
-			series12->ChartArea = L"ChartRoots";
-			series12->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series12->Color = System::Drawing::Color::MediumTurquoise;
-			series12->LabelBorderWidth = 2;
-			series12->Legend = L"Legend1";
-			series12->LegendText = L"КМ5";
-			series12->Name = L"Press5";
-			series12->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series13->BorderWidth = 3;
-			series13->ChartArea = L"ChartRoots";
-			series13->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series13->Color = System::Drawing::Color::DarkOrchid;
-			series13->LabelBorderWidth = 2;
-			series13->Legend = L"Legend1";
-			series13->LegendText = L"КМ6";
-			series13->Name = L"Press6";
-			series13->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series14->BorderWidth = 2;
-			series14->ChartArea = L"ChartRoots";
-			series14->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series14->Color = System::Drawing::Color::CornflowerBlue;
-			series14->LabelBorderWidth = 2;
-			series14->Legend = L"Legend1";
-			series14->LegendText = L"Расход КМ1, мс";
-			series14->Name = L"FlowRateMs1";
-			series14->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series15->BorderWidth = 2;
-			series15->ChartArea = L"ChartRoots";
-			series15->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series15->Color = System::Drawing::Color::LightGreen;
-			series15->LabelBorderWidth = 2;
-			series15->Legend = L"Legend1";
-			series15->LegendText = L"Расход КМ2, мс";
-			series15->Name = L"FlowRateMs2";
-			series15->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series16->BorderWidth = 2;
-			series16->ChartArea = L"ChartRoots";
-			series16->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series16->Color = System::Drawing::Color::Salmon;
-			series16->LabelBorderWidth = 2;
-			series16->Legend = L"Legend1";
-			series16->LegendText = L"Расход КМ3, мс";
-			series16->Name = L"FlowRateMs3";
-			series16->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series17->BorderWidth = 2;
-			series17->ChartArea = L"ChartRoots";
-			series17->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series17->Color = System::Drawing::Color::Wheat;
-			series17->LabelBorderWidth = 2;
-			series17->Legend = L"Legend1";
-			series17->LegendText = L"Расход КМ4, мс";
-			series17->Name = L"FlowRateMs4";
-			series17->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series18->BorderWidth = 2;
-			series18->ChartArea = L"ChartRoots";
-			series18->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series18->Color = System::Drawing::Color::PaleTurquoise;
-			series18->LabelBorderWidth = 2;
-			series18->Legend = L"Legend1";
-			series18->LegendText = L"Расход КМ5, мс";
-			series18->Name = L"FlowRateMs5";
-			series18->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series19->BorderWidth = 2;
-			series19->ChartArea = L"ChartRoots";
-			series19->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series19->Color = System::Drawing::Color::Plum;
-			series19->LabelBorderWidth = 2;
-			series19->Legend = L"Legend1";
-			series19->LegendText = L"Расход КМ6, мс";
-			series19->Name = L"FlowRateMs6";
-			series19->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartRootsPress->Series->Add(series8);
-			this->chartRootsPress->Series->Add(series9);
-			this->chartRootsPress->Series->Add(series10);
-			this->chartRootsPress->Series->Add(series11);
-			this->chartRootsPress->Series->Add(series12);
-			this->chartRootsPress->Series->Add(series13);
-			this->chartRootsPress->Series->Add(series14);
-			this->chartRootsPress->Series->Add(series15);
-			this->chartRootsPress->Series->Add(series16);
-			this->chartRootsPress->Series->Add(series17);
-			this->chartRootsPress->Series->Add(series18);
-			this->chartRootsPress->Series->Add(series19);
+			series84->BorderWidth = 3;
+			series84->ChartArea = L"ChartRoots";
+			series84->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series84->Color = System::Drawing::Color::RoyalBlue;
+			series84->LabelBorderWidth = 2;
+			series84->Legend = L"Legend1";
+			series84->LegendText = L"РљРњ1";
+			series84->Name = L"Press1";
+			series84->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series85->BorderWidth = 3;
+			series85->ChartArea = L"ChartRoots";
+			series85->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series85->Color = System::Drawing::Color::LimeGreen;
+			series85->LabelBorderWidth = 2;
+			series85->Legend = L"Legend1";
+			series85->LegendText = L"РљРњ2";
+			series85->Name = L"Press2";
+			series85->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series86->BorderWidth = 3;
+			series86->ChartArea = L"ChartRoots";
+			series86->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series86->Color = System::Drawing::Color::Tomato;
+			series86->LabelBorderWidth = 2;
+			series86->Legend = L"Legend1";
+			series86->LegendText = L"РљРњ3";
+			series86->Name = L"Press3";
+			series86->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series87->BorderWidth = 3;
+			series87->ChartArea = L"ChartRoots";
+			series87->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series87->Color = System::Drawing::Color::Goldenrod;
+			series87->LabelBorderWidth = 2;
+			series87->Legend = L"Legend1";
+			series87->LegendText = L"РљРњ4";
+			series87->Name = L"Press4";
+			series87->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series88->BorderWidth = 3;
+			series88->ChartArea = L"ChartRoots";
+			series88->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series88->Color = System::Drawing::Color::MediumTurquoise;
+			series88->LabelBorderWidth = 2;
+			series88->Legend = L"Legend1";
+			series88->LegendText = L"РљРњ5";
+			series88->Name = L"Press5";
+			series88->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series89->BorderWidth = 3;
+			series89->ChartArea = L"ChartRoots";
+			series89->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series89->Color = System::Drawing::Color::DarkOrchid;
+			series89->LabelBorderWidth = 2;
+			series89->Legend = L"Legend1";
+			series89->LegendText = L"РљРњ6";
+			series89->Name = L"Press6";
+			series89->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series90->BorderWidth = 2;
+			series90->ChartArea = L"ChartRoots";
+			series90->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series90->Color = System::Drawing::Color::CornflowerBlue;
+			series90->LabelBorderWidth = 2;
+			series90->Legend = L"Legend1";
+			series90->LegendText = L"Р Р°СЃС…РѕРґ РљРњ1, РјСЃ";
+			series90->Name = L"FlowRateMs1";
+			series90->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series91->BorderWidth = 2;
+			series91->ChartArea = L"ChartRoots";
+			series91->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series91->Color = System::Drawing::Color::LightGreen;
+			series91->LabelBorderWidth = 2;
+			series91->Legend = L"Legend1";
+			series91->LegendText = L"Р Р°СЃС…РѕРґ РљРњ2, РјСЃ";
+			series91->Name = L"FlowRateMs2";
+			series91->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series92->BorderWidth = 2;
+			series92->ChartArea = L"ChartRoots";
+			series92->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series92->Color = System::Drawing::Color::Salmon;
+			series92->LabelBorderWidth = 2;
+			series92->Legend = L"Legend1";
+			series92->LegendText = L"Р Р°СЃС…РѕРґ РљРњ3, РјСЃ";
+			series92->Name = L"FlowRateMs3";
+			series92->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series93->BorderWidth = 2;
+			series93->ChartArea = L"ChartRoots";
+			series93->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series93->Color = System::Drawing::Color::Wheat;
+			series93->LabelBorderWidth = 2;
+			series93->Legend = L"Legend1";
+			series93->LegendText = L"Р Р°СЃС…РѕРґ РљРњ4, РјСЃ";
+			series93->Name = L"FlowRateMs4";
+			series93->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series94->BorderWidth = 2;
+			series94->ChartArea = L"ChartRoots";
+			series94->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series94->Color = System::Drawing::Color::PaleTurquoise;
+			series94->LabelBorderWidth = 2;
+			series94->Legend = L"Legend1";
+			series94->LegendText = L"Р Р°СЃС…РѕРґ РљРњ5, РјСЃ";
+			series94->Name = L"FlowRateMs5";
+			series94->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series95->BorderWidth = 2;
+			series95->ChartArea = L"ChartRoots";
+			series95->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series95->Color = System::Drawing::Color::Plum;
+			series95->LabelBorderWidth = 2;
+			series95->Legend = L"Legend1";
+			series95->LegendText = L"Р Р°СЃС…РѕРґ РљРњ6, РјСЃ";
+			series95->Name = L"FlowRateMs6";
+			series95->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartRootsPress->Series->Add(series84);
+			this->chartRootsPress->Series->Add(series85);
+			this->chartRootsPress->Series->Add(series86);
+			this->chartRootsPress->Series->Add(series87);
+			this->chartRootsPress->Series->Add(series88);
+			this->chartRootsPress->Series->Add(series89);
+			this->chartRootsPress->Series->Add(series90);
+			this->chartRootsPress->Series->Add(series91);
+			this->chartRootsPress->Series->Add(series92);
+			this->chartRootsPress->Series->Add(series93);
+			this->chartRootsPress->Series->Add(series94);
+			this->chartRootsPress->Series->Add(series95);
 			this->chartRootsPress->Size = System::Drawing::Size(265, 256);
 			this->chartRootsPress->TabIndex = 27;
-			title4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title4->Name = L"Title1";
-			title4->Text = L"Датчики давления";
-			this->chartRootsPress->Titles->Add(title4);
+			title20->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title20->Name = L"Title1";
+			title20->Text = L"Р”Р°С‚С‡РёРєРё РґР°РІР»РµРЅРёСЏ";
+			this->chartRootsPress->Titles->Add(title20);
 			this->chartRootsPress->Customize += gcnew System::EventHandler(this, &MainForm::chartRootsPress_Customize);
 			// 
 			// pnlRootsPressChart
@@ -3351,7 +3448,7 @@ namespace ModbusRtu
 			this->lblRootsTitle->Name = L"lblRootsTitle";
 			this->lblRootsTitle->Size = System::Drawing::Size(130, 13);
 			this->lblRootsTitle->TabIndex = 29;
-			this->lblRootsTitle->Text = L"Блок корневых модулей";
+			this->lblRootsTitle->Text = L"Р‘Р»РѕРє РєРѕСЂРЅРµРІС‹С… РјРѕРґСѓР»РµР№";
 			// 
 			// tbxRootPS6
 			// 
@@ -3574,7 +3671,7 @@ namespace ModbusRtu
 			this->pageConveyer->Name = L"pageConveyer";
 			this->pageConveyer->Size = System::Drawing::Size(1176, 633);
 			this->pageConveyer->TabIndex = 6;
-			this->pageConveyer->Text = L"Конвейер";
+			this->pageConveyer->Text = L"РљРѕРЅРІРµР№РµСЂ";
 			this->pageConveyer->UseVisualStyleBackColor = true;
 			// 
 			// pnlConveyer
@@ -3614,7 +3711,7 @@ namespace ModbusRtu
 			this->chbRoot6Enable->Name = L"chbRoot6Enable";
 			this->chbRoot6Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot6Enable->TabIndex = 53;
-			this->chbRoot6Enable->Text = L"КМ6";
+			this->chbRoot6Enable->Text = L"РљРњ6";
 			this->chbRoot6Enable->UseVisualStyleBackColor = true;
 			this->chbRoot6Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot6Enable_CheckedChanged);
 			// 
@@ -3625,7 +3722,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot6Status->Name = L"lblConveyerRoot6Status";
 			this->lblConveyerRoot6Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot6Status->TabIndex = 52;
-			this->lblConveyerRoot6Status->Text = L"Остановлен";
+			this->lblConveyerRoot6Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// chbRoot5Enable
 			// 
@@ -3634,7 +3731,7 @@ namespace ModbusRtu
 			this->chbRoot5Enable->Name = L"chbRoot5Enable";
 			this->chbRoot5Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot5Enable->TabIndex = 51;
-			this->chbRoot5Enable->Text = L"КМ5";
+			this->chbRoot5Enable->Text = L"РљРњ5";
 			this->chbRoot5Enable->UseVisualStyleBackColor = true;
 			this->chbRoot5Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot5Enable_CheckedChanged);
 			// 
@@ -3645,7 +3742,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot5Status->Name = L"lblConveyerRoot5Status";
 			this->lblConveyerRoot5Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot5Status->TabIndex = 50;
-			this->lblConveyerRoot5Status->Text = L"Остановлен";
+			this->lblConveyerRoot5Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// chbRoot4Enable
 			// 
@@ -3654,7 +3751,7 @@ namespace ModbusRtu
 			this->chbRoot4Enable->Name = L"chbRoot4Enable";
 			this->chbRoot4Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot4Enable->TabIndex = 49;
-			this->chbRoot4Enable->Text = L"КМ4";
+			this->chbRoot4Enable->Text = L"РљРњ4";
 			this->chbRoot4Enable->UseVisualStyleBackColor = true;
 			this->chbRoot4Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot4Enable_CheckedChanged);
 			// 
@@ -3665,7 +3762,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot4Status->Name = L"lblConveyerRoot4Status";
 			this->lblConveyerRoot4Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot4Status->TabIndex = 48;
-			this->lblConveyerRoot4Status->Text = L"Остановлен";
+			this->lblConveyerRoot4Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// chbRoot3Enable
 			// 
@@ -3674,7 +3771,7 @@ namespace ModbusRtu
 			this->chbRoot3Enable->Name = L"chbRoot3Enable";
 			this->chbRoot3Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot3Enable->TabIndex = 47;
-			this->chbRoot3Enable->Text = L"КМ3";
+			this->chbRoot3Enable->Text = L"РљРњ3";
 			this->chbRoot3Enable->UseVisualStyleBackColor = true;
 			this->chbRoot3Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot3Enable_CheckedChanged);
 			// 
@@ -3685,7 +3782,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot3Status->Name = L"lblConveyerRoot3Status";
 			this->lblConveyerRoot3Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot3Status->TabIndex = 46;
-			this->lblConveyerRoot3Status->Text = L"Остановлен";
+			this->lblConveyerRoot3Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// chbRoot2Enable
 			// 
@@ -3694,7 +3791,7 @@ namespace ModbusRtu
 			this->chbRoot2Enable->Name = L"chbRoot2Enable";
 			this->chbRoot2Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot2Enable->TabIndex = 45;
-			this->chbRoot2Enable->Text = L"КМ2";
+			this->chbRoot2Enable->Text = L"РљРњ2";
 			this->chbRoot2Enable->UseVisualStyleBackColor = true;
 			this->chbRoot2Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot2Enable_CheckedChanged);
 			// 
@@ -3705,7 +3802,7 @@ namespace ModbusRtu
 			this->chbRoot1Enable->Name = L"chbRoot1Enable";
 			this->chbRoot1Enable->Size = System::Drawing::Size(48, 17);
 			this->chbRoot1Enable->TabIndex = 44;
-			this->chbRoot1Enable->Text = L"КМ1";
+			this->chbRoot1Enable->Text = L"РљРњ1";
 			this->chbRoot1Enable->UseVisualStyleBackColor = true;
 			this->chbRoot1Enable->CheckedChanged += gcnew System::EventHandler(this, &MainForm::chbRoot1Enable_CheckedChanged);
 			// 
@@ -3716,7 +3813,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot2Status->Name = L"lblConveyerRoot2Status";
 			this->lblConveyerRoot2Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot2Status->TabIndex = 43;
-			this->lblConveyerRoot2Status->Text = L"Остановлен";
+			this->lblConveyerRoot2Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// lblConveyerPhotoperiodSpec
 			// 
@@ -3725,7 +3822,7 @@ namespace ModbusRtu
 			this->lblConveyerPhotoperiodSpec->Name = L"lblConveyerPhotoperiodSpec";
 			this->lblConveyerPhotoperiodSpec->Size = System::Drawing::Size(165, 13);
 			this->lblConveyerPhotoperiodSpec->TabIndex = 41;
-			this->lblConveyerPhotoperiodSpec->Text = L"(720 мин - 12 ч; 1440 мин - 24 ч)";
+			this->lblConveyerPhotoperiodSpec->Text = L"(720 РјРёРЅ - 12 С‡; 1440 РјРёРЅ - 24 С‡)";
 			// 
 			// lblConveyerPhotoperiod
 			// 
@@ -3734,7 +3831,7 @@ namespace ModbusRtu
 			this->lblConveyerPhotoperiod->Name = L"lblConveyerPhotoperiod";
 			this->lblConveyerPhotoperiod->Size = System::Drawing::Size(97, 13);
 			this->lblConveyerPhotoperiod->TabIndex = 40;
-			this->lblConveyerPhotoperiod->Text = L"Фотопериод, мин";
+			this->lblConveyerPhotoperiod->Text = L"Р¤РѕС‚РѕРїРµСЂРёРѕРґ, РјРёРЅ";
 			// 
 			// cmbConveyerPhotoperiod
 			// 
@@ -3755,7 +3852,7 @@ namespace ModbusRtu
 			this->lblConveyerLightStatus->Name = L"lblConveyerLightStatus";
 			this->lblConveyerLightStatus->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerLightStatus->TabIndex = 38;
-			this->lblConveyerLightStatus->Text = L"Остановлен";
+			this->lblConveyerLightStatus->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// lblConveyerLight
 			// 
@@ -3764,7 +3861,7 @@ namespace ModbusRtu
 			this->lblConveyerLight->Name = L"lblConveyerLight";
 			this->lblConveyerLight->Size = System::Drawing::Size(29, 13);
 			this->lblConveyerLight->TabIndex = 37;
-			this->lblConveyerLight->Text = L"ОСВ";
+			this->lblConveyerLight->Text = L"РћРЎР’";
 			// 
 			// lblConveyerRoot1Status
 			// 
@@ -3773,7 +3870,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot1Status->Name = L"lblConveyerRoot1Status";
 			this->lblConveyerRoot1Status->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerRoot1Status->TabIndex = 36;
-			this->lblConveyerRoot1Status->Text = L"Остановлен";
+			this->lblConveyerRoot1Status->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// lblConveyerBuaStatus
 			// 
@@ -3782,7 +3879,7 @@ namespace ModbusRtu
 			this->lblConveyerBuaStatus->Name = L"lblConveyerBuaStatus";
 			this->lblConveyerBuaStatus->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerBuaStatus->TabIndex = 35;
-			this->lblConveyerBuaStatus->Text = L"Остановлен";
+			this->lblConveyerBuaStatus->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// lblConveyerBua
 			// 
@@ -3791,7 +3888,7 @@ namespace ModbusRtu
 			this->lblConveyerBua->Name = L"lblConveyerBua";
 			this->lblConveyerBua->Size = System::Drawing::Size(29, 13);
 			this->lblConveyerBua->TabIndex = 33;
-			this->lblConveyerBua->Text = L"БУА";
+			this->lblConveyerBua->Text = L"Р‘РЈРђ";
 			// 
 			// lblConveyerStatus
 			// 
@@ -3800,7 +3897,7 @@ namespace ModbusRtu
 			this->lblConveyerStatus->Name = L"lblConveyerStatus";
 			this->lblConveyerStatus->Size = System::Drawing::Size(68, 13);
 			this->lblConveyerStatus->TabIndex = 32;
-			this->lblConveyerStatus->Text = L"Остановлен";
+			this->lblConveyerStatus->Text = L"РћСЃС‚Р°РЅРѕРІР»РµРЅ";
 			// 
 			// btnStartConveyer
 			// 
@@ -3811,7 +3908,7 @@ namespace ModbusRtu
 			this->btnStartConveyer->Name = L"btnStartConveyer";
 			this->btnStartConveyer->Size = System::Drawing::Size(97, 41);
 			this->btnStartConveyer->TabIndex = 31;
-			this->btnStartConveyer->Text = L"Включить";
+			this->btnStartConveyer->Text = L"Р’РєР»СЋС‡РёС‚СЊ";
 			this->btnStartConveyer->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			this->btnStartConveyer->UseVisualStyleBackColor = true;
 			this->btnStartConveyer->Click += gcnew System::EventHandler(this, &MainForm::btnStartConveyer_Click);
@@ -3823,7 +3920,7 @@ namespace ModbusRtu
 			this->lblConveyerTitle->Name = L"lblConveyerTitle";
 			this->lblConveyerTitle->Size = System::Drawing::Size(272, 13);
 			this->lblConveyerTitle->TabIndex = 30;
-			this->lblConveyerTitle->Text = L"Конвейер - автоматическое выращивание растений";
+			this->lblConveyerTitle->Text = L"РљРѕРЅРІРµР№РµСЂ - Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРµ РІС‹СЂР°С‰РёРІР°РЅРёРµ СЂР°СЃС‚РµРЅРёР№";
 			// 
 			// pageLog
 			// 
@@ -3834,7 +3931,7 @@ namespace ModbusRtu
 			this->pageLog->Padding = System::Windows::Forms::Padding(3);
 			this->pageLog->Size = System::Drawing::Size(1176, 633);
 			this->pageLog->TabIndex = 2;
-			this->pageLog->Text = L"Журнал";
+			this->pageLog->Text = L"Р–СѓСЂРЅР°Р»";
 			this->pageLog->UseVisualStyleBackColor = true;
 			// 
 			// pageParams
@@ -3848,7 +3945,7 @@ namespace ModbusRtu
 			this->pageParams->Padding = System::Windows::Forms::Padding(3);
 			this->pageParams->Size = System::Drawing::Size(1176, 633);
 			this->pageParams->TabIndex = 3;
-			this->pageParams->Text = L"Параметры";
+			this->pageParams->Text = L"РџР°СЂР°РјРµС‚СЂС‹";
 			this->pageParams->UseVisualStyleBackColor = true;
 			// 
 			// pnlRootsDebugOut
@@ -3882,7 +3979,7 @@ namespace ModbusRtu
 			this->gpbSubsystems->Size = System::Drawing::Size(1170, 129);
 			this->gpbSubsystems->TabIndex = 4;
 			this->gpbSubsystems->TabStop = false;
-			this->gpbSubsystems->Text = L"Подсистемы";
+			this->gpbSubsystems->Text = L"РџРѕРґСЃРёСЃС‚РµРјС‹";
 			// 
 			// clbSubsystems
 			// 
@@ -3890,8 +3987,8 @@ namespace ModbusRtu
 			this->clbSubsystems->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->clbSubsystems->FormattingEnabled = true;
 			this->clbSubsystems->Items->AddRange(gcnew cli::array< System::Object^  >(6) {
-				L"БУА - Блок Увлажнения и Аэрации", L"БКМ - Блок Корневых Модулей",
-					L"ПОСВ - Платы Освещения и Вентиляции", L"ВФ - Воздушный фильтр", L"МК ВМ - Вегетационный модуль", L"Отладочные регистры"
+				L"Р‘РЈРђ - Р‘Р»РѕРє РЈРІР»Р°Р¶РЅРµРЅРёСЏ Рё РђСЌСЂР°С†РёРё", L"Р‘РљРњ - Р‘Р»РѕРє РљРѕСЂРЅРµРІС‹С… РњРѕРґСѓР»РµР№",
+					L"РџРћРЎР’ - РџР»Р°С‚С‹ РћСЃРІРµС‰РµРЅРёСЏ Рё Р’РµРЅС‚РёР»СЏС†РёРё", L"Р’Р¤ - Р’РѕР·РґСѓС€РЅС‹Р№ С„РёР»СЊС‚СЂ", L"Р’Рњ - Р’РµРіРµС‚Р°С†РёРѕРЅРЅС‹Р№ РјРѕРґСѓР»СЊ", L"РћС‚Р»Р°РґРѕС‡РЅС‹Рµ СЂРµРіРёСЃС‚СЂС‹"
 			});
 			this->clbSubsystems->Location = System::Drawing::Point(3, 16);
 			this->clbSubsystems->Name = L"clbSubsystems";
@@ -3914,7 +4011,7 @@ namespace ModbusRtu
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->MinimumSize = System::Drawing::Size(1200, 770);
 			this->Name = L"MainForm";
-			this->Text = L"Витацикл-Т";
+			this->Text = L"Р’РёС‚Р°С†РёРєР»-Рў";
 			this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &MainForm::MainForm_FormClosing);
 			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &MainForm::MainForm_FormClosed);
 			this->Resize += gcnew System::EventHandler(this, &MainForm::MainForm_Resize);
@@ -3934,9 +4031,12 @@ namespace ModbusRtu
 			this->pageMain->ResumeLayout(false);
 			this->pnlMain->ResumeLayout(false);
 			this->pnlMain->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxSettingsBoard))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxConveyerBoard))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxRootsBoard))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLightBoard))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBuaBoard))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxVtcBanner))->EndInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxLightPin))->EndInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxBuaPin))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxMain))->EndInit();
 			this->pageLight->ResumeLayout(false);
 			this->gpbLightPanels->ResumeLayout(false);
@@ -4051,6 +4151,7 @@ namespace ModbusRtu
 			SetupLogger();
 
 			VtcDataInitialize();
+			VersionInitialize();
 
 			FontInitialize();
 
@@ -4076,7 +4177,7 @@ namespace ModbusRtu
 
 	protected:
 		/// <summary>
-		/// Освободить все используемые ресурсы.
+		/// РћСЃРІРѕР±РѕРґРёС‚СЊ РІСЃРµ РёСЃРїРѕР»СЊР·СѓРµРјС‹Рµ СЂРµСЃСѓСЂСЃС‹.
 		/// </summary>
 		~MainForm()
 		{
@@ -4173,7 +4274,19 @@ namespace ModbusRtu
 		airFilter_ = new AirFilterData();
 		mkVm_ = new MkVmData();
 
-		copyright_ = "Vitacycle © 2026 Nikolai Gurin (negurin) theshitcode@mail.ru";
+		copyright_ = "Vitacycle В© 2026 Nikolai Gurin (negurin) theshitcode@mail.ru";
+	}
+
+	private: void VersionInitialize()
+	{
+		DateTime date = DateTime::Parse(gcnew String(__DATE__), CultureInfo::InvariantCulture);
+		TimeSpan time = TimeSpan::Parse(gcnew String(__TIME__), CultureInfo::InvariantCulture);
+
+		String^ stamp = String::Format("{0:yyyyMMdd}-{1:hhmmss}", date, time);
+
+		String^ design = " [ # 2026 ]";
+
+		lblVersion->Text = "Р’РµСЂСЃРёСЏ: " + stamp + design;
 	}
 
 	private: void GetAvailablePorts()
@@ -4218,7 +4331,7 @@ namespace ModbusRtu
 	{
 		for (int i = 0; i < light_->LightMaxAddress; i++)
 		{
-			this->chlbLightPlates->Items->Add("Панель " + (i + 1));
+			this->chlbLightPlates->Items->Add("РџР°РЅРµР»СЊ " + (i + 1));
 			this->chlbLightPlates->SetItemChecked(i, true);
 		}
 
@@ -4227,6 +4340,7 @@ namespace ModbusRtu
 		this->cmbByteSize->SelectedIndex = 1;
 		this->cmbBaudrate->SelectedIndex = 0;
 
+		this->btnSaveLog->Visible = false;
 		this->btnClearLog->Visible = false;
 		this->chbLogAutoscroll->Visible = false;
 
@@ -4315,54 +4429,59 @@ namespace ModbusRtu
 
 	private: void SetTooltipGeneral()
 	{
-		this->toolTipMain->SetToolTip(this->pbxVtcBanner, "Программа управления космической оранжереей Витацикл-Т");
+		this->toolTipMain->SetToolTip(this->pbxVtcBanner, "РџСЂРѕРіСЂР°РјРјР° СѓРїСЂР°РІР»РµРЅРёСЏ РєРѕСЃРјРёС‡РµСЃРєРѕР№ РѕСЂР°РЅР¶РµСЂРµРµР№ Р’РёС‚Р°С†РёРєР»-Рў");
+		this->toolTipMain->SetToolTip(this->pbxBuaBoard, "Р‘Р»РѕРє РЈРІР»Р°Р¶РЅРµРЅРёСЏ Рё РђСЌСЂР°С†РёРё");
+		this->toolTipMain->SetToolTip(this->pbxRootsBoard, "Р‘Р»РѕРє РљРѕСЂРЅРµРІС‹С… РњРѕРґСѓР»РµР№");
+		this->toolTipMain->SetToolTip(this->pbxLightBoard, "Р‘Р»РѕРє РћСЃРІРµС‰РµРЅРёСЏ Рё РІРµРЅС‚РёР»СЏС†РёРё");
+		this->toolTipMain->SetToolTip(this->pbxConveyerBoard, "РЈРїСЂР°РІР»РµРЅРёРµ РљРѕРЅРІРµР№РµСЂРѕРј");
+		this->toolTipMain->SetToolTip(this->pbxSettingsBoard, "РќР°СЃС‚СЂРѕР№РєРё РїР°СЂР°РјРµС‚СЂРѕРІ СЃРёСЃС‚РµРјС‹");
 		this->toolTipMain->SetToolTip(this->lblCopyright, copyright_);
 	}
 
 	private: void SetTooltipCharts()
 	{
-		this->toolTipMain->SetToolTip(this->nudChartHistory, "История показаний графика, кол-во точек");
+		this->toolTipMain->SetToolTip(this->nudChartHistory, "РСЃС‚РѕСЂРёСЏ РїРѕРєР°Р·Р°РЅРёР№ РіСЂР°С„РёРєР°, РєРѕР»-РІРѕ С‚РѕС‡РµРє");
 		// Chart Bua Conduct
-		this->toolTipMain->SetToolTip(this->btnZoomReset, "Автоматически масштабировать");
-		this->toolTipMain->SetToolTip(this->btnChartZoomIn, "Увеличить масштаб");
-		this->toolTipMain->SetToolTip(this->btnChartZoomOut, "Уменьшить масштаб");
-		this->toolTipMain->SetToolTip(this->btnAutoScroll, "Автопрокрутка");
-		this->toolTipMain->SetToolTip(this->btnChartScrollUp, "Прокрутить вверх");
-		this->toolTipMain->SetToolTip(this->btnChartScrollDown, "Прокрутить вниз");
-		this->toolTipMain->SetToolTip(this->btnChartScrollLeft, "Прокрутить влево");
-		this->toolTipMain->SetToolTip(this->btnChartScrollRight, "Прокрутить вправо");
-		this->toolTipMain->SetToolTip(this->btnChartSave, "Сохранить график в файл");
-		this->toolTipMain->SetToolTip(this->btnClearChart, "Очистить график");
+		this->toolTipMain->SetToolTip(this->btnZoomReset, "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РјР°СЃС€С‚Р°Р±РёСЂРѕРІР°С‚СЊ");
+		this->toolTipMain->SetToolTip(this->btnChartZoomIn, "РЈРІРµР»РёС‡РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnChartZoomOut, "РЈРјРµРЅСЊС€РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnAutoScroll, "РђРІС‚РѕРїСЂРѕРєСЂСѓС‚РєР°");
+		this->toolTipMain->SetToolTip(this->btnChartScrollUp, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРІРµСЂС…");
+		this->toolTipMain->SetToolTip(this->btnChartScrollDown, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРЅРёР·");
+		this->toolTipMain->SetToolTip(this->btnChartScrollLeft, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІР»РµРІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartScrollRight, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРїСЂР°РІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartSave, "РЎРѕС…СЂР°РЅРёС‚СЊ РіСЂР°С„РёРє РІ С„Р°Р№Р»");
+		this->toolTipMain->SetToolTip(this->btnClearChart, "РћС‡РёСЃС‚РёС‚СЊ РіСЂР°С„РёРє");
 		// Chart Bua Pressures
-		this->toolTipMain->SetToolTip(this->btnChartPresAutoScale, "Автоматически масштабировать");
-		this->toolTipMain->SetToolTip(this->btnChartPresZoomIn, "Увеличить масштаб");
-		this->toolTipMain->SetToolTip(this->btnChartPresZoomOut, "Уменьшить масштаб");
-		this->toolTipMain->SetToolTip(this->btnChartPresAutoScroll, "Автопрокрутка");
-		this->toolTipMain->SetToolTip(this->btnChartPresScrollUp, "Прокрутить вверх");
-		this->toolTipMain->SetToolTip(this->btnChartPresScrollDown, "Прокрутить вниз");
-		this->toolTipMain->SetToolTip(this->btnChartPresScrollLeft, "Прокрутить влево");
-		this->toolTipMain->SetToolTip(this->btnChartPresScrollRight, "Прокрутить вправо");
-		this->toolTipMain->SetToolTip(this->btnChartPres1Select, "Показать/скрыть кривую ДД1");
-		this->toolTipMain->SetToolTip(this->btnChartPres2Select, "Показать/скрыть кривую ДД2");
-		this->toolTipMain->SetToolTip(this->btnChartPresSave, "Сохранить график в файл");
-		this->toolTipMain->SetToolTip(this->btnChartPresClear, "Очистить график");
+		this->toolTipMain->SetToolTip(this->btnChartPresAutoScale, "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РјР°СЃС€С‚Р°Р±РёСЂРѕРІР°С‚СЊ");
+		this->toolTipMain->SetToolTip(this->btnChartPresZoomIn, "РЈРІРµР»РёС‡РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnChartPresZoomOut, "РЈРјРµРЅСЊС€РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnChartPresAutoScroll, "РђРІС‚РѕРїСЂРѕРєСЂСѓС‚РєР°");
+		this->toolTipMain->SetToolTip(this->btnChartPresScrollUp, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРІРµСЂС…");
+		this->toolTipMain->SetToolTip(this->btnChartPresScrollDown, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРЅРёР·");
+		this->toolTipMain->SetToolTip(this->btnChartPresScrollLeft, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІР»РµРІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartPresScrollRight, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРїСЂР°РІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartPres1Select, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”1");
+		this->toolTipMain->SetToolTip(this->btnChartPres2Select, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”2");
+		this->toolTipMain->SetToolTip(this->btnChartPresSave, "РЎРѕС…СЂР°РЅРёС‚СЊ РіСЂР°С„РёРє РІ С„Р°Р№Р»");
+		this->toolTipMain->SetToolTip(this->btnChartPresClear, "РћС‡РёСЃС‚РёС‚СЊ РіСЂР°С„РёРє");
 		// Chart Roots
-		this->toolTipMain->SetToolTip(this->btnChartRootsAutoScale, "Автоматически масштабировать");
-		this->toolTipMain->SetToolTip(this->btnChartRootsZoomIn, "Увеличить масштаб");
-		this->toolTipMain->SetToolTip(this->btnChartRootsZoomOut, "Уменьшить масштаб");
-		this->toolTipMain->SetToolTip(this->btnChartRootsAutoScroll, "Автопрокрутка");
-		this->toolTipMain->SetToolTip(this->btnChartRootsScrollUp, "Прокрутить вверх");
-		this->toolTipMain->SetToolTip(this->btnChartRootsScrollDown, "Прокрутить вниз");
-		this->toolTipMain->SetToolTip(this->btnChartRootsScrollLeft, "Прокрутить влево");
-		this->toolTipMain->SetToolTip(this->btnChartRootsScrollRight, "Прокрутить вправо");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect1, "Показать/скрыть кривую ДД1");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect2, "Показать/скрыть кривую ДД2");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect3, "Показать/скрыть кривую ДД3");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect4, "Показать/скрыть кривую ДД4");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect5, "Показать/скрыть кривую ДД5");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSelect6, "Показать/скрыть кривую ДД6");
-		this->toolTipMain->SetToolTip(this->btnChartRootsSave, "Сохранить график в файл");
-		this->toolTipMain->SetToolTip(this->btnChartRootsClear, "Очистить график");
+		this->toolTipMain->SetToolTip(this->btnChartRootsAutoScale, "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РјР°СЃС€С‚Р°Р±РёСЂРѕРІР°С‚СЊ");
+		this->toolTipMain->SetToolTip(this->btnChartRootsZoomIn, "РЈРІРµР»РёС‡РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnChartRootsZoomOut, "РЈРјРµРЅСЊС€РёС‚СЊ РјР°СЃС€С‚Р°Р±");
+		this->toolTipMain->SetToolTip(this->btnChartRootsAutoScroll, "РђРІС‚РѕРїСЂРѕРєСЂСѓС‚РєР°");
+		this->toolTipMain->SetToolTip(this->btnChartRootsScrollUp, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРІРµСЂС…");
+		this->toolTipMain->SetToolTip(this->btnChartRootsScrollDown, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРЅРёР·");
+		this->toolTipMain->SetToolTip(this->btnChartRootsScrollLeft, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІР»РµРІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartRootsScrollRight, "РџСЂРѕРєСЂСѓС‚РёС‚СЊ РІРїСЂР°РІРѕ");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect1, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”1");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect2, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”2");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect3, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”3");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect4, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”4");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect5, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”5");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSelect6, "РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РєСЂРёРІСѓСЋ Р”Р”6");
+		this->toolTipMain->SetToolTip(this->btnChartRootsSave, "РЎРѕС…СЂР°РЅРёС‚СЊ РіСЂР°С„РёРє РІ С„Р°Р№Р»");
+		this->toolTipMain->SetToolTip(this->btnChartRootsClear, "РћС‡РёСЃС‚РёС‚СЊ РіСЂР°С„РёРє");
 	}
 
 	private: void InitializeChart()
@@ -4718,7 +4837,7 @@ namespace ModbusRtu
 		System::IO::Stream^ stream = System::Reflection::Assembly::GetExecutingAssembly()->GetManifestResourceStream(resourceName);
 
 		if (stream == nullptr)
-			throw gcnew Exception("Ресурс " + resourceName + " не найден");
+			throw gcnew Exception("Р РµСЃСѓСЂСЃ " + resourceName + " РЅРµ РЅР°Р№РґРµРЅ");
 
 		array<Byte>^ fontData = gcnew array<Byte>(stream->Length);
 		stream->Read(fontData, 0, (int)stream->Length);
@@ -4730,7 +4849,7 @@ namespace ModbusRtu
 		fontCollection->AddFontFile(tempFile);
 
 		if (fontCollection->Families->Length == 0)
-			throw gcnew Exception("Не удалось загрузить шрифт из временного файла!");
+			throw gcnew Exception("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ С€СЂРёС„С‚ РёР· РІСЂРµРјРµРЅРЅРѕРіРѕ С„Р°Р№Р»Р°!");
 
 		tempFontFiles_->Add(tempFile);
 	}
@@ -4750,10 +4869,9 @@ namespace ModbusRtu
 			System::Drawing::Font^ ptSansBold16 = LoadFontFromCollection(fontCollectionBold_, 16.0f, FontStyle::Regular);
 			System::Drawing::Font^ ptSansBold32 = LoadFontFromCollection(fontCollectionBold_, 32.0f, FontStyle::Regular);
 
-			this->lblBua->Font = ptSansBold16;
-			this->lblRoots->Font = ptSansBold16;
-			this->lblLight->Font = ptSansBold16;
-			this->lblVent->Font = ptSansBold16;
+			this->lblDescription->Font = ptSans16;
+			this->lblVersion->Font = ptSansNarrow12;
+			this->lblCopyrightShow->Font = ptSansNarrow12;
 			this->lblDate->Font = ptSans16;
 			this->lblTime->Font = ptSansBold32;
 			this->lblBuaTitle->Font = ptSansBold16;
@@ -4777,6 +4895,7 @@ namespace ModbusRtu
 			this->lblConveyerRoot6Status->Font = ptSansBold16;
 			this->lblConveyerLightStatus->Font = ptSansBold16;
 			this->lblConveyerPhotoperiod->Font = ptSansBold12;
+			this->chbLogAutoscroll->Font = ptSansNarrow12;
 			this->lblConductometerPu->Font = ptSansNarrow12;
 			this->lblRootsPosition->Font = ptSansNarrow12;
 			this->lblConveyerPhotoperiodSpec->Font = ptSansNarrow12;
@@ -4786,10 +4905,8 @@ namespace ModbusRtu
 			this->lblRootsTemperature->Font = ptSansNarrow12;
 			this->lblRootsHumidity->Font = ptSansNarrow12;
 			this->lblFanBlowEnable->Font = ptSansNarrow12;
-			this->lblBua->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblRoots->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblLight->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblVent->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblVersion->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblCopyrightShow->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblDate->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblTime->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblBuaTitle->ForeColor = System::Drawing::SystemColors::GrayText;
@@ -4814,6 +4931,7 @@ namespace ModbusRtu
 			this->lblConveyerLightStatus->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblRootsPosition->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerPhotoperiod->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->chbLogAutoscroll->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConductometerPu->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblConveyerPhotoperiodSpec->ForeColor = System::Drawing::SystemColors::GrayText;
 			this->lblAirFilterTemperature->ForeColor = System::Drawing::SystemColors::GrayText;
@@ -5080,8 +5198,8 @@ namespace ModbusRtu
 		case(VtcRegisters::rootsPress1):
 			UpdateDataRoot(1, this->tbxRootPS1, data, rootsSeriesPress1);
 			UpdateFlowRate(1, rootsSeriesFlowRate1);
-			break; // FIXIT: Может создать объект rootModuleN и из него вытаскивать данные??
-		case(VtcRegisters::rootsValv1Stt): UpdateValveBtn(data, roots_, &roots_->Valve1, this->btnRootValve1); break; // ...тогда вызов был бы: UpdateData(rootModule1);
+			break; // FIXIT: РњРѕР¶РµС‚ СЃРѕР·РґР°С‚СЊ РѕР±СЉРµРєС‚ rootModuleN Рё РёР· РЅРµРіРѕ РІС‹С‚Р°СЃРєРёРІР°С‚СЊ РґР°РЅРЅС‹Рµ??
+		case(VtcRegisters::rootsValv1Stt): UpdateValveBtn(data, roots_, &roots_->Valve1, this->btnRootValve1); break; // ...С‚РѕРіРґР° РІС‹Р·РѕРІ Р±С‹Р» Р±С‹: UpdateData(rootModule1);
 		case(VtcRegisters::rootsPump1Stt): UpdatePumpBtn(data, roots_, &roots_->Pump1, this->btnRootPump1); break;
 		case(VtcRegisters::rootsPress2):
 			UpdateDataRoot(2, this->tbxRootPS2, data, rootsSeriesPress2);
@@ -5169,20 +5287,10 @@ namespace ModbusRtu
 	{
 		Int16 coord = System::Int32::Parse(data);
 
-		//textBox->Text = legend + coord;
-
 		bua_->SetCoord(num, coord);
 
-		///
-		if (num == 1)
-		{
-			//UpdateChart(this->chartRootsPress, chartRoots_, coord, rootsSeriesPress4, 3);
-		}
-		else if (num == 2)
-		{
-			//UpdateChart(this->chartRootsPress, chartRoots_, coord, rootsSeriesPress6, 5);
+		if (num == 2)
 			UpdateAngle();
-		}
 	}
 
 	private: String^ GetPosition(String^ data)
@@ -5233,21 +5341,7 @@ namespace ModbusRtu
 		roots_->SetRotateAngle(1, angle);
 
 		this->tbxRootsPosition->Text = angle.ToString();
-
-		//UpdateChart(this->chartRootsPress, chartRoots_, angle, rootsSeriesPress2, 1);
 	}
-
-		   //private: void UpdateDataRoot(int num, TextBox^ textBox, String^ data, Series^ series)
-		   //{
-		   //	float pressure;
-		   //	textBox->Text = data;
-
-		   //	if (Single::TryParse(data, pressure))
-		   //	{
-		   //		roots_->SetPressure(num, pressure);
-		   //		UpdateChart(this->chartRootsPress, chartRoots_, pressure, series, num - 1);
-		   //	}
-		   //}
 
 	private: void UpdateBuaData(int num, TextBox^ textBox, String^ data, Series^ series)
 	{
@@ -5346,7 +5440,7 @@ namespace ModbusRtu
 			return;
 		}
 
-		if (addr == bua_->BuaAddress)
+		if (addr == bua_->ModuleAddress)
 		{
 			BuaValuesRead(parId, data);
 		}
@@ -5381,9 +5475,9 @@ namespace ModbusRtu
 			if (bua_->MakeWaterState != value)
 			{
 				if (value == 1)
-					LogMessage("Запуск алгоритма приготовления раствора");
+					LogMessage("Р—Р°РїСѓСЃРє Р°Р»РіРѕСЂРёС‚РјР° РїСЂРёРіРѕС‚РѕРІР»РµРЅРёСЏ СЂР°СЃС‚РІРѕСЂР°");
 				else
-					LogMessage("Остановка алгоритма приготовления раствора");
+					LogMessage("РћСЃС‚Р°РЅРѕРІРєР° Р°Р»РіРѕСЂРёС‚РјР° РїСЂРёРіРѕС‚РѕРІР»РµРЅРёСЏ СЂР°СЃС‚РІРѕСЂР°");
 			}
 
 			bua_->MakeWaterState = value;
@@ -5414,7 +5508,6 @@ namespace ModbusRtu
 		chartData->UpdateChart(series, x, y);
 		chartData->ScrollChart(chart);
 		chartData->CutChartTail(series, chart, static_cast<int>(chartHistoryValue_));
-		//chartData->CutChartTail(series, static_cast<int>(chartHistoryValue_));
 	}
 
 	private: void UpdateChart(DataVisualization::Charting::Chart^ chart, MyChart* chartData, double y, Series^ series, int seriesNumber)
@@ -5424,7 +5517,6 @@ namespace ModbusRtu
 		chartData->UpdateChart(series, chart, seriesNumber, x, y);
 		chartData->ScrollChart(chart);
 		chartData->CutChartTail(series, chart, static_cast<int>(chartHistoryValue_));
-		//chartData->CutChartTail(series, static_cast<int>(chartHistoryValue_));
 	}
 
 	private: void UpdateLightState(System::String^ data, int& enabled, System::Windows::Forms::TextBox^ textBox,
@@ -5501,14 +5593,37 @@ namespace ModbusRtu
 		if (Logger::logLength <= maxLinesBeforeTrim)
 			return;
 
-		//int linesToRemove = Logger::logLength - maxLinesBeforeTrim / 2;
 		int linesToRemove = System::Math::Max(0, Logger::logLength - maxLinesBeforeTrim / 2);
 		int startIndex = richTextBox->GetFirstCharIndexFromLine(linesToRemove);
 
-		richTextBox->Text = richTextBox->Text->Substring(startIndex);
+		if (startIndex < 0)
+			startIndex = 0;
 
+		System::String^ currentText = richTextBox->Text;
+
+		if (startIndex > 0)
+		{
+			try
+			{
+				System::String^ removedText = currentText->Substring(0, startIndex);
+
+				if (!removedText->EndsWith("\n"))
+					removedText += "\r\n";
+
+				System::String^ dirPath = GetFolderPath();
+				System::String^ fileName = "vtc_session_" + System::DateTime::Now.ToString("yyyyMMdd") + ".log";
+				System::String^ fullPath = System::IO::Path::Combine(dirPath, fileName);
+
+				System::IO::File::AppendAllText(fullPath, removedText, System::Text::Encoding::UTF8);
+			}
+			catch (System::Exception^ ex)
+			{
+				System::Diagnostics::Debug::WriteLine("TrimLogLines: РЅРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ СѓРґР°Р»СЏРµРјС‹Р№ Р»РѕРі: " + ex->Message);
+			}
+		}
+
+		richTextBox->Text = currentText->Substring(startIndex);
 		richTextBox->ClearUndo();
-
 		Logger::logLength = maxLinesBeforeTrim / 2;
 	}
 
@@ -5569,8 +5684,6 @@ namespace ModbusRtu
 
 			Logger::logLength++;
 
-			//ScrollToTheEndText();
-
 			TrimLogLines(rtbLog, Logger::maxLogLength);
 		}
 		finally
@@ -5629,8 +5742,6 @@ namespace ModbusRtu
 			}
 
 			Logger::logLength++;
-
-			//ScrollToTheEndText();
 		}
 		finally
 		{
@@ -5706,6 +5817,7 @@ namespace ModbusRtu
 		}
 		else if (selectedPage->Name == L"pageLog")
 		{
+			this->btnSaveLog->Visible = true;
 			this->btnClearLog->Visible = true;
 			this->chbLogAutoscroll->Visible = true;
 			this->rtbLog->Focus();
@@ -5713,6 +5825,7 @@ namespace ModbusRtu
 
 		if (selectedPage->Name != L"pageLog")
 		{
+			this->btnSaveLog->Visible = false;
 			this->btnClearLog->Visible = false;
 			this->chbLogAutoscroll->Visible = false;
 		}
@@ -6021,6 +6134,8 @@ namespace ModbusRtu
 		UpdateConveyerBuaStatus();
 		UpdateConveyerRootsStatus();
 		UpdateConveyerLightStatus();
+		UpdateTankStatus(1);
+		UpdateTankStatus(2);
 	}
 
 	private: void UpdateDateTime()
@@ -6031,16 +6146,31 @@ namespace ModbusRtu
 
 	private: void UpdateDateTimeTooltip()
 	{
-		this->toolTipMain->SetToolTip(this->lblDate, "Сегодня " + System::DateTime::Now.ToString("dddd, d MMMM"));
-		this->toolTipMain->SetToolTip(this->lblTime, "Текущее время " + System::DateTime::Now.ToString("HH:mm"));
+		this->toolTipMain->SetToolTip(this->lblDate, "РЎРµРіРѕРґРЅСЏ " + System::DateTime::Now.ToString("dddd, d MMMM"));
+		this->toolTipMain->SetToolTip(this->lblTime, "РўРµРєСѓС‰РµРµ РІСЂРµРјСЏ " + System::DateTime::Now.ToString("HH:mm"));
+	}
+
+	private: void UpdateTankStatus(int number)
+	{
+		System::Windows::Forms::Label^ label;
+
+		number == 1 ? label = this->lblTank1Status : label = this->lblTank2Status;
+
+		switch (bua_->GetTankStatus(number))
+		{
+		case (bua_->TankStatusFilling): label->Text = "РќР°РїРѕР»РЅРµРЅРёРµ"; break;
+		case (bua_->TankStatusSprinkle): label->Text = "РџРѕР»РёРІ"; break;
+		case (bua_->TankStatusDischarge): label->Text = "РЎР»РёРІ"; break;
+		default: label->Text = ""; break;
+		}
 	}
 
 	private: void UpdateConveyerStatus()
 	{
 		switch (conveyer_->GetStatus())
 		{
-		case (ConveyerStatus::Disable): this->lblConveyerStatus->Text = "Остановлен"; break;
-		case (ConveyerStatus::Enable): this->lblConveyerStatus->Text = "Включен"; break;
+		case (ConveyerStatus::Disable): this->lblConveyerStatus->Text = "РћСЃС‚Р°РЅРѕРІР»РµРЅ"; this->lblConveyerStatus->ResetBackColor(); break;
+		case (ConveyerStatus::Enable): this->lblConveyerStatus->Text = "Р’РєР»СЋС‡РµРЅ"; this->lblConveyerStatus->BackColor = Color::PaleGreen; break;
 		default: break;
 		}
 	}
@@ -6049,13 +6179,14 @@ namespace ModbusRtu
 	{
 		switch (conveyer_->GetBuaStatus())
 		{
-		case (ConveyerStatus::Stop): this->lblConveyerBuaStatus->Text = "Остановка"; break;
-		case (ConveyerStatus::Disable): this->lblConveyerBuaStatus->Text = "Остановлен"; break;
-		case (ConveyerStatus::Initializing): this->lblConveyerBuaStatus->Text = "Инициализация"; break;
-		case (ConveyerStatus::BuaStarting): this->lblConveyerBuaStatus->Text = "Запуск"; break;
-		case (ConveyerStatus::BuaWaterEnrichment): this->lblConveyerBuaStatus->Text = "Обогащение воды"; break;
-		case (ConveyerStatus::BuaFillingTheTank): this->lblConveyerBuaStatus->Text = "Наполнение резервуара"; break;
-		case (ConveyerStatus::BuaIdle): this->lblConveyerBuaStatus->Text = "Водные резервуары полны"; break;
+		case (ConveyerStatus::Stop): this->lblConveyerBuaStatus->Text = "РћСЃС‚Р°РЅРѕРІРєР°"; this->lblConveyerBuaStatus->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::Disable): this->lblConveyerBuaStatus->Text = "РћСЃС‚Р°РЅРѕРІР»РµРЅ"; this->lblConveyerBuaStatus->ResetBackColor(); break;
+		case (ConveyerStatus::Initializing): this->lblConveyerBuaStatus->Text = "РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ"; this->lblConveyerBuaStatus->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::BuaStarting): this->lblConveyerBuaStatus->Text = "Р—Р°РїСѓСЃРє"; this->lblConveyerBuaStatus->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::BuaWaterEnrichment): this->lblConveyerBuaStatus->Text = "РћР±РѕРіР°С‰РµРЅРёРµ РІРѕРґС‹"; this->lblConveyerBuaStatus->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::BuaFillingTheTank): this->lblConveyerBuaStatus->Text = "РќР°РїРѕР»РЅРµРЅРёРµ СЂРµР·РµСЂРІСѓР°СЂР°"; this->lblConveyerBuaStatus->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::BuaDischarge): this->lblConveyerBuaStatus->Text = "РЎР»РёРІ РІ СЂРµР·РµСЂРІСѓР°СЂ"; this->lblConveyerBuaStatus->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::BuaIdle): this->lblConveyerBuaStatus->Text = "Р’РѕРґРЅС‹Рµ СЂРµР·РµСЂРІСѓР°СЂС‹ РїРѕР»РЅС‹"; this->lblConveyerBuaStatus->BackColor = Color::PaleGreen; break;
 		default: break;
 		}
 	}
@@ -6074,14 +6205,14 @@ namespace ModbusRtu
 	{
 		switch (status)
 		{
-		case (ConveyerStatus::Stop): label->Text = "Остановка"; break;
-		case (ConveyerStatus::Disable): label->Text = "Остановлен"; break;
-		case (ConveyerStatus::Initializing): label->Text = "Инициализация"; break;
-		case (ConveyerStatus::RootsIrrigation): label->Text = "Режим полива"; break;
-		case (ConveyerStatus::RootsStartBubbleRemoving): label->Text = "Запуск режима удаления пузырей"; break;
-		case (ConveyerStatus::RootsBubbleRemoving): label->Text = "Режим удаления пузырей"; break;
-		case (ConveyerStatus::RootsBubbleRemovalDelay): label->Text = "Режим удаления пузырей (пауза)"; break;
-		case (ConveyerStatus::RootsWaitingForPressureDrop): label->Text = "Ожидание понижения давления"; break;
+		case (ConveyerStatus::Stop): label->Text = "РћСЃС‚Р°РЅРѕРІРєР°"; label->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::Disable): label->Text = "РћСЃС‚Р°РЅРѕРІР»РµРЅ"; label->ResetBackColor(); break;
+		case (ConveyerStatus::Initializing): label->Text = "РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ"; label->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::RootsIrrigation): label->Text = "Р РµР¶РёРј РїРѕР»РёРІР°"; label->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::RootsStartBubbleRemoving): label->Text = "Р—Р°РїСѓСЃРє СЂРµР¶РёРјР° СѓРґР°Р»РµРЅРёСЏ РїСѓР·С‹СЂРµР№"; label->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::RootsBubbleRemoving): label->Text = "Р РµР¶РёРј СѓРґР°Р»РµРЅРёСЏ РїСѓР·С‹СЂРµР№"; label->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::RootsBubbleRemovalDelay): label->Text = "Р РµР¶РёРј СѓРґР°Р»РµРЅРёСЏ РїСѓР·С‹СЂРµР№ (РїР°СѓР·Р°)"; label->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::RootsWaitingForPressureDrop): label->Text = "РћР¶РёРґР°РЅРёРµ РїРѕРЅРёР¶РµРЅРёСЏ РґР°РІР»РµРЅРёСЏ"; label->BackColor = Color::PaleGreen; break;
 		default: break;
 		}
 	}
@@ -6090,11 +6221,11 @@ namespace ModbusRtu
 	{
 		switch (conveyer_->GetLightStatus())
 		{
-		case (ConveyerStatus::Stop): this->lblConveyerLightStatus->Text = "Остановка"; break;
-		case (ConveyerStatus::Disable): this->lblConveyerLightStatus->Text = "Остановлен"; break;
-		case (ConveyerStatus::Initializing): this->lblConveyerLightStatus->Text = "Инициализация"; break;
-		case (ConveyerStatus::LightBright): this->lblConveyerLightStatus->Text = "Период освещения"; break;
-		case (ConveyerStatus::LightBlack): this->lblConveyerLightStatus->Text = "Период сна"; break;
+		case (ConveyerStatus::Stop): this->lblConveyerLightStatus->Text = "РћСЃС‚Р°РЅРѕРІРєР°"; this->lblConveyerLightStatus->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::Disable): this->lblConveyerLightStatus->Text = "РћСЃС‚Р°РЅРѕРІР»РµРЅ"; this->lblConveyerLightStatus->ResetBackColor(); break;
+		case (ConveyerStatus::Initializing): this->lblConveyerLightStatus->Text = "РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ"; this->lblConveyerLightStatus->BackColor = Color::Khaki; break;
+		case (ConveyerStatus::LightBright): this->lblConveyerLightStatus->Text = "РџРµСЂРёРѕРґ РѕСЃРІРµС‰РµРЅРёСЏ"; this->lblConveyerLightStatus->BackColor = Color::PaleGreen; break;
+		case (ConveyerStatus::LightBlack): this->lblConveyerLightStatus->Text = "РџРµСЂРёРѕРґ СЃРЅР°"; this->lblConveyerLightStatus->BackColor = Color::PaleGreen; break;
 		default: break;
 		}
 	}
@@ -6105,31 +6236,6 @@ namespace ModbusRtu
 		{
 			modbusMgr_->EnableAllReadCommands();
 		}
-	}
-
-	private: System::Void lblBua_Click(System::Object^ sender, System::EventArgs^ e)
-	{
-		this->tcMain->SelectedIndex = 2; // FIXIT: Magical number 2 = pageBua
-	}
-
-	private: System::Void lblLight_Click(System::Object^ sender, System::EventArgs^ e)
-	{
-		this->tcMain->SelectedIndex = 1;
-	}
-
-	private: System::Void lblRoots_Click(System::Object^ sender, System::EventArgs^ e)
-	{
-		this->tcMain->SelectedIndex = 3;
-	}
-
-	private: System::Void pbxBuaPin_Click(System::Object^ sender, System::EventArgs^ e)
-	{
-		this->tcMain->SelectedIndex = 2;
-	}
-
-	private: System::Void pbxLightPin_Click(System::Object^ sender, System::EventArgs^ e)
-	{
-		this->tcMain->SelectedIndex = 1;
 	}
 
 	private: System::Void btnRootValve1_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6210,10 +6316,10 @@ namespace ModbusRtu
 		light_->sRedEditFlag = light_->EditEnable;
 		light_->sFanEditFlag = light_->EditEnable;
 
-		//light_->SetRedEnabledFlags(index, this->chlbLightPlates->GetItemChecked(index)); // FIXIT: Пока не работает как надо!!!
+		//light_->SetRedEnabledFlags(index, this->chlbLightPlates->GetItemChecked(index)); // FIXIT: РџРѕРєР° РЅРµ СЂР°Р±РѕС‚Р°РµС‚ РєР°Рє РЅР°РґРѕ!!!
 
 		if (this->chbLightPlates->Checked == false)
-			this->lblCurrLightPlate->Text = "Панель " + slave;
+			this->lblCurrLightPlate->Text = "РџР°РЅРµР»СЊ " + slave;
 	}
 
 	private: System::Void chbDebugOut_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
@@ -6309,9 +6415,9 @@ namespace ModbusRtu
 		fileName = GetFolderPath() + fileName;
 
 		if (chartCond_->SaveChartToCsv(this->chartConduct, fileName))
-			LogMessage("Данные сохранены в файл: " + fileName);
+			LogMessage("Р”Р°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹ РІ С„Р°Р№Р»: " + fileName);
 		else
-			LogMessage("Ошибка сохранения файла данных (" + GetLastError() + ")");
+			LogMessage("РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ С„Р°Р№Р»Р° РґР°РЅРЅС‹С… (" + GetLastError() + ")");
 	}
 
 	private: System::Void btnChartSave_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6399,9 +6505,9 @@ namespace ModbusRtu
 		fileName = GetFolderPath() + fileName;
 
 		if (chartPress_->SaveChartToCsv(this->chartPressure, fileName))
-			LogMessage("Данные сохранены в файл: " + fileName);
+			LogMessage("Р”Р°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹ РІ С„Р°Р№Р»: " + fileName);
 		else
-			LogMessage("Ошибка сохранения файла данных (" + GetLastError() + ")");
+			LogMessage("РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ С„Р°Р№Р»Р° РґР°РЅРЅС‹С… (" + GetLastError() + ")");
 	}
 
 	private: System::Void btnChartPresClear_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6480,46 +6586,6 @@ namespace ModbusRtu
 	private: System::Void SetFontSize(System::Windows::Forms::Label^ label, float size)
 	{
 		label->Font = gcnew System::Drawing::Font(label->Font->FontFamily, size, label->Font->Style);
-	}
-
-	private: System::Void lblRoots_MouseEnter(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblRoots, 17);
-	}
-
-	private: System::Void lblRoots_MouseLeave(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblRoots, 15.75);
-	}
-
-	private: System::Void lblLight_MouseEnter(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblLight, 17);
-	}
-
-	private: System::Void lblLight_MouseLeave(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblLight, 15.75);
-	}
-
-	private: System::Void lblVent_MouseEnter(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblVent, 17);
-	}
-
-	private: System::Void lblVent_MouseLeave(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblVent, 15.75);
-	}
-
-	private: System::Void lblBua_MouseEnter(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblBua, 16.5);
-	}
-
-	private: System::Void lblBua_MouseLeave(System::Object^ sender, System::EventArgs^ e)
-	{
-		SetFontSize(this->lblBua, 15.75);
 	}
 
 	private: System::Void btnChartRootsAutoScale_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6613,9 +6679,9 @@ namespace ModbusRtu
 		fileName = GetFolderPath() + fileName;
 
 		if (chartRoots_->SaveChartToCsv(this->chartRootsPress, fileName))
-			LogMessage("Данные сохранены в файл: " + fileName);
+			LogMessage("Р”Р°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹ РІ С„Р°Р№Р»: " + fileName);
 		else
-			LogMessage("Ошибка сохранения файла данных (" + GetLastError() + ")");
+			LogMessage("РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ С„Р°Р№Р»Р° РґР°РЅРЅС‹С… (" + GetLastError() + ")");
 	}
 
 	private: System::Void btnChartRootsClear_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6636,6 +6702,16 @@ namespace ModbusRtu
 		this->chartAirFilter->Height = height;
 		this->chartConduct->Height = height;
 		this->chartPressure->Height = height;
+
+		int delta1 = (this->ClientSize.Height - 720) / 5; // FIXIT: Magical numbers
+		int delta = (this->ClientSize.Height - 720) / 3; // FIXIT: Magical numbers
+
+		this->lblDescription->Location = System::Drawing::Point(this->lblDescription->Location.X, 102 + delta1); // FIXIT: Magical numbers
+		this->pbxBuaBoard->Location = System::Drawing::Point(this->pbxBuaBoard->Location.X, 250 + delta); // FIXIT: Magical numbers
+		this->pbxRootsBoard->Location = System::Drawing::Point(this->pbxRootsBoard->Location.X, 419 + delta); // FIXIT: Magical numbers
+		this->pbxConveyerBoard->Location = System::Drawing::Point(this->pbxConveyerBoard->Location.X, 419 + delta); // FIXIT: Magical numbers
+		this->pbxSettingsBoard->Location = System::Drawing::Point(this->pbxSettingsBoard->Location.X, 419 + delta); // FIXIT: Magical numbers
+		this->pbxLightBoard->Location = System::Drawing::Point(this->pbxLightBoard->Location.X, 250 + delta); // FIXIT: Magical numbers
 	}
 
 	private: System::Void StartConveyer()
@@ -6770,9 +6846,9 @@ namespace ModbusRtu
 		fileName = GetFolderPath() + fileName;
 
 		if (chartAirFilter_->SaveChartToCsv(this->chartAirFilter, fileName))
-			LogMessage("Данные сохранены в файл: " + fileName);
+			LogMessage("Р”Р°РЅРЅС‹Рµ СЃРѕС…СЂР°РЅРµРЅС‹ РІ С„Р°Р№Р»: " + fileName);
 		else
-			LogMessage("Ошибка сохранения файла (" + GetLastError() + ")");
+			LogMessage("РћС€РёР±РєР° СЃРѕС…СЂР°РЅРµРЅРёСЏ С„Р°Р№Р»Р° (" + GetLastError() + ")");
 	}
 
 	private: System::Void btnChartAirFilterClear_Click(System::Object^ sender, System::EventArgs^ e)
@@ -6831,5 +6907,120 @@ namespace ModbusRtu
 		if (this->chbLogAutoscroll->Checked == true)
 			this->rtbLog->Focus();
 	}
-};
+
+	private: System::Void pbxBuaBoard_MouseEnter(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxBuaBoard->SizeMode = PictureBoxSizeMode::StretchImage;
+		this->pbxBuaBoard->BorderStyle = BorderStyle::FixedSingle;
+	}
+
+	private: System::Void pbxBuaBoard_MouseLeave(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxBuaBoard->SizeMode = PictureBoxSizeMode::CenterImage;
+		this->pbxBuaBoard->BorderStyle = BorderStyle::None;
+	}
+
+	private: System::Void pbxBuaBoard_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->tcMain->SelectedIndex = 2;
+	}
+
+	private: System::Void pbxLightBoard_MouseEnter(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxLightBoard->SizeMode = PictureBoxSizeMode::StretchImage;
+		this->pbxLightBoard->BorderStyle = BorderStyle::FixedSingle;
+	}
+
+	private: System::Void pbxLightBoard_MouseLeave(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxLightBoard->SizeMode = PictureBoxSizeMode::CenterImage;
+		this->pbxLightBoard->BorderStyle = BorderStyle::None;
+	}
+
+	private: System::Void pbxRootsBoard_MouseEnter(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxRootsBoard->SizeMode = PictureBoxSizeMode::StretchImage;
+		this->pbxRootsBoard->BorderStyle = BorderStyle::FixedSingle;
+	}
+
+	private: System::Void pbxRootsBoard_MouseLeave(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxRootsBoard->SizeMode = PictureBoxSizeMode::CenterImage;
+		this->pbxRootsBoard->BorderStyle = BorderStyle::None;
+	}
+
+	private: System::Void pbxConveyerBoard_MouseEnter(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxConveyerBoard->SizeMode = PictureBoxSizeMode::StretchImage;
+		this->pbxConveyerBoard->BorderStyle = BorderStyle::FixedSingle;
+	}
+
+	private: System::Void pbxConveyerBoard_MouseLeave(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxConveyerBoard->SizeMode = PictureBoxSizeMode::CenterImage;
+		this->pbxConveyerBoard->BorderStyle = BorderStyle::None;
+	}
+
+	private: System::Void pbxSettingsBoard_MouseEnter(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxSettingsBoard->SizeMode = PictureBoxSizeMode::StretchImage;
+		this->pbxSettingsBoard->BorderStyle = BorderStyle::FixedSingle;
+	}
+
+	private: System::Void pbxSettingsBoard_MouseLeave(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->pbxSettingsBoard->SizeMode = PictureBoxSizeMode::CenterImage;
+		this->pbxSettingsBoard->BorderStyle = BorderStyle::None;
+	}
+
+	private: System::Void pbxLightBoard_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->tcMain->SelectedIndex = 1;
+	}
+
+	private: System::Void pbxRootsBoard_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->tcMain->SelectedIndex = 3;
+	}
+
+	private: System::Void pbxConveyerBoard_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->tcMain->SelectedIndex = 4;
+	}
+
+	private: System::Void pbxSettingsBoard_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		this->tcMain->SelectedIndex = 6;
+	}
+
+	private: void SaveLogFile()
+	{
+		System::String^ dirPath = GetFolderPath();
+		System::String^ fileName = "vtc_session_" + System::DateTime::Now.ToString("yyyyMMdd-HHmmss") + ".log";
+		System::String^ fullPath = System::IO::Path::Combine(dirPath, fileName);
+
+		try
+		{
+			System::IO::File::WriteAllText(fullPath, this->rtbLog->Text, System::Text::Encoding::UTF8);
+			LogMessage("Р”Р°РЅРЅС‹Рµ Р¶СѓСЂРЅР°Р»Р° СѓСЃРїРµС€РЅРѕ СЃРѕС…СЂР°РЅРµРЅС‹ РІ С„Р°Р№Р»: " + fullPath);
+		}
+		catch (System::UnauthorizedAccessException^ ex)
+		{
+			LogMessage("РќРµС‚ РїСЂР°РІ РЅР° Р·Р°РїРёСЃСЊ РІ: " + dirPath + " : " + ex->Message);
+		}
+		catch (System::IO::IOException^ ex)
+		{
+			LogMessage("РћС€РёР±РєР° РІРІРѕРґР°-РІС‹РІРѕРґР°: " + ex->Message);
+		}
+		catch (System::Exception^ ex)
+		{
+			LogMessage("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ С„Р°Р№Р»: " + ex->Message);
+		}
+	}
+
+	private: System::Void btnSaveLog_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		SaveLogFile();
+	}
+	};
 }

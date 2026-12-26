@@ -154,6 +154,34 @@ float RootsData::GetRootAngleB(int number) const
     }
 }
 
+float RootsData::GetRootPressHi(int number) const
+{
+    switch (number)
+    {
+    case (1): return Root1PressHiKPa; break;
+    case (2): return Root2PressHiKPa; break;
+    case (3): return Root3PressHiKPa; break;
+    case (4): return Root4PressHiKPa; break;
+    case (5): return Root5PressHiKPa; break;
+    case (6): return Root6PressHiKPa; break;
+    default: return DefaultPressHiThreshold; break;
+    }
+}
+
+float RootsData::GetRootPressLo(int number) const
+{
+    switch (number)
+    {
+    case (1): return Root1PressLoKPa; break;
+    case (2): return Root2PressLoKPa; break;
+    case (3): return Root3PressLoKPa; break;
+    case (4): return Root4PressLoKPa; break;
+    case (5): return Root5PressLoKPa; break;
+    case (6): return Root6PressLoKPa; break;
+    default: return DefaultPressLoThreshold; break;
+    }
+}
+
 void RootsData::SetFlowRateMs(int number, long long rate)
 {
     switch (number)
@@ -259,6 +287,26 @@ void BuaData::SetCoord(int num, int coord)
     case (2): SetCoordY(coord); break;
     case (3): SetCoordZ(coord); break;
     default: break;
+    }
+}
+
+void BuaData::SetTankStatus(int number, int status)
+{
+    switch (number)
+    {
+    case (1): tank1Status_ = status; break;
+    case (2): tank2Status_ = status; break;
+    default: break;
+    }
+}
+
+int BuaData::GetTankStatus(int number)
+{
+    switch (number)
+    {
+    case (1): return tank1Status_; break;
+    case (2): return tank2Status_; break;
+    default: return 0;
     }
 }
 

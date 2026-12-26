@@ -93,6 +93,8 @@ private:
 	int coordX_;
 	int coordY_;
 	int coordZ_;
+	int tank1Status_;
+	int tank2Status_;
 
 public:
 	void SetConductHi(int hi) { conductHi_ = hi; }
@@ -112,6 +114,9 @@ public:
 	int GetCoordY() const { return coordY_; }
 	int GetCoordZ() const { return coordZ_; }
 
+	void SetTankStatus(int number, int status);
+	int GetTankStatus(int number);
+
 private:
 	void SetPressure1(float press) { pressure1_ = press; }
 	void SetPressure2(float press) { pressure2_ = press; }
@@ -121,7 +126,7 @@ private:
 	void SetCoordZ(int z) { coordZ_ = z; }
 
 public:
-	static const int BuaAddress = 71;
+	static const int ModuleAddress = 71;
 	static const int MaxValves = 4;
 	static const int MaxPumps = 5;
 
@@ -138,6 +143,10 @@ public:
 
 	static inline int MakeWaterState = 0;
 	static inline int SprinkleTank = 0;
+
+	static const int TankStatusFilling = 1;
+	static const int TankStatusSprinkle = 2;
+	static const int TankStatusDischarge = 3;
 
 public:
 	BuaData() : Actuator(MaxValves, MaxPumps) {}
@@ -224,12 +233,12 @@ private:
 	float pressure6_;
 	float rotateAngle1_;
 	float rotateAngle2_;
-	long long flowRateMs1_;
-	long long flowRateMs2_;
-	long long flowRateMs3_;
-	long long flowRateMs4_;
-	long long flowRateMs5_;
-	long long flowRateMs6_;
+	long long flowRateMs1_ = 0;
+	long long flowRateMs2_ = 0;
+	long long flowRateMs3_ = 0;
+	long long flowRateMs4_ = 0;
+	long long flowRateMs5_ = 0;
+	long long flowRateMs6_ = 0;
 	System::TimeSpan flowRateTime1_;
 	System::TimeSpan flowRateTime2_;
 	System::TimeSpan flowRateTime3_;
@@ -250,6 +259,8 @@ public:
 	float GetPressure(int number) const;
 	float GetRootAngleA(int number) const;
 	float GetRootAngleB(int number) const;
+	float GetRootPressHi(int number) const;
+	float GetRootPressLo(int number) const;
 
 	void SetFlowRateMs(int number, long long rate);
 	long long GetFlowRateMs(int number) const;
@@ -309,6 +320,23 @@ public:
 	static const int Root5AngleB = 39;
 	static const int Root6AngleA = 271;
 	static const int Root6AngleB = 99;
+
+private:
+	const float DefaultPressHiThreshold = -0.7f;
+	const float DefaultPressLoThreshold = -0.9f;
+
+	const float Root1PressHiKPa = -0.9f;
+	const float Root1PressLoKPa = -1.1f;
+	const float Root2PressHiKPa = DefaultPressHiThreshold;
+	const float Root2PressLoKPa = DefaultPressLoThreshold;
+	const float Root3PressHiKPa = DefaultPressHiThreshold;
+	const float Root3PressLoKPa = DefaultPressLoThreshold;
+	const float Root4PressHiKPa = DefaultPressHiThreshold;
+	const float Root4PressLoKPa = DefaultPressLoThreshold;
+	const float Root5PressHiKPa = -0.9f;
+	const float Root5PressLoKPa = -1.1f;
+	const float Root6PressHiKPa = -0.9f;
+	const float Root6PressLoKPa = -1.1f;
 
 public:
 	RootsData() : Actuator(MaxValves, MaxPumps) {}

@@ -43,6 +43,7 @@ void MyChart::AxisZoomIn(System::Windows::Forms::DataVisualization::Charting::Ax
 		return;
 
 	axis->ScaleView->Zoom(viewStart, viewEnd);
+	//AdjustAxisToFloat(axis, 8);
 }
 
 void MyChart::AxisZoomOut(System::Windows::Forms::DataVisualization::Charting::Axis^ axis)
@@ -66,6 +67,7 @@ void MyChart::AxisZoomOut(System::Windows::Forms::DataVisualization::Charting::A
 		return;
 
 	axis->ScaleView->Zoom(viewStart, viewEnd);
+	//AdjustAxisToFloat(axis, 8);
 }
 
 void MyChart::ChartZoomIn(System::Windows::Forms::DataVisualization::Charting::Axis^ axisX,
@@ -246,7 +248,7 @@ void MyChart::AdjustAxisToInteger(System::Windows::Forms::DataVisualization::Cha
 
 	if (Double::IsNaN(range) || Double::IsInfinity(range) || range <= 0.0)
 	{
-		axis->Interval = 1;
+		axis->Interval = 0;
 		return;
 	}
 
@@ -289,7 +291,7 @@ void MyChart::AdjustAxisToFloat(System::Windows::Forms::DataVisualization::Chart
 
 	if (!(range > 0.0) || System::Double::IsNaN(range))
 	{
-		axis->Interval = 1.0;
+		axis->Interval = 0;
 		axis->LabelStyle->Format = "0.###";
 		return;
 	}
@@ -363,7 +365,10 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 	System::Windows::Forms::DataVisualization::Charting::DataPointCollection^ pts = series->Points;
 	int pointCount = pts->Count;
 
-	double offset = chart->ChartAreas[0]->AxisX->ScaleView->IsZoomed ? 0.0 : Math::Max(DEFAULT_WINDOW, 1.0e-6 * (pointCount * 0.2));
+	auto area = chart->ChartAreas[0];
+	bool zoomed = area->AxisX->ScaleView->IsZoomed;
+
+	double offset = zoomed ? 0.0 : Math::Max(DEFAULT_WINDOW, 1.0e-6 * (pointCount * 0.2));
 
 	if (pointCount > 0)
 	{
@@ -375,8 +380,11 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 			if (lastY == y)
 			{
 				last->XValue = x;
-				//chart->ChartAreas[0]->AxisX->Minimum = x;
-				chart->ChartAreas[0]->AxisX->Maximum = x + offset;
+				//area->AxisX->Minimum = x;
+
+				//if (!zoomed)
+					area->AxisX->Maximum = x + offset;
+				
 				chart->Invalidate();
 				//chart->Update();
 				return;
@@ -391,12 +399,14 @@ void MyChart::UpdateChart(System::Windows::Forms::DataVisualization::Charting::S
 	}
 	else
 	{
-		chart->ChartAreas[0]->AxisX->Minimum = x - offset;
+		//if (!zoomed)
+			area->AxisX->Minimum = x - offset;
 	}
 
 	pts->AddXY(x, y);
 	
-	chart->ChartAreas[0]->AxisX->Maximum = x + offset;
+	//if (!zoomed)
+		area->AxisX->Maximum = x + offset;
 
 	chart->Invalidate();
 	//series->Points->AddXY(x, y);
