@@ -401,6 +401,16 @@ namespace ModbusRtu
 	private: System::Windows::Forms::Label^ lblVersion;
 	private: System::Windows::Forms::Label^ lblCopyrightShow;
 	private: System::Windows::Forms::Button^ btnSaveLog;
+private: System::Windows::Forms::Label^ lblShortRootTemp;
+private: System::Windows::Forms::Label^ lblShortRootTempLabel;
+
+
+private: System::Windows::Forms::Label^ lblShortCondLabel;
+
+private: System::Windows::Forms::Label^ lblShortCond;
+
+private: System::Windows::Forms::Panel^ pnlShortInfo;
+
 
 
 
@@ -443,37 +453,37 @@ namespace ModbusRtu
 		{
 			this->components = (gcnew System::ComponentModel::Container());
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(MainForm::typeid));
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea21 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend21 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series96 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series97 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title21 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea22 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend22 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series98 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title22 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea23 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend23 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series99 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series100 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series101 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series102 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title23 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea24 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend24 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series103 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series104 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series105 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series106 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series107 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series108 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series109 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series110 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series111 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series112 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series113 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series114 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-			System::Windows::Forms::DataVisualization::Charting::Title^ title24 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea5 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend5 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series20 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series21 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title5 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea6 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend6 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series22 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title6 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea7 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend7 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series23 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series24 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series25 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series26 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title7 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea8 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend8 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series27 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series28 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series29 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series30 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series31 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series32 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series33 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series34 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series35 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series36 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series37 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series38 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::Title^ title8 = (gcnew System::Windows::Forms::DataVisualization::Charting::Title());
 			this->gpbUartParams = (gcnew System::Windows::Forms::GroupBox());
 			this->nudChartHistory = (gcnew System::Windows::Forms::NumericUpDown());
 			this->lblChartHistory = (gcnew System::Windows::Forms::Label());
@@ -548,6 +558,11 @@ namespace ModbusRtu
 			this->tcMain = (gcnew System::Windows::Forms::TabControl());
 			this->pageMain = (gcnew System::Windows::Forms::TabPage());
 			this->pnlMain = (gcnew System::Windows::Forms::Panel());
+			this->pnlShortInfo = (gcnew System::Windows::Forms::Panel());
+			this->lblShortCond = (gcnew System::Windows::Forms::Label());
+			this->lblShortCondLabel = (gcnew System::Windows::Forms::Label());
+			this->lblShortRootTemp = (gcnew System::Windows::Forms::Label());
+			this->lblShortRootTempLabel = (gcnew System::Windows::Forms::Label());
 			this->lblCopyrightShow = (gcnew System::Windows::Forms::Label());
 			this->lblVersion = (gcnew System::Windows::Forms::Label());
 			this->lblDescription = (gcnew System::Windows::Forms::Label());
@@ -727,6 +742,7 @@ namespace ModbusRtu
 			this->tcMain->SuspendLayout();
 			this->pageMain->SuspendLayout();
 			this->pnlMain->SuspendLayout();
+			this->pnlShortInfo->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxSettingsBoard))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxConveyerBoard))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxRootsBoard))->BeginInit();
@@ -1014,7 +1030,6 @@ namespace ModbusRtu
 			this->imageList32x32->Images->SetKeyName(12, L"32x32-vtc_conveyer_2.png");
 			this->imageList32x32->Images->SetKeyName(13, L"32x32-save.png");
 			this->imageList32x32->Images->SetKeyName(14, L"32x32_vtc_icon_new_3.png");
-			this->imageList32x32->Images->SetKeyName(15, L"32x32_vtc_icon_new_4.png");
 			// 
 			// pnlActions
 			// 
@@ -1289,64 +1304,64 @@ namespace ModbusRtu
 			// chartPressure
 			// 
 			this->chartPressure->BackColor = System::Drawing::Color::Transparent;
-			chartArea21->AxisX->LabelStyle->Format = L"F0";
-			chartArea21->AxisX->MajorGrid->Interval = 0;
-			chartArea21->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea21->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea21->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea5->AxisX->LabelStyle->Format = L"F0";
+			chartArea5->AxisX->MajorGrid->Interval = 0;
+			chartArea5->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea5->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea5->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea21->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea21->AxisY->IsInterlaced = true;
-			chartArea21->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea21->AxisY->LabelStyle->Format = L"F0";
-			chartArea21->AxisY->MinorGrid->Enabled = true;
-			chartArea21->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea21->AxisY->MinorTickMark->Enabled = true;
-			chartArea21->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea21->AxisY->Title = L"Давление";
-			chartArea21->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea21->CursorX->Interval = 0;
-			chartArea21->CursorX->IsUserEnabled = true;
-			chartArea21->CursorX->IsUserSelectionEnabled = true;
-			chartArea21->CursorY->Interval = 0;
-			chartArea21->CursorY->IsUserEnabled = true;
-			chartArea21->CursorY->IsUserSelectionEnabled = true;
-			chartArea21->Name = L"ChartBuaPress";
-			this->chartPressure->ChartAreas->Add(chartArea21);
+			chartArea5->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea5->AxisY->IsInterlaced = true;
+			chartArea5->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea5->AxisY->LabelStyle->Format = L"F0";
+			chartArea5->AxisY->MinorGrid->Enabled = true;
+			chartArea5->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea5->AxisY->MinorTickMark->Enabled = true;
+			chartArea5->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea5->AxisY->Title = L"Давление";
+			chartArea5->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea5->CursorX->Interval = 0;
+			chartArea5->CursorX->IsUserEnabled = true;
+			chartArea5->CursorX->IsUserSelectionEnabled = true;
+			chartArea5->CursorY->Interval = 0;
+			chartArea5->CursorY->IsUserEnabled = true;
+			chartArea5->CursorY->IsUserSelectionEnabled = true;
+			chartArea5->Name = L"ChartBuaPress";
+			this->chartPressure->ChartAreas->Add(chartArea5);
 			this->chartPressure->Dock = System::Windows::Forms::DockStyle::Top;
-			legend21->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend21->Name = L"Legend1";
-			this->chartPressure->Legends->Add(legend21);
+			legend5->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend5->Name = L"Legend1";
+			this->chartPressure->Legends->Add(legend5);
 			this->chartPressure->Location = System::Drawing::Point(0, 335);
 			this->chartPressure->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartPressure->Name = L"chartPressure";
-			series96->BorderWidth = 3;
-			series96->ChartArea = L"ChartBuaPress";
-			series96->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series96->Color = System::Drawing::Color::LimeGreen;
-			series96->LabelBorderWidth = 2;
-			series96->Legend = L"Legend1";
-			series96->LegendText = L"ДД1";
-			series96->Name = L"BuaSeriesPress2";
-			series96->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series97->BorderWidth = 3;
-			series97->ChartArea = L"ChartBuaPress";
-			series97->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series97->Color = System::Drawing::Color::RoyalBlue;
-			series97->LabelBorderWidth = 2;
-			series97->Legend = L"Legend1";
-			series97->LegendText = L"ДД2";
-			series97->Name = L"BuaSeriesPress1";
-			series97->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartPressure->Series->Add(series96);
-			this->chartPressure->Series->Add(series97);
+			series20->BorderWidth = 3;
+			series20->ChartArea = L"ChartBuaPress";
+			series20->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series20->Color = System::Drawing::Color::LimeGreen;
+			series20->LabelBorderWidth = 2;
+			series20->Legend = L"Legend1";
+			series20->LegendText = L"ДД1";
+			series20->Name = L"BuaSeriesPress2";
+			series20->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series21->BorderWidth = 3;
+			series21->ChartArea = L"ChartBuaPress";
+			series21->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series21->Color = System::Drawing::Color::RoyalBlue;
+			series21->LabelBorderWidth = 2;
+			series21->Legend = L"Legend1";
+			series21->LegendText = L"ДД2";
+			series21->Name = L"BuaSeriesPress1";
+			series21->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartPressure->Series->Add(series20);
+			this->chartPressure->Series->Add(series21);
 			this->chartPressure->Size = System::Drawing::Size(244, 256);
 			this->chartPressure->TabIndex = 26;
 			this->chartPressure->Text = L"chartPressure";
-			title21->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title21->Name = L"Title1";
-			title21->Text = L"Датчики давления";
-			this->chartPressure->Titles->Add(title21);
+			title5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title5->Name = L"Title1";
+			title5->Text = L"Датчики давления";
+			this->chartPressure->Titles->Add(title5);
 			this->chartPressure->Customize += gcnew System::EventHandler(this, &MainForm::chartPressure1_Customize);
 			// 
 			// pnlChartPressure1
@@ -1558,55 +1573,55 @@ namespace ModbusRtu
 			// chartConduct
 			// 
 			this->chartConduct->BackColor = System::Drawing::Color::Transparent;
-			chartArea22->AxisX->LabelStyle->Format = L"F0";
-			chartArea22->AxisX->MajorGrid->Interval = 0;
-			chartArea22->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea22->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea22->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea6->AxisX->LabelStyle->Format = L"F0";
+			chartArea6->AxisX->MajorGrid->Interval = 0;
+			chartArea6->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea6->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea6->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea22->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea22->AxisY->IsInterlaced = true;
-			chartArea22->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea22->AxisY->LabelStyle->Format = L"F0";
-			chartArea22->AxisY->MinorGrid->Enabled = true;
-			chartArea22->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea22->AxisY->MinorTickMark->Enabled = true;
-			chartArea22->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea22->AxisY->Title = L"Значение, мкСм/см";
-			chartArea22->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea22->CursorX->Interval = 0;
-			chartArea22->CursorX->IsUserEnabled = true;
-			chartArea22->CursorX->IsUserSelectionEnabled = true;
-			chartArea22->CursorY->Interval = 0;
-			chartArea22->CursorY->IsUserEnabled = true;
-			chartArea22->CursorY->IsUserSelectionEnabled = true;
-			chartArea22->Name = L"ChartBuaCond";
-			this->chartConduct->ChartAreas->Add(chartArea22);
+			chartArea6->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea6->AxisY->IsInterlaced = true;
+			chartArea6->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea6->AxisY->LabelStyle->Format = L"F0";
+			chartArea6->AxisY->MinorGrid->Enabled = true;
+			chartArea6->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea6->AxisY->MinorTickMark->Enabled = true;
+			chartArea6->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea6->AxisY->Title = L"Значение, мкСм/см";
+			chartArea6->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea6->CursorX->Interval = 0;
+			chartArea6->CursorX->IsUserEnabled = true;
+			chartArea6->CursorX->IsUserSelectionEnabled = true;
+			chartArea6->CursorY->Interval = 0;
+			chartArea6->CursorY->IsUserEnabled = true;
+			chartArea6->CursorY->IsUserSelectionEnabled = true;
+			chartArea6->Name = L"ChartBuaCond";
+			this->chartConduct->ChartAreas->Add(chartArea6);
 			this->chartConduct->Dock = System::Windows::Forms::DockStyle::Top;
-			legend22->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend22->Name = L"Legend1";
-			this->chartConduct->Legends->Add(legend22);
+			legend6->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend6->Name = L"Legend1";
+			this->chartConduct->Legends->Add(legend6);
 			this->chartConduct->Location = System::Drawing::Point(0, 38);
 			this->chartConduct->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartConduct->Name = L"chartConduct";
-			series98->BorderWidth = 3;
-			series98->ChartArea = L"ChartBuaCond";
-			series98->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series98->Color = System::Drawing::Color::RoyalBlue;
-			series98->IsVisibleInLegend = false;
-			series98->LabelBorderWidth = 2;
-			series98->Legend = L"Legend1";
-			series98->LegendText = L"ДК";
-			series98->Name = L"SeriesConduct";
-			series98->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartConduct->Series->Add(series98);
+			series22->BorderWidth = 3;
+			series22->ChartArea = L"ChartBuaCond";
+			series22->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series22->Color = System::Drawing::Color::RoyalBlue;
+			series22->IsVisibleInLegend = false;
+			series22->LabelBorderWidth = 2;
+			series22->Legend = L"Legend1";
+			series22->LegendText = L"ДК";
+			series22->Name = L"SeriesConduct";
+			series22->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartConduct->Series->Add(series22);
 			this->chartConduct->Size = System::Drawing::Size(244, 256);
 			this->chartConduct->TabIndex = 23;
 			this->chartConduct->Text = L"chartConductometer";
-			title22->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title22->Name = L"Title1";
-			title22->Text = L"Показания кондуктометра";
-			this->chartConduct->Titles->Add(title22);
+			title6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title6->Name = L"Title1";
+			title6->Text = L"Показания кондуктометра";
+			this->chartConduct->Titles->Add(title6);
 			this->chartConduct->Customize += gcnew System::EventHandler(this, &MainForm::chartConduct_Customize);
 			// 
 			// pnlChartConduct
@@ -1786,6 +1801,7 @@ namespace ModbusRtu
 			// 
 			// pnlMain
 			// 
+			this->pnlMain->Controls->Add(this->pnlShortInfo);
 			this->pnlMain->Controls->Add(this->lblCopyrightShow);
 			this->pnlMain->Controls->Add(this->lblVersion);
 			this->pnlMain->Controls->Add(this->lblDescription);
@@ -1803,6 +1819,72 @@ namespace ModbusRtu
 			this->pnlMain->Name = L"pnlMain";
 			this->pnlMain->Size = System::Drawing::Size(1170, 627);
 			this->pnlMain->TabIndex = 0;
+			// 
+			// pnlShortInfo
+			// 
+			this->pnlShortInfo->BackColor = System::Drawing::SystemColors::Control;
+			this->pnlShortInfo->Controls->Add(this->lblShortCond);
+			this->pnlShortInfo->Controls->Add(this->lblShortCondLabel);
+			this->pnlShortInfo->Controls->Add(this->lblShortRootTemp);
+			this->pnlShortInfo->Controls->Add(this->lblShortRootTempLabel);
+			this->pnlShortInfo->Location = System::Drawing::Point(590, 250);
+			this->pnlShortInfo->Name = L"pnlShortInfo";
+			this->pnlShortInfo->Size = System::Drawing::Size(260, 149);
+			this->pnlShortInfo->TabIndex = 38;
+			// 
+			// lblShortCond
+			// 
+			this->lblShortCond->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->lblShortCond->AutoSize = true;
+			this->lblShortCond->Font = (gcnew System::Drawing::Font(L"PT Sans", 26, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lblShortCond->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblShortCond->Location = System::Drawing::Point(6, 22);
+			this->lblShortCond->Name = L"lblShortCond";
+			this->lblShortCond->Size = System::Drawing::Size(96, 46);
+			this->lblShortCond->TabIndex = 36;
+			this->lblShortCond->Text = L"1250";
+			// 
+			// lblShortCondLabel
+			// 
+			this->lblShortCondLabel->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->lblShortCondLabel->AutoSize = true;
+			this->lblShortCondLabel->Font = (gcnew System::Drawing::Font(L"PT Sans Narrow", 14, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lblShortCondLabel->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblShortCondLabel->Location = System::Drawing::Point(108, 22);
+			this->lblShortCondLabel->Name = L"lblShortCondLabel";
+			this->lblShortCondLabel->Size = System::Drawing::Size(133, 48);
+			this->lblShortCondLabel->TabIndex = 37;
+			this->lblShortCondLabel->Text = L"Концентрация\r\nраствора, мкСм/см";
+			this->lblShortCondLabel->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			// 
+			// lblShortRootTemp
+			// 
+			this->lblShortRootTemp->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->lblShortRootTemp->AutoSize = true;
+			this->lblShortRootTemp->Font = (gcnew System::Drawing::Font(L"PT Sans", 26, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lblShortRootTemp->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblShortRootTemp->Location = System::Drawing::Point(6, 83);
+			this->lblShortRootTemp->Name = L"lblShortRootTemp";
+			this->lblShortRootTemp->Size = System::Drawing::Size(73, 46);
+			this->lblShortRootTemp->TabIndex = 34;
+			this->lblShortRootTemp->Text = L"25°";
+			// 
+			// lblShortRootTempLabel
+			// 
+			this->lblShortRootTempLabel->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->lblShortRootTempLabel->AutoSize = true;
+			this->lblShortRootTempLabel->Font = (gcnew System::Drawing::Font(L"PT Sans Narrow", 14, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lblShortRootTempLabel->ForeColor = System::Drawing::SystemColors::GrayText;
+			this->lblShortRootTempLabel->Location = System::Drawing::Point(108, 83);
+			this->lblShortRootTempLabel->Name = L"lblShortRootTempLabel";
+			this->lblShortRootTempLabel->Size = System::Drawing::Size(112, 48);
+			this->lblShortRootTempLabel->TabIndex = 35;
+			this->lblShortRootTempLabel->Text = L"Вегетационный\r\nмодуль, °C";
+			this->lblShortRootTempLabel->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
 			// 
 			// lblCopyrightShow
 			// 
@@ -1922,11 +2004,11 @@ namespace ModbusRtu
 			this->lblDate->Font = (gcnew System::Drawing::Font(L"PT Sans", 16, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lblDate->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblDate->Location = System::Drawing::Point(932, 24);
+			this->lblDate->Location = System::Drawing::Point(901, 33);
 			this->lblDate->Name = L"lblDate";
-			this->lblDate->Size = System::Drawing::Size(187, 28);
+			this->lblDate->Size = System::Drawing::Size(263, 28);
 			this->lblDate->TabIndex = 9;
-			this->lblDate->Text = L"четверг, 16 апреля";
+			this->lblDate->Text = L"понедельник, 25 сентября";
 			// 
 			// lblTime
 			// 
@@ -1935,7 +2017,7 @@ namespace ModbusRtu
 			this->lblTime->Font = (gcnew System::Drawing::Font(L"PT Sans", 32, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lblTime->ForeColor = System::Drawing::SystemColors::GrayText;
-			this->lblTime->Location = System::Drawing::Point(794, 12);
+			this->lblTime->Location = System::Drawing::Point(763, 21);
 			this->lblTime->Name = L"lblTime";
 			this->lblTime->Size = System::Drawing::Size(132, 56);
 			this->lblTime->TabIndex = 8;
@@ -2750,84 +2832,84 @@ namespace ModbusRtu
 			// chartAirFilter
 			// 
 			this->chartAirFilter->BackColor = System::Drawing::Color::Transparent;
-			chartArea23->AxisX->LabelStyle->Format = L"F0";
-			chartArea23->AxisX->MajorGrid->Interval = 0;
-			chartArea23->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea23->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea23->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea7->AxisX->LabelStyle->Format = L"F0";
+			chartArea7->AxisX->MajorGrid->Interval = 0;
+			chartArea7->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea7->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea7->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea23->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea23->AxisY->IsInterlaced = true;
-			chartArea23->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea23->AxisY->LabelStyle->Format = L"F0";
-			chartArea23->AxisY->MinorGrid->Enabled = true;
-			chartArea23->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea23->AxisY->MinorTickMark->Enabled = true;
-			chartArea23->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea23->AxisY->Title = L"Значение";
-			chartArea23->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea23->CursorX->Interval = 0;
-			chartArea23->CursorX->IsUserEnabled = true;
-			chartArea23->CursorX->IsUserSelectionEnabled = true;
-			chartArea23->CursorY->Interval = 0;
-			chartArea23->CursorY->IsUserEnabled = true;
-			chartArea23->CursorY->IsUserSelectionEnabled = true;
-			chartArea23->Name = L"ChartAirFilter";
-			this->chartAirFilter->ChartAreas->Add(chartArea23);
+			chartArea7->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea7->AxisY->IsInterlaced = true;
+			chartArea7->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea7->AxisY->LabelStyle->Format = L"F0";
+			chartArea7->AxisY->MinorGrid->Enabled = true;
+			chartArea7->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea7->AxisY->MinorTickMark->Enabled = true;
+			chartArea7->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea7->AxisY->Title = L"Значение";
+			chartArea7->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea7->CursorX->Interval = 0;
+			chartArea7->CursorX->IsUserEnabled = true;
+			chartArea7->CursorX->IsUserSelectionEnabled = true;
+			chartArea7->CursorY->Interval = 0;
+			chartArea7->CursorY->IsUserEnabled = true;
+			chartArea7->CursorY->IsUserSelectionEnabled = true;
+			chartArea7->Name = L"ChartAirFilter";
+			this->chartAirFilter->ChartAreas->Add(chartArea7);
 			this->chartAirFilter->Dock = System::Windows::Forms::DockStyle::Top;
-			legend23->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend23->Name = L"Legend1";
-			this->chartAirFilter->Legends->Add(legend23);
+			legend7->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend7->Name = L"Legend1";
+			this->chartAirFilter->Legends->Add(legend7);
 			this->chartAirFilter->Location = System::Drawing::Point(0, 335);
 			this->chartAirFilter->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartAirFilter->Name = L"chartAirFilter";
-			series99->BorderWidth = 3;
-			series99->ChartArea = L"ChartAirFilter";
-			series99->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series99->Color = System::Drawing::Color::Tomato;
-			series99->LabelBorderWidth = 2;
-			series99->Legend = L"Legend1";
-			series99->LegendText = L"Температура ВМ, °C";
-			series99->Name = L"AirFilterSeries1";
-			series99->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series100->BorderWidth = 3;
-			series100->ChartArea = L"ChartAirFilter";
-			series100->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series100->Color = System::Drawing::Color::DodgerBlue;
-			series100->LabelBorderWidth = 2;
-			series100->Legend = L"Legend1";
-			series100->LegendText = L"Влажность ВМ, %RH";
-			series100->Name = L"AirFilterSeries2";
-			series100->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series101->BorderWidth = 3;
-			series101->ChartArea = L"ChartAirFilter";
-			series101->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series101->Color = System::Drawing::Color::Orange;
-			series101->LabelBorderWidth = 2;
-			series101->Legend = L"Legend1";
-			series101->LegendText = L"Температура ВФ, °C";
-			series101->Name = L"AirFilterSeries3";
-			series101->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series102->BorderWidth = 3;
-			series102->ChartArea = L"ChartAirFilter";
-			series102->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series102->Color = System::Drawing::Color::MediumTurquoise;
-			series102->LabelBorderWidth = 2;
-			series102->Legend = L"Legend1";
-			series102->LegendText = L"Влажность ВФ, %RH";
-			series102->Name = L"AirFilterSeries4";
-			series102->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartAirFilter->Series->Add(series99);
-			this->chartAirFilter->Series->Add(series100);
-			this->chartAirFilter->Series->Add(series101);
-			this->chartAirFilter->Series->Add(series102);
+			series23->BorderWidth = 3;
+			series23->ChartArea = L"ChartAirFilter";
+			series23->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series23->Color = System::Drawing::Color::Tomato;
+			series23->LabelBorderWidth = 2;
+			series23->Legend = L"Legend1";
+			series23->LegendText = L"Температура ВМ, °C";
+			series23->Name = L"AirFilterSeries1";
+			series23->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series24->BorderWidth = 3;
+			series24->ChartArea = L"ChartAirFilter";
+			series24->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series24->Color = System::Drawing::Color::DodgerBlue;
+			series24->LabelBorderWidth = 2;
+			series24->Legend = L"Legend1";
+			series24->LegendText = L"Влажность ВМ, %RH";
+			series24->Name = L"AirFilterSeries2";
+			series24->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series25->BorderWidth = 3;
+			series25->ChartArea = L"ChartAirFilter";
+			series25->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series25->Color = System::Drawing::Color::Orange;
+			series25->LabelBorderWidth = 2;
+			series25->Legend = L"Legend1";
+			series25->LegendText = L"Температура ВФ, °C";
+			series25->Name = L"AirFilterSeries3";
+			series25->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series26->BorderWidth = 3;
+			series26->ChartArea = L"ChartAirFilter";
+			series26->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series26->Color = System::Drawing::Color::MediumTurquoise;
+			series26->LabelBorderWidth = 2;
+			series26->Legend = L"Legend1";
+			series26->LegendText = L"Влажность ВФ, %RH";
+			series26->Name = L"AirFilterSeries4";
+			series26->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartAirFilter->Series->Add(series23);
+			this->chartAirFilter->Series->Add(series24);
+			this->chartAirFilter->Series->Add(series25);
+			this->chartAirFilter->Series->Add(series26);
 			this->chartAirFilter->Size = System::Drawing::Size(265, 256);
 			this->chartAirFilter->TabIndex = 31;
 			this->chartAirFilter->Text = L"chart1";
-			title23->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title23->Name = L"Title1";
-			title23->Visible = false;
-			this->chartAirFilter->Titles->Add(title23);
+			title7->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title7->Name = L"Title1";
+			title7->Visible = false;
+			this->chartAirFilter->Titles->Add(title7);
 			this->chartAirFilter->Customize += gcnew System::EventHandler(this, &MainForm::chartAirFilter_Customize);
 			// 
 			// pnlAirFilterChartButtons
@@ -3045,166 +3127,166 @@ namespace ModbusRtu
 			// chartRootsPress
 			// 
 			this->chartRootsPress->BackColor = System::Drawing::Color::Transparent;
-			chartArea24->AxisX->IntervalType = System::Windows::Forms::DataVisualization::Charting::DateTimeIntervalType::Seconds;
-			chartArea24->AxisX->LabelStyle->Format = L"F0";
-			chartArea24->AxisX->MajorGrid->Interval = 0;
-			chartArea24->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
-			chartArea24->AxisX->ScaleView->SmallScrollMinSize = 0;
-			chartArea24->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
+			chartArea8->AxisX->IntervalType = System::Windows::Forms::DataVisualization::Charting::DateTimeIntervalType::Seconds;
+			chartArea8->AxisX->LabelStyle->Format = L"F0";
+			chartArea8->AxisX->MajorGrid->Interval = 0;
+			chartArea8->AxisX->MinorGrid->LineColor = System::Drawing::Color::Transparent;
+			chartArea8->AxisX->ScaleView->SmallScrollMinSize = 0;
+			chartArea8->AxisY->InterlacedColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(224)),
 				static_cast<System::Int32>(static_cast<System::Byte>(224)), static_cast<System::Int32>(static_cast<System::Byte>(224)));
-			chartArea24->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
-			chartArea24->AxisY->IsInterlaced = true;
-			chartArea24->AxisY->IsStartedFromZero = false;
-			chartArea24->AxisY->LabelAutoFitMaxFontSize = 12;
-			chartArea24->AxisY->LabelStyle->Format = L"F0";
-			chartArea24->AxisY->MinorGrid->Enabled = true;
-			chartArea24->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
-			chartArea24->AxisY->MinorTickMark->Enabled = true;
-			chartArea24->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
-			chartArea24->AxisY->Title = L"Давление, кПа";
-			chartArea24->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
-			chartArea24->AxisY2->IsStartedFromZero = false;
-			chartArea24->CursorX->Interval = 0;
-			chartArea24->CursorX->IsUserEnabled = true;
-			chartArea24->CursorX->IsUserSelectionEnabled = true;
-			chartArea24->CursorY->Interval = 0;
-			chartArea24->CursorY->IsUserEnabled = true;
-			chartArea24->CursorY->IsUserSelectionEnabled = true;
-			chartArea24->Name = L"ChartRoots";
-			this->chartRootsPress->ChartAreas->Add(chartArea24);
+			chartArea8->AxisY->IntervalAutoMode = System::Windows::Forms::DataVisualization::Charting::IntervalAutoMode::VariableCount;
+			chartArea8->AxisY->IsInterlaced = true;
+			chartArea8->AxisY->IsStartedFromZero = false;
+			chartArea8->AxisY->LabelAutoFitMaxFontSize = 12;
+			chartArea8->AxisY->LabelStyle->Format = L"F0";
+			chartArea8->AxisY->MinorGrid->Enabled = true;
+			chartArea8->AxisY->MinorGrid->LineColor = System::Drawing::Color::Silver;
+			chartArea8->AxisY->MinorTickMark->Enabled = true;
+			chartArea8->AxisY->MinorTickMark->LineColor = System::Drawing::Color::Silver;
+			chartArea8->AxisY->Title = L"Давление, кПа";
+			chartArea8->AxisY->TitleFont = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10));
+			chartArea8->AxisY2->IsStartedFromZero = false;
+			chartArea8->CursorX->Interval = 0;
+			chartArea8->CursorX->IsUserEnabled = true;
+			chartArea8->CursorX->IsUserSelectionEnabled = true;
+			chartArea8->CursorY->Interval = 0;
+			chartArea8->CursorY->IsUserEnabled = true;
+			chartArea8->CursorY->IsUserSelectionEnabled = true;
+			chartArea8->Name = L"ChartRoots";
+			this->chartRootsPress->ChartAreas->Add(chartArea8);
 			this->chartRootsPress->Dock = System::Windows::Forms::DockStyle::Top;
-			legend24->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
-			legend24->Name = L"Legend1";
-			this->chartRootsPress->Legends->Add(legend24);
+			legend8->Docking = System::Windows::Forms::DataVisualization::Charting::Docking::Top;
+			legend8->Name = L"Legend1";
+			this->chartRootsPress->Legends->Add(legend8);
 			this->chartRootsPress->Location = System::Drawing::Point(0, 38);
 			this->chartRootsPress->MinimumSize = System::Drawing::Size(0, 256);
 			this->chartRootsPress->Name = L"chartRootsPress";
-			series103->BorderWidth = 3;
-			series103->ChartArea = L"ChartRoots";
-			series103->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series103->Color = System::Drawing::Color::RoyalBlue;
-			series103->LabelBorderWidth = 2;
-			series103->Legend = L"Legend1";
-			series103->LegendText = L"КМ1";
-			series103->Name = L"Press1";
-			series103->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series104->BorderWidth = 3;
-			series104->ChartArea = L"ChartRoots";
-			series104->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series104->Color = System::Drawing::Color::LimeGreen;
-			series104->LabelBorderWidth = 2;
-			series104->Legend = L"Legend1";
-			series104->LegendText = L"КМ2";
-			series104->Name = L"Press2";
-			series104->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series105->BorderWidth = 3;
-			series105->ChartArea = L"ChartRoots";
-			series105->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series105->Color = System::Drawing::Color::Tomato;
-			series105->LabelBorderWidth = 2;
-			series105->Legend = L"Legend1";
-			series105->LegendText = L"КМ3";
-			series105->Name = L"Press3";
-			series105->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series106->BorderWidth = 3;
-			series106->ChartArea = L"ChartRoots";
-			series106->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series106->Color = System::Drawing::Color::Goldenrod;
-			series106->LabelBorderWidth = 2;
-			series106->Legend = L"Legend1";
-			series106->LegendText = L"КМ4";
-			series106->Name = L"Press4";
-			series106->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series107->BorderWidth = 3;
-			series107->ChartArea = L"ChartRoots";
-			series107->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series107->Color = System::Drawing::Color::MediumTurquoise;
-			series107->LabelBorderWidth = 2;
-			series107->Legend = L"Legend1";
-			series107->LegendText = L"КМ5";
-			series107->Name = L"Press5";
-			series107->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series108->BorderWidth = 3;
-			series108->ChartArea = L"ChartRoots";
-			series108->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series108->Color = System::Drawing::Color::DarkOrchid;
-			series108->LabelBorderWidth = 2;
-			series108->Legend = L"Legend1";
-			series108->LegendText = L"КМ6";
-			series108->Name = L"Press6";
-			series108->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series109->BorderWidth = 2;
-			series109->ChartArea = L"ChartRoots";
-			series109->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series109->Color = System::Drawing::Color::CornflowerBlue;
-			series109->LabelBorderWidth = 2;
-			series109->Legend = L"Legend1";
-			series109->LegendText = L"Расход КМ1, мс";
-			series109->Name = L"FlowRateMs1";
-			series109->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series110->BorderWidth = 2;
-			series110->ChartArea = L"ChartRoots";
-			series110->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series110->Color = System::Drawing::Color::LightGreen;
-			series110->LabelBorderWidth = 2;
-			series110->Legend = L"Legend1";
-			series110->LegendText = L"Расход КМ2, мс";
-			series110->Name = L"FlowRateMs2";
-			series110->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series111->BorderWidth = 2;
-			series111->ChartArea = L"ChartRoots";
-			series111->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series111->Color = System::Drawing::Color::Salmon;
-			series111->LabelBorderWidth = 2;
-			series111->Legend = L"Legend1";
-			series111->LegendText = L"Расход КМ3, мс";
-			series111->Name = L"FlowRateMs3";
-			series111->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series112->BorderWidth = 2;
-			series112->ChartArea = L"ChartRoots";
-			series112->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series112->Color = System::Drawing::Color::Wheat;
-			series112->LabelBorderWidth = 2;
-			series112->Legend = L"Legend1";
-			series112->LegendText = L"Расход КМ4, мс";
-			series112->Name = L"FlowRateMs4";
-			series112->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series113->BorderWidth = 2;
-			series113->ChartArea = L"ChartRoots";
-			series113->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series113->Color = System::Drawing::Color::PaleTurquoise;
-			series113->LabelBorderWidth = 2;
-			series113->Legend = L"Legend1";
-			series113->LegendText = L"Расход КМ5, мс";
-			series113->Name = L"FlowRateMs5";
-			series113->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			series114->BorderWidth = 2;
-			series114->ChartArea = L"ChartRoots";
-			series114->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
-			series114->Color = System::Drawing::Color::Plum;
-			series114->LabelBorderWidth = 2;
-			series114->Legend = L"Legend1";
-			series114->LegendText = L"Расход КМ6, мс";
-			series114->Name = L"FlowRateMs6";
-			series114->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
-			this->chartRootsPress->Series->Add(series103);
-			this->chartRootsPress->Series->Add(series104);
-			this->chartRootsPress->Series->Add(series105);
-			this->chartRootsPress->Series->Add(series106);
-			this->chartRootsPress->Series->Add(series107);
-			this->chartRootsPress->Series->Add(series108);
-			this->chartRootsPress->Series->Add(series109);
-			this->chartRootsPress->Series->Add(series110);
-			this->chartRootsPress->Series->Add(series111);
-			this->chartRootsPress->Series->Add(series112);
-			this->chartRootsPress->Series->Add(series113);
-			this->chartRootsPress->Series->Add(series114);
+			series27->BorderWidth = 3;
+			series27->ChartArea = L"ChartRoots";
+			series27->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series27->Color = System::Drawing::Color::RoyalBlue;
+			series27->LabelBorderWidth = 2;
+			series27->Legend = L"Legend1";
+			series27->LegendText = L"КМ1";
+			series27->Name = L"Press1";
+			series27->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series28->BorderWidth = 3;
+			series28->ChartArea = L"ChartRoots";
+			series28->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series28->Color = System::Drawing::Color::LimeGreen;
+			series28->LabelBorderWidth = 2;
+			series28->Legend = L"Legend1";
+			series28->LegendText = L"КМ2";
+			series28->Name = L"Press2";
+			series28->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series29->BorderWidth = 3;
+			series29->ChartArea = L"ChartRoots";
+			series29->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series29->Color = System::Drawing::Color::Tomato;
+			series29->LabelBorderWidth = 2;
+			series29->Legend = L"Legend1";
+			series29->LegendText = L"КМ3";
+			series29->Name = L"Press3";
+			series29->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series30->BorderWidth = 3;
+			series30->ChartArea = L"ChartRoots";
+			series30->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series30->Color = System::Drawing::Color::Goldenrod;
+			series30->LabelBorderWidth = 2;
+			series30->Legend = L"Legend1";
+			series30->LegendText = L"КМ4";
+			series30->Name = L"Press4";
+			series30->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series31->BorderWidth = 3;
+			series31->ChartArea = L"ChartRoots";
+			series31->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series31->Color = System::Drawing::Color::MediumTurquoise;
+			series31->LabelBorderWidth = 2;
+			series31->Legend = L"Legend1";
+			series31->LegendText = L"КМ5";
+			series31->Name = L"Press5";
+			series31->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series32->BorderWidth = 3;
+			series32->ChartArea = L"ChartRoots";
+			series32->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series32->Color = System::Drawing::Color::DarkOrchid;
+			series32->LabelBorderWidth = 2;
+			series32->Legend = L"Legend1";
+			series32->LegendText = L"КМ6";
+			series32->Name = L"Press6";
+			series32->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series33->BorderWidth = 2;
+			series33->ChartArea = L"ChartRoots";
+			series33->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series33->Color = System::Drawing::Color::CornflowerBlue;
+			series33->LabelBorderWidth = 2;
+			series33->Legend = L"Legend1";
+			series33->LegendText = L"Расход КМ1, мс";
+			series33->Name = L"FlowRateMs1";
+			series33->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series34->BorderWidth = 2;
+			series34->ChartArea = L"ChartRoots";
+			series34->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series34->Color = System::Drawing::Color::LightGreen;
+			series34->LabelBorderWidth = 2;
+			series34->Legend = L"Legend1";
+			series34->LegendText = L"Расход КМ2, мс";
+			series34->Name = L"FlowRateMs2";
+			series34->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series35->BorderWidth = 2;
+			series35->ChartArea = L"ChartRoots";
+			series35->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series35->Color = System::Drawing::Color::Salmon;
+			series35->LabelBorderWidth = 2;
+			series35->Legend = L"Legend1";
+			series35->LegendText = L"Расход КМ3, мс";
+			series35->Name = L"FlowRateMs3";
+			series35->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series36->BorderWidth = 2;
+			series36->ChartArea = L"ChartRoots";
+			series36->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series36->Color = System::Drawing::Color::Wheat;
+			series36->LabelBorderWidth = 2;
+			series36->Legend = L"Legend1";
+			series36->LegendText = L"Расход КМ4, мс";
+			series36->Name = L"FlowRateMs4";
+			series36->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series37->BorderWidth = 2;
+			series37->ChartArea = L"ChartRoots";
+			series37->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series37->Color = System::Drawing::Color::PaleTurquoise;
+			series37->LabelBorderWidth = 2;
+			series37->Legend = L"Legend1";
+			series37->LegendText = L"Расход КМ5, мс";
+			series37->Name = L"FlowRateMs5";
+			series37->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			series38->BorderWidth = 2;
+			series38->ChartArea = L"ChartRoots";
+			series38->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::FastLine;
+			series38->Color = System::Drawing::Color::Plum;
+			series38->LabelBorderWidth = 2;
+			series38->Legend = L"Legend1";
+			series38->LegendText = L"Расход КМ6, мс";
+			series38->Name = L"FlowRateMs6";
+			series38->XValueType = System::Windows::Forms::DataVisualization::Charting::ChartValueType::DateTime;
+			this->chartRootsPress->Series->Add(series27);
+			this->chartRootsPress->Series->Add(series28);
+			this->chartRootsPress->Series->Add(series29);
+			this->chartRootsPress->Series->Add(series30);
+			this->chartRootsPress->Series->Add(series31);
+			this->chartRootsPress->Series->Add(series32);
+			this->chartRootsPress->Series->Add(series33);
+			this->chartRootsPress->Series->Add(series34);
+			this->chartRootsPress->Series->Add(series35);
+			this->chartRootsPress->Series->Add(series36);
+			this->chartRootsPress->Series->Add(series37);
+			this->chartRootsPress->Series->Add(series38);
 			this->chartRootsPress->Size = System::Drawing::Size(265, 256);
 			this->chartRootsPress->TabIndex = 27;
-			title24->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
-			title24->Name = L"Title1";
-			title24->Text = L"Датчики давления";
-			this->chartRootsPress->Titles->Add(title24);
+			title8->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 11));
+			title8->Name = L"Title1";
+			title8->Text = L"Датчики давления";
+			this->chartRootsPress->Titles->Add(title8);
 			this->chartRootsPress->Customize += gcnew System::EventHandler(this, &MainForm::chartRootsPress_Customize);
 			// 
 			// pnlRootsPressChart
@@ -4031,6 +4113,8 @@ namespace ModbusRtu
 			this->pageMain->ResumeLayout(false);
 			this->pnlMain->ResumeLayout(false);
 			this->pnlMain->PerformLayout();
+			this->pnlShortInfo->ResumeLayout(false);
+			this->pnlShortInfo->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxSettingsBoard))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxConveyerBoard))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pbxRootsBoard))->EndInit();
@@ -4864,11 +4948,17 @@ namespace ModbusRtu
 		try
 		{
 			System::Drawing::Font^ ptSans16 = LoadFontFromCollection(fontCollectionRegular_, 16.0f, FontStyle::Regular);
+			System::Drawing::Font^ ptSans26 = LoadFontFromCollection(fontCollectionRegular_, 26.0f, FontStyle::Regular);
 			System::Drawing::Font^ ptSansNarrow12 = LoadFontFromCollection(fontCollectionNarrow_, 12.0f, FontStyle::Regular);
+			System::Drawing::Font^ ptSansNarrow14 = LoadFontFromCollection(fontCollectionNarrow_, 14.0f, FontStyle::Regular);
 			System::Drawing::Font^ ptSansBold12 = LoadFontFromCollection(fontCollectionBold_, 12.0f, FontStyle::Regular);
 			System::Drawing::Font^ ptSansBold16 = LoadFontFromCollection(fontCollectionBold_, 16.0f, FontStyle::Regular);
 			System::Drawing::Font^ ptSansBold32 = LoadFontFromCollection(fontCollectionBold_, 32.0f, FontStyle::Regular);
 
+			this->lblShortCondLabel->Font = ptSansNarrow14;
+			this->lblShortRootTempLabel->Font = ptSansNarrow14;
+			this->lblShortCond->Font = ptSans26;
+			this->lblShortRootTemp->Font = ptSans26;
 			this->lblDescription->Font = ptSans16;
 			this->lblVersion->Font = ptSansNarrow12;
 			this->lblCopyrightShow->Font = ptSansNarrow12;
@@ -5413,6 +5503,7 @@ namespace ModbusRtu
 
 			mkVm_->SetData(num, value);
 			UpdateChart(this->chartAirFilter, chartAirFilter_, value, series, num + 1);
+			this->lblShortRootTemp->Text = System::Math::Round(value, 0).ToString() + "°";
 		}
 	}
 
@@ -5429,6 +5520,7 @@ namespace ModbusRtu
 			UpdateChart(this->chartConduct, chartCond_, condPu, series, 0);
 
 			this->tbxConductometerPu->Text = System::Math::Round(condPu, 3).ToString();
+			this->lblShortCond->Text = System::Math::Round(condPu, 0).ToString();
 		}
 	}
 
@@ -6712,6 +6804,7 @@ namespace ModbusRtu
 		this->pbxConveyerBoard->Location = System::Drawing::Point(this->pbxConveyerBoard->Location.X, 419 + delta); // FIXIT: Magical numbers
 		this->pbxSettingsBoard->Location = System::Drawing::Point(this->pbxSettingsBoard->Location.X, 419 + delta); // FIXIT: Magical numbers
 		this->pbxLightBoard->Location = System::Drawing::Point(this->pbxLightBoard->Location.X, 250 + delta); // FIXIT: Magical numbers
+		this->pnlShortInfo->Location = System::Drawing::Point(this->pnlShortInfo->Location.X, 250 + delta); // FIXIT: Magical numbers
 	}
 
 	private: System::Void StartConveyer()
